@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+/**
+ * Static build for GitHub Pages (no dependencies, Node 18+).
+ *
+ *   node scripts/build.mjs --base-url https://<user>.github.io/<repo>/ [--out _site]
+ *
+ * - copies only the public site (HTML, assets, data, locales) into the output folder,
+ *   so docs, scripts and .verification never get published
+ * - replaces the ?v= cache-busting token with a fresh version (commit SHA or timestamp)
+ * - adds canonical / Open Graph URLs, sitemap.xml, robots.txt and .nojekyll
+ */
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const args = process.argv.slice(2);
+const opt = (name, fallback) => {
+  const i = args.indexOf(name);
+  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
+};
+
+const root = resolve(import.meta.dirname, '..');
+const out = resolve(root, opt('--out', '_site'));
+let baseUrl = opt('--base-url', process.env.SITE_URL || 'http://localhost:8080/');
+if (!baseUrl.endsWith('/')) baseUrl += '/';
+const basePath = new URL(baseUrl).pathname;
+const version = (process.env.GITHUB_SHA || Date.now().toString(36)).slice(0, 10);
+
+// Pages listed in the sitemap (detail pages need a ?id= and are reached through these).
+const SITEMAP_PAGES = [
+  'index.html', 'about.html', 'events.html', 'gallery.html', 'announcements.html',
+  'leadership.html', 'student-guide.html', 'membership.html', 'contact.html', 'privacy.html'
+];
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+
+for (const dir of ['assets', 'data', 'locales']) {
+  cpSync(join(root, dir), join(out, dir), {
+    recursive: true,
+    filter: (src) => !src.endsWith('.md')
+  });
+}
+
+const htmlFiles = readdirSync(root).filter((f) => f.endsWith('.html'));
+for (const file of htmlFiles) {
+  let html = readFileSync(join(root, file), 'utf8').replace(/^﻿/, '');
+  html = html.replace(/\?v=[\w.-]+/g, `?v=${version}`);
+  // 404.html: GitHub Pages serves it at any missing (possibly nested) URL, so its
+  // relative assets need a static <base>. The runtime fallback script is for local use.
+  html = html.replace(/<script>[\s\S]*?%BASE_PATH%[\s\S]*?<\/script>/, `<base href="${basePath}">`);
+
+  const pageUrl = baseUrl + (file === 'index.html' ? '' : file);
+  const tags = [];
+  if (file !== '404.html') tags.push(`<link rel="canonical" href="${pageUrl}">`);
+  if (!html.includes('property="og:title"')) {
+    const title = (html.match(/<title>(.*?)<\/title>/) || [])[1] || 'ÇOMÜ AFRO Student Club';
+    tags.push(`<meta property="og:title" content="${title}">`);
+  }
+  if (!html.includes('property="og:description"')) {
+    const desc = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1];
+    if (desc) tags.push(`<meta property="og:description" content="${desc}">`);
+  }
+  if (!html.includes('property="og:type"')) tags.push('<meta property="og:type" content="website">');
+  tags.push(
+    `<meta property="og:url" content="${pageUrl}">`,
+    '<meta property="og:site_name" content="ÇOMÜ AFRO Student Club">',
+    `<meta property="og:image" content="${baseUrl}assets/images/og-image.jpg">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">'
+  );
+  html = html.replace('</head>', `  ${tags.join('\n  ')}\n</head>`);
+  writeFileSync(join(out, file), html);
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${SITEMAP_PAGES.filter((p) => existsSync(join(root, p)))
+  .map((p) => `  <url><loc>${baseUrl}${p === 'index.html' ? '' : p}</loc><lastmod>${today}</lastmod></url>`)
+  .join('\n')}
+</urlset>
+`;
+writeFileSync(join(out, 'sitemap.xml'), sitemap);
+writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}sitemap.xml\n`);
+writeFileSync(join(out, '.nojekyll'), '');
+if (existsSync(join(root, 'CNAME'))) cpSync(join(root, 'CNAME'), join(out, 'CNAME'));
+
+console.log(`Built ${htmlFiles.length} pages into ${out}`);
+console.log(`Base URL: ${baseUrl}  ·  asset version: ${version}`);

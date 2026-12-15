@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#7653CF"/>
+  <circle cx="28" cy="92" r="16" fill="#E9E2FF" fill-opacity="0.35"/>
+  <text x="60" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#FFFFFF">FD</text>
+</svg>
