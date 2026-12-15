@@ -10,3 +10,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 *.log
+
+# Private notes kept locally (never published)
+docs/private/

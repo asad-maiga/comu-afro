@@ -5,7 +5,7 @@ Public website of **ÇOMÜ AFRO Öğrenci Kulübü** (African students at Çanak
 A static site built with **HTML5, CSS3 and vanilla JavaScript (ES6+)**: no framework, no database, no paid server.
 It is hosted for free on **GitHub Pages**, and forms are delivered by a free form service (Formspree or Web3Forms).
 
-> **Content status:** Content comes from the approved club constitution. The founding date, officer names, real events and photos, and official contact channels are still awaiting confirmation from the club president. See [docs/CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md).
+> **Content status:** The founding date, officer names, real events and photos, and official contact channels are still awaiting confirmation from the club president.
 
 ## Quick start
 
@@ -38,7 +38,7 @@ Setup, forms and custom domain: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (Tu
 | `data/demo/` | Content: settings, events, albums, announcements, leadership, student guides |
 | `locales/` | UI text in English, French, Turkish, Arabic (RTL) and Portuguese |
 | `scripts/` | `build.mjs` (Pages build: copy, cache-busting, SEO tags, sitemap), `serve_pages.py` (local preview) |
-| `docs/` | Content sources, deployment guide, limitations |
+| `docs/` | Deployment guide, local preview, limitations |
 
 The build publishes only the HTML pages, `assets/`, `data/` and `locales/`. Docs, scripts and `.verification/` are never published.
 

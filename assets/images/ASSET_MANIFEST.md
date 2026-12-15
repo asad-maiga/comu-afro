@@ -4,7 +4,7 @@ All visual assets in `assets/images/` and `assets/icons/` are local, illustrativ
 
 | File | Type | Purpose |
 | --- | --- | --- |
-| `assets/images/comu-afro-logo.png` | Official PNG (520×520, extracted from `COMU_AFRO_Ogrenci_Kulubu_Tuzugu.docx`) | Club logo used in header, mobile drawer, footer, membership showcase, and favicon. Contains the ÇOMÜ emblem; public publication permission must be confirmed (Constitution Art. 26). |
+| `assets/images/comu-afro-logo.png` | Official club logo PNG (520×520) | Club logo used in header, mobile drawer, footer, membership showcase, and favicon. Contains the ÇOMÜ emblem; public publication permission must be confirmed (Constitution Art. 26). |
 | `assets/icons/symbol.svg`, `logo.svg`, `favicon.svg` | Original SVG | Previous provisional `comu-afro` geometric monogram emblem (retained in repo, no longer active in UI) |
 | `assets/icons/logo-compact.svg`, `logo-monochrome.svg` | Original SVG | Compact & monochrome emblem variants |
 | `assets/images/event-canakkale-tour.webp` | Local WebP (placeholder illustration) | Primary homepage & Welcome Circle hero photograph |
