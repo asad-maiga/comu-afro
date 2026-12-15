@@ -4,8 +4,8 @@
   global.COMU_AFRO.LOCALES = global.COMU_AFRO.LOCALES || {};
 
   global.COMU_AFRO.LOCALES.en = {
-    demoBannerBadge: 'APPROVED CONSTITUTION · DETAILS PENDING',
-    demoBannerText: 'Content derived from the approved club constitution. Founding date, officer names, events, media, and official contacts are awaiting confirmation from the club president.',
+    demoBannerBadge: 'ÇOMÜ AFRO STUDENT CLUB',
+    demoBannerText: 'The founding date, officer names, events, photos and official contact details will be published once confirmed by the club.',
     skipToContent: 'Skip to main content',
     nav: {
       home: 'Home',
@@ -44,7 +44,7 @@
     },
     events: {
       title: 'Events & Activities',
-      lead: 'Proposed cultural, academic, and welcome activity areas under the club constitution. All events require university and Club Advisor approval.',
+      lead: 'Cultural, academic and welcome activities of the club. Every event is held with the approval of the Club Advisor and the university.',
       all: 'All',
       upcoming: 'Upcoming',
       past: 'Past',
@@ -81,18 +81,18 @@
     },
     leadership: {
       title: 'Club Governance & Organs',
-      lead: 'Organizational structure defined in the approved club constitution. Club president, advisor, and board member details are awaiting confirmation.',
-      currentTerm: 'Constitutional Structure',
+      lead: 'How the club is organised. The names of the club president, advisor and board members will be published soon.',
+      currentTerm: 'Club Structure',
       pastTerms: 'Previous Terms Archive'
     },
     guide: {
       title: 'Student Guide',
-      lead: 'Guidance derived from the club constitution on joining, intercultural exchange, and university integration.',
-      placeholderNotice: 'Pending verification: Official residence permit, healthcare, and university registration procedures are outside the constitution and must be verified with competent Turkish authorities and Çanakkale Onsekiz Mart University.'
+      lead: 'Key information on joining the club, meeting other students and settling into university life.',
+      placeholderNotice: 'Note: residence permit, health insurance and university registration procedures should be confirmed with the competent Turkish authorities and Çanakkale Onsekiz Mart University.'
     },
     membership: {
-      title: 'Membership Application (Demo)',
-      lead: 'Demonstrates how students could apply to join. Uses prefilled fictional values; no information is submitted or stored.',
+      title: 'Membership Application',
+      lead: 'Open to all ÇOMÜ students who share the club’s aims. Applications are reviewed by the Executive Board.',
       disabledTitle: 'Membership Applications Disabled',
       disabledText: 'This section is currently unavailable.',
       prefillBtn: 'Reset to Prefilled Sample',
@@ -104,7 +104,7 @@
     },
     contact: {
       title: 'Contact & Institutional Info',
-      lead: 'Institutional affiliation from the approved club constitution. Official email, phone, and social handles are awaiting confirmation from the club president.',
+      lead: 'The club operates within Çanakkale Onsekiz Mart University’s Department of Health, Culture and Sports. Official email, phone and social media accounts will be shared soon.',
       formHeading: 'Simulated Contact Message (Demo)',
       formNote: 'Prefilled sample message only — submitting logs locally and does not send any email.',
       sendBtn: 'Simulate Message'
@@ -130,7 +130,7 @@ window.COMU_AFRO.LOCALES.en.interface = {"s0": "Mission", "s1": "Vision", "s2": 
 ;(function (global) {
   const loc = global.COMU_AFRO.LOCALES.en;
   loc.events = loc.events || {};
-  loc.events.lead = 'Proposed cultural, academic, and welcome activity areas under the club constitution (pending university approval).';
+  loc.events.lead = 'Cultural, academic and welcome activities of the club. Every event is held with the approval of the Club Advisor and the university.';
   loc.form = {
     fullName: 'Full Name (Sample)',
     email: 'Email Address (Sample)',

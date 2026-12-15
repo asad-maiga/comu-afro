@@ -11,11 +11,10 @@
       bannerTitle: 'Wanna Know What We’re All About?',
       bannerBody: 'Explore our objectives, proposed activities, and student resources.',
       bannerBtn: 'Contact Us',
-      notice: 'Approved Club Constitution',
       social: 'Official channels pending confirmation',
       privacy: 'Privacy',
       description: 'ÇOMÜ AFRO Student Club · Cultural diversity, friendship, solidarity, and student development at ÇOMÜ.',
-      disclosure: 'Representative illustrations do not depict actual club members or events. Club logo contains the ÇOMÜ emblem (public use pending confirmation).'
+      disclosure: 'Representative illustrations do not depict actual club members or events.'
     },
     fr: {
       community: 'Communauté',
@@ -24,11 +23,10 @@
       bannerTitle: 'Envie de découvrir comu-afro ?',
       bannerBody: 'Découvrez nos objectifs, activités proposées et ressources étudiantes.',
       bannerBtn: 'Nous contacter',
-      notice: 'Statuts approuvés du club',
       social: 'Canaux officiels en attente de confirmation',
       privacy: 'Confidentialité',
       description: 'Club étudiant ÇOMÜ AFRO · Diversité culturelle, amitié, solidarité et développement étudiant à ÇOMÜ.',
-      disclosure: 'Les visuels illustratifs ne représentent pas de vrais membres ou événements. Le logo inclut l’emblème de ÇOMÜ (utilisation publique à confirmer).'
+      disclosure: 'Les visuels illustratifs ne représentent pas de vrais membres ou événements.'
     },
     tr: {
       community: 'Topluluk',
@@ -37,11 +35,10 @@
       bannerTitle: 'comu-afro Hakkında Daha Fazlası',
       bannerBody: 'Kulüp amaçlarını, önerilen faaliyetleri ve öğrenci kaynaklarını inceleyin.',
       bannerBtn: 'İletişime Geç',
-      notice: 'Onaylanmış Kulüp Tüzüğü',
       social: 'Resmî kanallar onay bekliyor',
       privacy: 'Gizlilik',
       description: 'ÇOMÜ AFRO Öğrenci Kulübü · ÇOMÜ’de kültürel çeşitlilik, dostluk, dayanışma ve öğrenci gelişimi.',
-      disclosure: 'Temsili görseller gerçek kulüp üyelerini veya etkinlikleri göstermez. Kulüp logosu ÇOMÜ amblemini içerir (kamusal kullanım izni teyit edilmelidir).'
+      disclosure: 'Temsili görseller gerçek kulüp üyelerini veya etkinlikleri göstermez.'
     },
     ar: {
       community: 'المجتمع',
@@ -50,11 +47,10 @@
       bannerTitle: 'هل تود التعرف علينا أكثر؟',
       bannerBody: 'استكشف أهداف النادي والأنشطة المقترحة ومصادر الطلاب.',
       bannerBtn: 'تواصل معنا',
-      notice: 'النظام الأساسي المعتمد للنادي',
       social: 'القنوات الرسمية بانتظار التأكيد',
       privacy: 'الخصوصية',
       description: 'النادي الطلابي للأفارقة بجامعة تشاناكالي 18 مارس (ÇOMÜ AFRO) · التنوع الثقافي والصداقة والتضامن لجميع طلاب الجامعة المؤهلين.',
-      disclosure: 'الصور التمثيلية لا تعبر عن أعضاء أو فعاليات حقيقية للنادي. يحتوي شعار النادي على شعار الجامعة (يُتأكد من إذن الاستخدام العام).'
+      disclosure: 'الصور التمثيلية لا تعبر عن أعضاء أو فعاليات حقيقية للنادي.'
     },
     pt: {
       community: 'Comunidade',
@@ -63,11 +59,10 @@
       bannerTitle: 'Quer Saber Mais Sobre Nós?',
       bannerBody: 'Explore os nossos objetivos, atividades propostas e recursos estudantis.',
       bannerBtn: 'Contactar-nos',
-      notice: 'Estatutos Aprovados do Clube',
       social: 'Canais oficiais aguardam confirmação',
       privacy: 'Privacidade',
       description: 'Clube Estudantil ÇOMÜ AFRO · Diversidade cultural, amizade, solidariedade e desenvolvimento estudantil na ÇOMÜ.',
-      disclosure: 'As ilustrações representativas não retratam membros nem eventos reais do clube. O logótipo inclui o emblema da ÇOMÜ (autorização de uso público a confirmar).'
+      disclosure: 'As ilustrações representativas não retratam membros nem eventos reais do clube.'
     }
   };
 
@@ -453,6 +448,12 @@
         main.append(e('p', { className: 'container photo-disclosure', text: c.disclosure }));
       }
       observeReveals();
+
+      // Content is rendered after load, so jump to a #fragment ourselves.
+      if (location.hash.length > 1) {
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      }
     }
 
     await render();

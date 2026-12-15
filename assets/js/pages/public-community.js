@@ -1,14 +1,11 @@
 (function (global) {
   'use strict';
-  const { DOM: D, I18n: I, DataService: Data, PublicShell: S, FormService: F } = global.COMU_AFRO;
+  const { DOM: D, I18n: I, DataService: Data, PublicShell: S, FormService: F, CharterBlocks: CB } = global.COMU_AFRO;
 
   const extra = {
     en: {
       pendingHistoryTitle: 'Official Records & Details Awaiting President Confirmation',
-      pendingHistoryBody: 'The club operates under its approved constitution (16 chapters, 36 articles). Specific details—including the founding date, club president, advisor, board members, official contacts, and actual events—are awaiting confirmation from the club president.',
-      constitutionLink: 'Approved Club Constitution',
-      constitutionModalTitle: 'Approved Club Constitution',
-      constitutionModalBody: 'The club’s 16-chapter, 36-article constitution has been approved. Note that individual future events and public use of the university emblem still require the relevant university authorizations under Articles 24 and 26. Public document download remains disabled until authorized.',
+      pendingHistoryBody: 'The founding date, club president, advisor, board members, official contact channels and upcoming events will be published here once confirmed.',
       announcementsEmptyBody: 'No verified announcements are available yet. Unapproved activities cannot be published as official club events.',
       pastTermsEmpty: 'Previous leadership terms are not yet archived.',
       socialEmpty: 'Official email, telephone, WhatsApp, Instagram, and physical office address are awaiting confirmation from the club president.',
@@ -17,10 +14,7 @@
     },
     fr: {
       pendingHistoryTitle: 'Informations officielles en attente de confirmation',
-      pendingHistoryBody: 'Le club fonctionne selon ses statuts approuvés (16 chapitres, 36 articles). Les informations détaillées—date de fondation, présidence, conseiller, membres du conseil, contacts officiels et événements réels—sont en attente de confirmation par la présidence du club.',
-      constitutionLink: 'Statuts approuvés du club',
-      constitutionModalTitle: 'Statuts approuvés du club',
-      constitutionModalBody: 'Les statuts du club (16 chapitres, 36 articles) sont approuvés. Conformément aux articles 24 et 26, chaque événement futur et l’utilisation publique de l’emblème universitaire restent soumis aux autorisations requises. Le téléchargement public reste désactivé jusqu’à autorisation.',
+      pendingHistoryBody: 'La date de fondation, le président, le conseiller, les membres du bureau, les canaux de contact officiels et les prochains événements seront publiés ici dès confirmation.',
       announcementsEmptyBody: 'Aucune annonce vérifiée n’est disponible pour le moment. Les activités non approuvées ne peuvent pas être publiées comme événements officiels.',
       pastTermsEmpty: 'Les mandats précédents ne sont pas encore archivés.',
       socialEmpty: 'L’e-mail officiel, le téléphone, WhatsApp, Instagram et l’adresse du local sont en attente de confirmation par la présidence du club.',
@@ -29,10 +23,7 @@
     },
     tr: {
       pendingHistoryTitle: 'Resmî Kayıtlar ve Güncel Bilgiler Beklenmektedir',
-      pendingHistoryBody: 'Kulüp, onaylanmış kulüp tüzüğü (16 bölüm, 36 madde) çerçevesinde faaliyet gösterir. Kuruluş tarihi, kulüp başkanı, danışman, yönetim kurulu üyeleri, resmî iletişim kanalları ve gerçek etkinlik bilgileri kulüp başkanından beklenmektedir.',
-      constitutionLink: 'Onaylanmış Kulüp Tüzüğü',
-      constitutionModalTitle: 'Onaylanmış Kulüp Tüzüğü',
-      constitutionModalBody: 'Kulübün 16 bölüm ve 36 maddeden oluşan tüzüğü onaylanmıştır. Bununla birlikte, Madde 24 ve Madde 26 uyarınca gelecekteki etkinlikler ve üniversite ambleminin kamusal kullanımı için ilgili üniversite izinleri ayrıca alınmalıdır. Yayın izni teyit edilmeden indirme bağlantısı sunulmamaktadır.',
+      pendingHistoryBody: 'Kuruluş tarihi, kulüp başkanı, danışman, yönetim kurulu üyeleri, resmî iletişim kanalları ve yaklaşan etkinlikler teyit edildiğinde burada yayımlanacaktır.',
       announcementsEmptyBody: 'Henüz doğrulanmış duyuru bulunmamaktadır. Üniversite tarafından onaylanmamış etkinlikler resmî kulüp etkinliği olarak duyurulamaz.',
       pastTermsEmpty: 'Önceki dönem kayıtları henüz arşivlenmemiştir.',
       socialEmpty: 'Resmî e-posta, telefon, WhatsApp, Instagram ve kulüp ofisi adresi kulüp başkanından beklenmektedir.',
@@ -41,10 +32,7 @@
     },
     ar: {
       pendingHistoryTitle: 'السجلات الرسمية والتفاصيل بانتظار تأكيد رئيس النادي',
-      pendingHistoryBody: 'يعمل النادي وفق نظامه الأساسي المعتمد (16 فصلاً، 36 مادة). وتنتظر التفاصيل المحددة—بما في ذلك تاريخ التأسيس ورئيس النادي والمستشار وأعضاء مجلس الإدارة وبيانات التواصل الرسمية والفعاليات الفعلية—التأكيد من رئيس النادي.',
-      constitutionLink: 'النظام الأساسي المعتمد للنادي',
-      constitutionModalTitle: 'النظام الأساسي المعتمد للنادي',
-      constitutionModalBody: 'تم اعتماد النظام الأساسي للنادي المكوّن من 16 فصلاً و36 مادة. ويُراعى أن الأنشطة المستقبلية الفردية والاستخدام العام لشعار الجامعة يظلان خاضعين للموافقات الجامعية اللازمة وفق المادتين 24 و26. ويظل التحميل العام للوثيقة متوقفاً حتى يُصرّح بنشرها.',
+      pendingHistoryBody: 'سيتم نشر تاريخ التأسيس ورئيس النادي والمستشار وأعضاء المجلس وقنوات التواصل الرسمية والفعاليات القادمة هنا فور تأكيدها.',
       announcementsEmptyBody: 'لا توجد إعلانات موثقة متاحة حالياً. لا يجوز نشر الأنشطة غير المعتمدة كفعاليات رسمية للنادي.',
       pastTermsEmpty: 'لم تتم أرشفة الدورات الإدارية السابقة بعد.',
       socialEmpty: 'البريد الإلكتروني الرسمي ورقم الهاتف وواتساب وإنستغرام وعنوان المكتب الفعلي بانتظار التأكيد من رئيس النادي.',
@@ -53,10 +41,7 @@
     },
     pt: {
       pendingHistoryTitle: 'Registos Oficiais e Detalhes Aguardam Confirmação',
-      pendingHistoryBody: 'O clube funciona ao abrigo dos seus estatutos aprovados (16 capítulos, 36 artigos). Informações específicas—incluindo a data de fundação, presidência, orientador, membros da direção, contactos oficiais e eventos reais—aguardam confirmação da presidência do clube.',
-      constitutionLink: 'Estatutos Aprovados do Clube',
-      constitutionModalTitle: 'Estatutos Aprovados do Clube',
-      constitutionModalBody: 'Os estatutos do clube (16 capítulos, 36 artigos) encontram-se aprovados. Nos termos dos artigos 24.º e 26.º, cada atividade futura e a utilização pública do emblema universitário continuam sujeitas às autorizações necessárias. A transferência pública do documento permanece desativada até autorização.',
+      pendingHistoryBody: 'A data de fundação, o presidente, o orientador, os membros da direção, os canais de contacto oficiais e os próximos eventos serão publicados aqui assim que confirmados.',
       announcementsEmptyBody: 'Ainda não existem avisos verificados disponíveis. As atividades não aprovadas não podem ser divulgadas como eventos oficiais do clube.',
       pastTermsEmpty: 'Os mandatos anteriores ainda não se encontram arquivados.',
       socialEmpty: 'O correio eletrónico oficial, telefone, WhatsApp, Instagram e morada da sede aguardam confirmação da presidência do clube.',
@@ -101,39 +86,16 @@
           ),
           D.el('div', { className: 'empty-state' }, [
             D.el('h3', { text: c.pendingHistoryTitle }),
-            D.el('p', { text: c.pendingHistoryBody }),
-            D.el('button', {
-              type: 'button',
-              className: 'action-link',
-              style: 'margin-block-start:0.75rem;background:none;border:0;padding:0;cursor:pointer;font:inherit;',
-              text: c.constitutionLink + ' →',
-              onClick: () => {
-                const dlg = D.el('dialog', {
-                  className: 'lightbox-dialog',
-                  closedby: 'any',
-                  'aria-labelledby': 'constitution-dlg-title'
-                });
-                dlg.append(
-                  D.el('div', { className: 'lightbox__bar' }, [
-                    D.el('h1', { id: 'constitution-dlg-title', className: 'lightbox__title', text: c.constitutionModalTitle }),
-                    D.el('form', { method: 'dialog' }, [
-                      D.el('button', { type: 'submit', className: 'btn btn--sm btn--ghost-dark', text: I.t('nav.close', lang), autofocus: true })
-                    ])
-                  ]),
-                  D.el('div', { style: 'padding:1.5rem;color:#fff;max-inline-size:58ch;line-height:1.6;' }, [
-                    D.el('p', { text: c.constitutionModalBody })
-                  ])
-                );
-                dlg.addEventListener('close', () => dlg.remove());
-                D.enableDialogLightDismiss(dlg);
-                document.body.appendChild(dlg);
-                dlg.showModal();
-              }
-            })
+            D.el('p', { text: c.pendingHistoryBody })
           ])
         ])
       ])
     );
+    const charter = await Data.getCharter();
+    if (charter) {
+      host.appendChild(CB.aims(charter, lang));
+      host.appendChild(CB.principles(charter, lang));
+    }
   }
 
   async function renderAnnouncements() {
@@ -209,7 +171,8 @@
     const pick = (o) => D.pickLocalized(o, lang);
     const c = extra[lang] || extra.en;
     const { terms, members } = await Data.getLeadership();
-    const termLabel = terms[0]?.label || I.t('leadership.currentTerm', lang);
+    const termLabel = I.t('leadership.currentTerm', lang);
+    const charter = await Data.getCharter();
 
     host.appendChild(header(I.t('demoBannerBadge', lang), I.t('leadership.title', lang), I.t('leadership.lead', lang)));
     host.appendChild(
@@ -234,7 +197,8 @@
           D.el('div', { className: 'empty-state' }, [
             D.el('h3', { text: I.t('leadership.pastTerms', lang) }),
             D.el('p', { text: c.pastTermsEmpty })
-          ])
+          ]),
+          charter ? CB.governanceNotes(charter, lang) : null
         ])
       ])
     );
@@ -276,7 +240,7 @@
           D.el('article', { id: g.id, className: 'panel' }, [
             D.el('div', { style: 'display:flex;gap:0.5rem;align-items:center;' }, [
               D.el('span', { className: 'tag tag--cobalt', text: '0' + (i + 1) }),
-              D.el('span', { className: 'tag', text: g.category })
+              D.el('span', { className: 'tag', text: pick(g.category) })
             ]),
             D.el('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block:0.65rem 0.45rem;', text: pick(g.title) }),
             D.el('p', { style: 'color:var(--color-ink-muted);', text: pick(g.body) })
@@ -337,6 +301,8 @@
         ])
       ])
     );
+    const charter = await Data.getCharter();
+    if (charter) host.appendChild(CB.membershipInfo(charter, lang));
   }
 
   function eBadgeCitrus(text) {

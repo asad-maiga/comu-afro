@@ -1,6 +1,6 @@
 ﻿(function (global) {
   'use strict';
-  const { DOM: D, I18n: I, DataService: Data, PublicShell: S } = global.COMU_AFRO;
+  const { DOM: D, I18n: I, DataService: Data, PublicShell: S, CharterBlocks: CB } = global.COMU_AFRO;
 
   const copy = {
     en: {
@@ -8,7 +8,7 @@
       heroTitlePre: 'Welcome to ',
       heroTitleAccent: 'comu-afro',
       heroLead: 'Different cultures, a shared future — celebrating Africa’s cultural diversity, strengthening friendship and solidarity, and supporting student development at Çanakkale Onsekiz Mart University.',
-      heroPrimary: 'Explore Events',
+      heroPrimary: 'Our Activities',
       heroSecondary: 'Who We Are',
       heroChip: 'Çanakkale · Student Life',
       whoHeading: 'Who Are We?',
@@ -30,15 +30,15 @@
       passTitle: 'ÇOMÜ AFRO Student Club',
       joinHeading: 'Ready to feel at home in Çanakkale?',
       joinBody: 'Open to eligible ÇOMÜ students who share our objectives — explore membership or organizational roles.',
-      joinBtn: 'Explore Membership Demo',
-      leadershipBtn: 'Meet Leadership'
+      joinBtn: 'Apply for Membership',
+      leadershipBtn: 'Club Bodies'
     },
     fr: {
       heroTag: 'Club étudiant ÇOMÜ AFRO · Çanakkale',
       heroTitlePre: 'Bienvenue sur ',
       heroTitleAccent: 'comu-afro',
       heroLead: 'Des cultures différentes, un avenir commun — promouvoir la diversité culturelle africaine, renforcer l’amitié et la solidarité et soutenir le développement étudiant à ÇOMÜ.',
-      heroPrimary: 'Voir les événements',
+      heroPrimary: 'Nos activités',
       heroSecondary: 'Qui sommes-nous',
       heroChip: 'Çanakkale · Vie Étudiante',
       whoHeading: 'Qui sommes-nous ?',
@@ -60,7 +60,7 @@
       passTitle: 'Club étudiant ÇOMÜ AFRO',
       joinHeading: 'Prêt à trouver votre place à Çanakkale ?',
       joinBody: 'Ouvert aux étudiants éligibles de ÇOMÜ qui partagent nos objectifs — découvrez l’adhésion ou l’organisation du club.',
-      joinBtn: 'Formulaire d’adhésion',
+      joinBtn: 'Demander l’adhésion',
       leadershipBtn: 'Voir la structure'
     },
     tr: {
@@ -68,7 +68,7 @@
       heroTitlePre: 'Hoş geldiniz: ',
       heroTitleAccent: 'comu-afro',
       heroLead: 'Farklı kültürler, ortak bir gelecek — Afrika’nın kültürel çeşitliliğini tanıtan, öğrenciler arasında dostluk ve dayanışmayı güçlendiren ÇOMÜ öğrenci kulübü.',
-      heroPrimary: 'Etkinlikleri İncele',
+      heroPrimary: 'Faaliyetlerimiz',
       heroSecondary: 'Biz Kimiz?',
       heroChip: 'Çanakkale · Öğrenci Yaşamı',
       whoHeading: 'Biz Kimiz?',
@@ -90,7 +90,7 @@
       passTitle: 'ÇOMÜ AFRO Öğrenci Kulübü',
       joinHeading: 'Çanakkale’de topluluğa katılmaya hazır mısınız?',
       joinBody: 'Kulübün amaçlarını benimseyen ÇOMÜ öğrencilerine açıktır — üyelik sürecini ve kulüp organlarını inceleyin.',
-      joinBtn: 'Örnek Üyelik Formu',
+      joinBtn: 'Üyelik Başvurusu',
       leadershipBtn: 'Kulüp Organları'
     },
     ar: {
@@ -98,7 +98,7 @@
       heroTitlePre: 'مرحباً بكم في ',
       heroTitleAccent: 'comu-afro',
       heroLead: 'ثقافات متنوعة، ومستقبل مشترك — نحتفي بالتنوع الثقافي الإفريقي، ونعزز الصداقة والتضامن بين الطلاب، وندعم تطورهم في جامعة تشاناكالي 18 مارس، وأبوابنا مفتوحة لجميع طلاب الجامعة المؤهلين.',
-      heroPrimary: 'استكشف الأنشطة',
+      heroPrimary: 'أنشطتنا',
       heroSecondary: 'من نحن',
       heroChip: 'تشاناكالي · الحياة الطلابية',
       whoHeading: 'من نحن؟',
@@ -120,7 +120,7 @@
       passTitle: 'النادي الطلابي ÇOMÜ AFRO',
       joinHeading: 'هل أنت مستعد للانضمام إلينا في تشاناكالي؟',
       joinBody: 'مفتوح لجميع طلاب جامعة تشاناكالي 18 مارس المؤهلين ممن يشاركوننا أهدافنا — استكشف العضوية وهيكل النادي.',
-      joinBtn: 'استكشف نموذج العضوية',
+      joinBtn: 'قدّم طلب العضوية',
       leadershipBtn: 'هيكل النادي'
     },
     pt: {
@@ -128,7 +128,7 @@
       heroTitlePre: 'Bem-vindo ao ',
       heroTitleAccent: 'comu-afro',
       heroLead: 'Culturas diferentes, um futuro partilhado — celebrar a diversidade cultural de África, fortalecer a amizade e a solidariedade e apoiar o desenvolvimento estudantil na Universidade Çanakkale Onsekiz Mart.',
-      heroPrimary: 'Explorar Atividades',
+      heroPrimary: 'As nossas atividades',
       heroSecondary: 'Quem Somos',
       heroChip: 'Çanakkale · Vida Estudantil',
       whoHeading: 'Quem Somos?',
@@ -150,7 +150,7 @@
       passTitle: 'Clube Estudantil ÇOMÜ AFRO',
       joinHeading: 'Pronto para se juntar a nós em Çanakkale?',
       joinBody: 'Aberto a estudantes elegíveis da ÇOMÜ que partilhem os nossos objetivos — explore a adesão ou a estrutura do clube.',
-      joinBtn: 'Explorar Adesão (Exemplo)',
+      joinBtn: 'Candidatar-me',
       leadershipBtn: 'Estrutura do Clube'
     }
   };
@@ -178,8 +178,7 @@
     const pick = (o) => D.pickLocalized(o, lang);
     const e = D.el;
 
-    const [events, media, anns, guides] = await Promise.all([
-      Data.getEvents(),
+    const [media, anns, guides] = await Promise.all([
       Data.getMedia(),
       Data.getAnnouncements({ includeExpired: false }),
       Data.getGuides()
@@ -200,7 +199,7 @@
             ]),
             e('p', { className: 'isa-hero__lead', text: c.heroLead }),
             e('div', { className: 'isa-hero__actions' }, [
-              e('a', { href: 'events.html', className: 'btn btn--primary', text: c.heroPrimary }),
+              e('a', { href: 'events.html#faaliyet-alanlari', className: 'btn btn--primary', text: c.heroPrimary }),
               e('a', { href: '#who-we-are', className: 'btn btn--outline', text: c.heroSecondary })
             ])
           ]),
@@ -294,38 +293,17 @@
       ])
     );
 
-    // 4. Upcoming Events (2 Sample Ticket Cards)
-    const ticketCards = await Promise.all(
-      events.slice(0, 2).map(async (ev, idx) => {
-        const cover = await S.resolveMediaUrl(ev.coverMediaId);
-        return e('article', { className: 'ticket-card' + (idx === 1 ? ' ticket-card--alt' : '') }, [
-          e('img', { src: cover, alt: pick(ev.title), className: 'ticket-card__media', loading: 'lazy' }),
-          e('div', { className: 'ticket-card__body' }, [
-            e('div', {}, [
-              e('h3', { className: 'ticket-card__title', text: pick(ev.title) }),
-              e('p', { className: 'ticket-card__desc', text: pick(ev.summary) })
-            ]),
-            e('div', { className: 'ticket-card__divider' }, [
-              e('time', { className: 'ticket-card__date', datetime: ev.startDate, text: D.formatDate(ev.startDate, lang) }),
-              e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), className: 'btn btn--white btn--sm', text: c.learnMore })
-            ])
-          ])
-        ]);
-      })
-    );
-
-    host.append(
-      e('section', { className: 'isa-events-sec' }, [
-        e('div', { className: 'container' }, [
-          e('div', { className: 'section-center-head' }, [
-            e('span', { className: 'eyebrow', text: c.eventsEyebrow }),
-            e('h2', { text: c.eventsTitle }),
-            e('p', { text: c.eventsLead })
-          ]),
-          e('div', { className: 'ticket-grid' }, ticketCards)
-        ])
-      ])
-    );
+    // 4. Activity areas and aims. Approved events appear on events.html.
+    const charter = await Data.getCharter();
+    if (charter) {
+      const sec = CB.activities(charter, lang, { compact: true });
+      const allLink = e('p', { className: 'charter-more' }, [
+        e('a', { href: 'events.html#faaliyet-alanlari', className: 'btn btn--outline', text: c.heroPrimary + ' →' })
+      ]);
+      sec.querySelector('.container').appendChild(allLink);
+      host.append(sec);
+      host.append(CB.aims(charter, lang));
+    }
 
     // 5. Compact Student Resources & Notice Frame
     const notice = anns[0];
@@ -347,7 +325,7 @@
               guides.slice(0, 3).map((g) =>
                 e('a', { href: 'student-guide.html#' + encodeURIComponent(g.id), className: 'guide-mini-card' }, [
                   e('div', {}, [
-                    e('span', { className: 'tag', style: 'margin-block-end:0.55rem;', text: g.category }),
+                    e('span', { className: 'tag', style: 'margin-block-end:0.55rem;', text: pick(g.category) }),
                     e('h3', { text: pick(g.title) }),
                     e('p', { style: 'margin-block-start:0.35rem;', text: pick(g.body).slice(0, 96) + '…' })
                   ]),

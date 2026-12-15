@@ -1,8 +1,18 @@
 (function (global) {
   'use strict';
-  const { DOM: D, I18n: I, DataService: Data, PublicShell: S, FormService: F } = global.COMU_AFRO;
+  const { DOM: D, I18n: I, DataService: Data, PublicShell: S, FormService: F, CharterBlocks: CB } = global.COMU_AFRO;
 
   const state = { timeframe: 'all', category: 'all', query: '' };
+
+  // Event categories match the activity groups in data/club/charter.js.
+  const CATEGORY_LABELS = {
+    culture: { en: 'Culture & Arts', fr: 'Culture & arts', tr: 'Kültür ve Sanat', ar: 'الثقافة والفنون', pt: 'Cultura e Artes' },
+    academic: { en: 'Academic', fr: 'Académique', tr: 'Akademik', ar: 'أكاديمي', pt: 'Académico' },
+    community: { en: 'Welcome & Integration', fr: 'Accueil & intégration', tr: 'Tanışma ve Uyum', ar: 'التعارف والاندماج', pt: 'Acolhimento e Integração' },
+    career: { en: 'Career & Projects', fr: 'Carrière & projets', tr: 'Kariyer ve Proje', ar: 'المسار المهني والمشاريع', pt: 'Carreira e Projetos' },
+    social: { en: 'Volunteering & Sports', fr: 'Bénévolat & sport', tr: 'Gönüllülük ve Spor', ar: 'التطوع والرياضة', pt: 'Voluntariado e Desporto' }
+  };
+  const categoryLabel = (cat, lang) => (CATEGORY_LABELS[cat] ? D.pickLocalized(CATEGORY_LABELS[cat], lang) : cat);
 
   async function renderEventsList() {
     const host = document.getElementById('main-content');
@@ -37,7 +47,7 @@
         if (state.timeframe === 'past' && isUpcoming) return false;
         if (state.category !== 'all' && ev.category !== state.category) return false;
         if (q) {
-          const hay = [pick(ev.title), pick(ev.summary), pick(ev.location), ev.category].join(' ').toLowerCase();
+          const hay = [pick(ev.title), pick(ev.summary), pick(ev.location), categoryLabel(ev.category, lang)].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -64,7 +74,7 @@
             e('div', { className: 'event-item-card__body' }, [
               e('div', {}, [
                 e('div', { style: 'display:flex;flex-wrap:wrap;gap:0.4rem;margin-block-end:0.65rem;' }, [
-                  e('span', { className: 'tag tag--cobalt', text: ev.category }),
+                  e('span', { className: 'tag tag--cobalt', text: categoryLabel(ev.category, lang) }),
                   e('span', { className: 'tag', text: statusText })
                 ]),
                 e('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block-end:0.4rem;' }, [
@@ -107,7 +117,7 @@
         e('button', {
           type: 'button',
           className: 'filter-pill' + (state.category === cat ? ' is-active' : ''),
-          text: cat === 'all' ? I.t('events.all', lang) : cat,
+          text: cat === 'all' ? I.t('events.all', lang) : categoryLabel(cat, lang),
           onClick: (ev) => {
             state.category = cat;
             catBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-active'));
@@ -138,6 +148,18 @@
       pt: 'Filtrar e Pesquisar ▾'
     };
 
+    const charter = await Data.getCharter();
+
+    if (!allEvents.length) {
+      host.appendChild(
+        e('section', { className: 'page-body' }, [
+          e('div', { className: 'container--narrow' }, [CB.noEvents(lang)])
+        ])
+      );
+      if (charter) host.appendChild(CB.activities(charter, lang));
+      return;
+    }
+
     host.appendChild(
       e('section', { className: 'page-body' }, [
         e('div', { className: 'container events-layout' }, [
@@ -164,6 +186,7 @@
     );
 
     await updateGrid();
+    if (charter) host.appendChild(CB.activities(charter, lang));
   }
 
   async function renderEventDetail(settings) {
@@ -219,7 +242,7 @@
         e('div', { className: 'container hero-split' }, [
           e('div', {}, [
             e('a', { href: 'events.html', className: 'action-link', style: 'margin-block-end:1rem;', text: '← ' + I.t('events.title', lang) }),
-            e('div', { style: 'margin-block-end:0.6rem;' }, [e('span', { className: 'tag tag--cobalt', text: ev.category })]),
+            e('div', { style: 'margin-block-end:0.6rem;' }, [e('span', { className: 'tag tag--cobalt', text: categoryLabel(ev.category, lang) })]),
             e('h1', { className: 'page-header__title', text: pick(ev.title) }),
             e('p', { className: 'page-header__lead', text: `${D.formatDate(ev.startDate, lang, true)} · ${pick(ev.location)}` })
           ]),

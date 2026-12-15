@@ -123,8 +123,14 @@
     return [...list].sort((a, b) => (a.order || 0) - (b.order || 0));
   }
 
+  async function getCharter() {
+    const data = getDemoData();
+    return typeof data.charter === 'function' ? data.charter() : null;
+  }
+
   global.COMU_AFRO = global.COMU_AFRO || {};
   global.COMU_AFRO.DataService = {
+    getCharter,
     getSettings,
     getPageContent,
     getEvents,

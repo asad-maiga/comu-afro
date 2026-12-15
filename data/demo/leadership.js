@@ -7,7 +7,7 @@
     return [
       {
         id: 'term-current',
-        label: 'Governance Structure (Constitution)',
+        label: 'Club Structure',
         isCurrent: true,
         order: 1
       }
@@ -199,7 +199,7 @@
         bio: {
           en: 'Elected by the General Assembly via secret voting. Reviews club activities, financial records, required registers, and annual activity reports.',
           fr: 'Élu par l’Assemblée générale à bulletin secret. Contrôle les activités du club, les comptes financiers, les registres obligatoires et les rapports annuels.',
-          tr: 'Genel Kurul tarafından gizli oyla seçilir. Kulüp faaliyetlerini, gelir-gider kayıtlarını, defterleri ve yılsonu faaliyet raporunun tüzüğe uygunluğunu denetler.',
+          tr: 'Genel Kurul tarafından gizli oyla seçilir. Kulüp faaliyetlerini, gelir-gider kayıtlarını, defterleri ve yılsonu faaliyet raporunu denetler.',
           ar: 'تنتخبها الجمعية العمومية بالاقتراع السري، وتراجع أنشطة النادي وسجلاته المالية والدفاتر المطلوبة وتقارير النشاط السنوية.',
           pt: 'Eleito pela Assembleia Geral por voto secreto. Verifica as atividades do clube, os registos financeiros, os livros obrigatórios e os relatórios anuais.'
         },

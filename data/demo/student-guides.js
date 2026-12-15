@@ -9,7 +9,7 @@
         id: 'gd-1',
         status: 'published',
         order: 1,
-        category: 'Membership',
+        category: { en: 'Membership', fr: 'Adhésion', tr: 'Üyelik', ar: 'العضوية', pt: 'Adesão' },
         title: {
           en: 'Joining the Club',
           fr: 'Rejoindre le club',
@@ -29,7 +29,7 @@
         id: 'gd-2',
         status: 'published',
         order: 2,
-        category: 'Exchange',
+        category: { en: 'Exchange', fr: 'Échanges', tr: 'Etkileşim', ar: 'التبادل', pt: 'Intercâmbio' },
         title: {
           en: 'Peer Connection & Cultural Exchange',
           fr: 'Échanges culturels et entraide',
@@ -49,7 +49,7 @@
         id: 'gd-3',
         status: 'published',
         order: 3,
-        category: 'Integration',
+        category: { en: 'Integration', fr: 'Intégration', tr: 'Uyum', ar: 'الاندماج', pt: 'Integração' },
         title: {
           en: 'University Integration & Approved Activities',
           fr: 'Intégration universitaire et activités approuvées',

@@ -4,8 +4,8 @@
   global.COMU_AFRO.LOCALES = global.COMU_AFRO.LOCALES || {};
 
   global.COMU_AFRO.LOCALES.fr = {
-    demoBannerBadge: 'STATUTS APPROUVÉS · DÉTAILS EN ATTENTE',
-    demoBannerText: 'Contenu issu des statuts approuvés du club. La date de fondation, les responsables, les événements, les médias et les contacts officiels sont en attente de la présidence.',
+    demoBannerBadge: 'CLUB ÉTUDIANT ÇOMÜ AFRO',
+    demoBannerText: 'La date de fondation, les responsables, les événements, les photos et les coordonnées officielles seront publiés dès confirmation par le club.',
     skipToContent: 'Aller au contenu principal',
     nav: {
       home: 'Accueil',
@@ -44,7 +44,7 @@
     },
     events: {
       title: 'Événements et Activités',
-      lead: 'Domaines d’activité culturels, académiques et d’accueil prévus par les statuts. Toute activité nécessite l’approbation du conseiller et de l’université.',
+      lead: 'Les activités culturelles, académiques et d’accueil du club. Chaque événement se tient avec l’accord du conseiller du club et de l’université.',
       all: 'Tous',
       upcoming: 'À venir',
       past: 'Passés',
@@ -81,18 +81,18 @@
     },
     leadership: {
       title: 'Gouvernance et Organes du Club',
-      lead: 'Structure organisationnelle définie dans les statuts approuvés du club. Les informations sur la présidence, le conseiller et les membres du conseil sont en attente.',
-      currentTerm: 'Structure statutaire',
+      lead: 'L’organisation du club. Les noms du président, du conseiller et des membres du bureau seront bientôt publiés.',
+      currentTerm: 'Structure du club',
       pastTerms: 'Archives des mandats précédents'
     },
     guide: {
       title: 'Guide Étudiant',
-      lead: 'Repères issus des statuts du club sur l’adhésion, les échanges interculturels et l’intégration universitaire.',
-      placeholderNotice: 'Vérification requise : les démarches officielles de titre de séjour, santé et inscription universitaire ne relèvent pas des statuts et doivent être confirmées auprès des autorités turques et de ÇOMÜ.'
+      lead: 'L’essentiel pour adhérer au club, rencontrer d’autres étudiants et s’intégrer à la vie universitaire.',
+      placeholderNotice: 'À noter : les démarches de titre de séjour, d’assurance santé et d’inscription universitaire doivent être confirmées auprès des autorités turques compétentes et de l’Université Çanakkale Onsekiz Mart.'
     },
     membership: {
-      title: 'Demande d’Adhésion (Démo)',
-      lead: 'Démontre le parcours d’adhésion avec des données fictives pré-remplies ; aucune donnée n’est envoyée ni stockée.',
+      title: 'Demande d’adhésion',
+      lead: 'Ouverte à tous les étudiants de ÇOMÜ qui partagent les objectifs du club. Les candidatures sont examinées par le Bureau exécutif.',
       disabledTitle: 'Adhésions désactivées',
       disabledText: 'Cette section est actuellement indisponible.',
       prefillBtn: 'Réinitialiser l’exemple',
@@ -104,7 +104,7 @@
     },
     contact: {
       title: 'Contact et Informations Institutionnelles',
-      lead: 'Rattachement institutionnel issu des statuts approuvés du club. L’e-mail, le téléphone et les réseaux officiels sont en attente de la présidence.',
+      lead: 'Le club relève de la Direction de la santé, de la culture et des sports de l’Université Çanakkale Onsekiz Mart. L’e-mail, le téléphone et les réseaux sociaux officiels seront bientôt communiqués.',
       formHeading: 'Message de contact simulé (Démo)',
       formNote: 'Exemple pré-rempli uniquement — aucun e-mail n’est envoyé.',
       sendBtn: 'Simuler l’envoi'
@@ -130,7 +130,7 @@ window.COMU_AFRO.LOCALES.fr.interface = {"s0": "Mission", "s1": "Vision", "s2": 
 ;(function (global) {
   const loc = global.COMU_AFRO.LOCALES.fr;
   loc.events = loc.events || {};
-  loc.events.lead = 'Domaines d’activité culturels, académiques et d’accueil prévus par les statuts (soumis à approbation universitaire).';
+  loc.events.lead = 'Les activités culturelles, académiques et d’accueil du club. Chaque événement se tient avec l’accord du conseiller du club et de l’université.';
   loc.form = {
     fullName: 'Nom complet (Exemple)',
     email: 'Adresse e-mail (Exemple)',

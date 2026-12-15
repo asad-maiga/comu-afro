@@ -4,8 +4,8 @@
   global.COMU_AFRO.LOCALES = global.COMU_AFRO.LOCALES || {};
 
   global.COMU_AFRO.LOCALES.tr = {
-    demoBannerBadge: 'ONAYLANMIŞ TÜZÜK · BİLGİLER BEKLENİYOR',
-    demoBannerText: 'İçerikler onaylanmış kulüp tüzüğünden derlenmiştir. Kuruluş tarihi, görevli isimleri, etkinlikler, medya ve resmî iletişim bilgileri kulüp başkanından beklenmektedir.',
+    demoBannerBadge: 'ÇOMÜ AFRO ÖĞRENCİ KULÜBÜ',
+    demoBannerText: 'Kuruluş tarihi, görevli isimleri, etkinlikler, fotoğraflar ve resmî iletişim bilgileri kulüp tarafından teyit edildiğinde yayımlanacaktır.',
     skipToContent: 'Ana içeriğe geç',
     nav: {
       home: 'Ana Sayfa',
@@ -44,7 +44,7 @@
     },
     events: {
       title: 'Etkinlikler ve Faaliyet Alanları',
-      lead: 'Kulüp tüzüğünde tanımlanan kültürel, akademik ve tanışma faaliyet alanları. Tüm etkinlikler Kulüp Danışmanı ve üniversite izniyle düzenlenir.',
+      lead: 'Kulübün kültürel, akademik ve tanışma faaliyetleri. Tüm etkinlikler Kulüp Danışmanı ve üniversitenin onayıyla düzenlenir.',
       all: 'Tümü',
       upcoming: 'Yaklaşan',
       past: 'Geçmiş',
@@ -81,18 +81,18 @@
     },
     leadership: {
       title: 'Kulüp Organları ve Yönetim Yapısı',
-      lead: 'Onaylanmış kulüp tüzüğünde tanımlanan kurumsal yapı. Kulüp başkanı, danışman ve yönetim kurulu üyelerinin bilgileri beklenmektedir.',
+      lead: 'Kulübün nasıl yönetildiği. Kulüp başkanı, danışman ve yönetim kurulu üyelerinin isimleri yakında yayımlanacaktır.',
       currentTerm: 'Kulüp Yapısı',
       pastTerms: 'Önceki Dönemler Arşivi'
     },
     guide: {
       title: 'Öğrenci Rehberi',
-      lead: 'Kulübe katılım, kültürlerarası etkileşim ve üniversite yaşamına uyum hakkında temel bilgiler.',
-      placeholderNotice: 'Doğrulama notu: Resmî ikamet izni, sağlık sigortası ve üniversite kayıt işlemleri kulübün sorumluluğunda değildir; yetkili Türk makamları ve ÇOMÜ ile teyit edilmelidir.'
+      lead: 'Kulübe katılım, diğer öğrencilerle tanışma ve üniversite yaşamına uyum hakkında temel bilgiler.',
+      placeholderNotice: 'Not: İkamet izni, sağlık sigortası ve üniversite kayıt işlemleri yetkili Türk makamları ve Çanakkale Onsekiz Mart Üniversitesi ile teyit edilmelidir.'
     },
     membership: {
-      title: 'Üyelik Başvurusu (Demo)',
-      lead: 'Öğrencilerin nasıl başvurabileceğini gösterir. Önceden doldurulmuş kurgusal veriler kullanır; hiçbir bilgi gönderilmez veya saklanmaz.',
+      title: 'Üyelik Başvurusu',
+      lead: 'Kulübün amaçlarını benimseyen tüm ÇOMÜ öğrencilerine açıktır. Başvurular Yönetim Kurulu tarafından değerlendirilir.',
       disabledTitle: 'Üyelik Başvuruları Devre Dışı',
       disabledText: 'Bu bölüm şu anda kullanılamıyor.',
       prefillBtn: 'Örnek Veriyi Sıfırla',
@@ -104,7 +104,7 @@
     },
     contact: {
       title: 'İletişim ve Kurumsal Bilgiler',
-      lead: 'Onaylanmış kulüp tüzüğünde yer alan kurumsal bağlılık bilgileri. Resmî e-posta, telefon ve sosyal medya hesapları kulüp başkanından beklenmektedir.',
+      lead: 'Kulüp, Çanakkale Onsekiz Mart Üniversitesi Sağlık Kültür ve Spor Daire Başkanlığı bünyesinde faaliyet gösterir. Resmî e-posta, telefon ve sosyal medya hesapları yakında paylaşılacaktır.',
       formHeading: 'Simüle Edilmiş İletişim Mesajı (Demo)',
       formNote: 'Yalnızca önceden doldurulmuş örnek mesaj — gönderildiğinde e-posta iletilmez.',
       sendBtn: 'Mesajı Simüle Et'
@@ -130,7 +130,7 @@ window.COMU_AFRO.LOCALES.tr.interface = {"s0": "Misyon", "s1": "Vizyon", "s2": "
 ;(function (global) {
   const loc = global.COMU_AFRO.LOCALES.tr;
   loc.events = loc.events || {};
-  loc.events.lead = 'Kulüp tüzüğünde tanımlanan kültürel, akademik ve tanışma faaliyet alanları (üniversite iznine tabidir).';
+  loc.events.lead = 'Kulübün kültürel, akademik ve tanışma faaliyetleri. Tüm etkinlikler Kulüp Danışmanı ve üniversitenin onayıyla düzenlenir.';
   loc.form = {
     fullName: 'Ad Soyad (Örnek)',
     email: 'E-posta Adresi (Örnek)',

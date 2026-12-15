@@ -10,7 +10,7 @@
   }
 
   global.COMU_AFRO.DEMO_DATA.announcements = function () {
-    // No verified dated announcements exist in the constitution; unapproved events cannot be published as official activities (Article 26).
+    // Add announcements here once approved. Events not approved by the university are never announced as official.
     return [];
   };
 })(window);

@@ -68,7 +68,7 @@ python scripts/serve_pages.py 8081 _site
 ## 5. Yayından önce kontrol listesi
 
 - [ ] Kulüp başkanından: kuruluş tarihi, yönetim kadrosu, iletişim kanalları (`data/demo/settings.js`, `leadership.js`)
-- [ ] ÇOMÜ amblemli logonun herkese açık kullanımı için izin
+- [x] ÇOMÜ amblemli logonun herkese açık kullanımı için izin (teyit edildi)
 - [ ] Temsili (yapay zekâ ile üretilmiş) görsellerin gerçek, izinli fotoğraflarla değiştirilmesi
 - [ ] Gerçek etkinlik ve duyurular (şu an örnek/önerilen içerik)
 - [ ] Form servisinin bağlanması ve bir deneme gönderimi

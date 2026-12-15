@@ -650,3 +650,160 @@
   font-size: 1.02rem;
   line-height: 1.7;
 }
+
+/* ---------- Club content sections (aims, activities, principles) ---------- */
+.charter-sec {
+  padding-block: var(--space-8);
+}
+
+.charter-sec--tint {
+  background: var(--color-lilac-tint);
+}
+
+.charter-more {
+  margin-block-start: var(--space-5);
+  text-align: center;
+}
+
+.charter-aims {
+  list-style: none;
+  counter-reset: aim;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  max-inline-size: 980px;
+  margin-inline: auto;
+  padding: 0;
+}
+
+@media (min-width: 760px) {
+  .charter-aims {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.charter-aims li {
+  counter-increment: aim;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.charter-aims li::before {
+  content: counter(aim, decimal-leading-zero);
+  flex-shrink: 0;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-lilac);
+  color: var(--color-violet);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 700px) {
+  .activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .activity-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.activity-card__media {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.activity-card__body {
+  padding: 1.15rem 1.25rem 1.35rem;
+}
+
+.activity-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-violet);
+  margin-block-end: 0.6rem;
+}
+
+.activity-card__summary {
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+}
+
+.activity-card__list,
+.check-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.activity-card__list li,
+.check-list li {
+  position: relative;
+  padding-inline-start: 1.5rem;
+  font-size: 0.93rem;
+  color: var(--color-ink);
+}
+
+.activity-card__list li::before,
+.check-list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.2rem;
+  inset-block-start: 0.5em;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-purple);
+}
+
+.member-card--duties .check-list li::before {
+  background: var(--color-violet);
+  border-radius: 2px;
+}
+
+.principle-card h3,
+.member-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-violet);
+  margin-block: 0.6rem 0.5rem;
+}
+
+.member-card h3 {
+  margin-block-start: 0;
+}
+
+.principle-card p,
+.member-card p {
+  color: var(--color-ink-muted);
+}
