@@ -220,7 +220,6 @@
               dir: code === 'ar' ? 'rtl' : 'ltr',
               className: 'lang-switch__btn' + (code === lang ? ' is-active' : ''),
               'aria-pressed': String(code === lang),
-              style: 'padding:0.2rem 0.4rem;font-size:0.71rem;',
               text: (langMeta[code] && langMeta[code].name) || code.toUpperCase(),
               onClick: () => {
                 D.setLang(code);

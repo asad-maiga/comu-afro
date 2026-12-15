@@ -131,9 +131,9 @@
 .lang-switch__btn {
   border: 0;
   background: transparent;
-  padding: 0.26rem 0.55rem;
+  padding: 0.25rem 0.5rem;
   border-radius: var(--radius-pill);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
