@@ -423,7 +423,9 @@
                 e('div', { className: 'site-footer__contact-col' }, [
                   e('h3', { className: 'site-footer__heading', text: t('contact') }),
                   navlink('contact', 'contact'),
-                  e('p', { text: settings.contact?.email || c.social }),
+                  settings.contact?.email
+                    ? e('a', { href: 'mailto:' + settings.contact.email, dir: 'ltr', text: settings.contact.email })
+                    : e('p', { text: c.social }),
                   e('p', { text: D.pickLocalized(settings.contact?.location, lang) }),
                   e('div', { style: 'margin-block-start:0.45rem;' }, [footerLangSelect()])
                 ])

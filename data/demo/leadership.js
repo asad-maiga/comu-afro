@@ -7,97 +7,40 @@
     return [
       {
         id: 'term-current',
-        label: 'Club Structure',
+        label: 'Current Board',
         isCurrent: true,
         order: 1
       }
     ];
   };
 
+  // Real club officers, as provided by the club president (no photos, by request).
   global.COMU_AFRO.DEMO_DATA.leadershipMembers = function () {
     const now = new Date().toISOString();
+    const person = (id, order, group, name, role, title) => ({
+      id, termId: 'term-current', order, status: 'published', group,
+      name: { en: name, fr: name, tr: name, ar: name, pt: name },
+      role, department: title || null, bio: null, socialUrl: '', createdAt: now, updatedAt: now
+    });
     return [
-      {
-        id: 'ldr-advisor',
-        termId: 'term-current',
-        order: 1,
-        status: 'published',
-        name: {
-          en: 'Awaiting Confirmation',
-          fr: 'En attente de confirmation',
-          tr: 'Bilgi Bekleniyor',
-          ar: 'بانتظار التأكيد',
-          pt: 'Aguarda Confirmação'
-        },
-        avatarSrc: 'assets/images/avatar-1.svg',
-        role: {
-          en: 'Club Advisor',
-          fr: 'Conseiller du club',
-          tr: 'Kulüp Danışmanı',
-          ar: 'مستشار النادي',
-          pt: 'Orientador do Clube'
-        },
-        department: {
-          en: 'ÇOMÜ Academic Staff',
-          fr: 'Corps enseignant de ÇOMÜ',
-          tr: 'ÇOMÜ Öğretim Elemanı',
-          ar: 'عضو هيئة تدريس بجامعة تشاناكالي 18 مارس',
-          pt: 'Docente da ÇOMÜ'
-        },
-        bio: {
-          en: 'Permanent academic staff member of ÇOMÜ. Oversees regulatory compliance, approves activities and records, and guides university relations. Cannot advise more than one club simultaneously.',
-          fr: 'Membre permanent du corps enseignant de ÇOMÜ. Supervise la conformité réglementaire, approuve les activités et les registres, et guide les relations avec l’université.',
-          tr: 'ÇOMÜ kadrolu öğretim elemanı arasından belirlenir. Mevzuata uygunluğu gözetir, etkinlik ve kararları onaylar, üniversite ile ilişkilerde rehberlik eder. Aynı anda birden fazla kulübe danışmanlık yapamaz.',
-          ar: 'يُختار من أعضاء الهيئة التدريسية الدائمين في الجامعة، ويشرف على التزام النادي باللوائح الجامعية، ويعتمد الأنشطة والسجلات، ويوجه علاقات النادي بالجامعة، ولا يجوز له الإشراف على أكثر من نادٍ واحد في الوقت نفسه.',
-          pt: 'Docente efetivo da ÇOMÜ. Assegura a conformidade regulamentar, aprova atividades e registos e orienta as relações com a universidade. Não pode orientar mais de um clube em simultâneo.'
-        },
-        socialUrl: '',
-        createdAt: now,
-        updatedAt: now
-      },
-      {
-        id: 'ldr-president',
-        termId: 'term-current',
-        order: 2,
-        status: 'published',
-        name: {
-          en: 'Awaiting Confirmation',
-          fr: 'En attente de confirmation',
-          tr: 'Bilgi Bekleniyor',
-          ar: 'بانتظار التأكيد',
-          pt: 'Aguarda Confirmação'
-        },
-        avatarSrc: 'assets/images/avatar-2.svg',
-        role: {
-          en: 'Club President',
-          fr: 'Président du club',
-          tr: 'Kulüp Başkanı',
-          ar: 'رئيس النادي',
-          pt: 'Presidente do Clube'
-        },
-        department: {
-          en: '1-Year Term · Re-electable',
-          fr: 'Mandat d’un an · Rééligible',
-          tr: '1 Yıllık Görev · Yeniden Seçilebilir',
-          ar: 'مدة الولاية: سنة واحدة (قابلة للتجديد)',
-          pt: 'Mandato de 1 Ano · Reeligível'
-        },
-        bio: {
-          en: 'Selected by the Executive Board from its members for a one-year term (re-electable; final-year students are ineligible). Chairs the Executive Board and represents the club.',
-          fr: 'Élu par le Conseil exécutif parmi ses membres pour un mandat d’un an (rééligible ; les étudiants en dernière année ne sont pas éligibles). Préside le Conseil exécutif et représente le club.',
-          tr: 'Yönetim Kurulu üyeleri arasından bir yıl süreyle seçilir (yeniden seçilebilir; son sınıf öğrencileri başkan olamaz). Yönetim Kuruluna başkanlık eder ve kulübü temsil eder.',
-          ar: 'ينتخبه مجلس الإدارة من بين أعضائه لمدة سنة واحدة قابلة للتجديد (ولا يحق لطلاب السنة النهائية الترشح للرئاسة). يترأس مجلس الإدارة ويمثل النادي.',
-          pt: 'Eleito pela Direção Executiva entre os seus membros por um mandato de um ano (reeligível; estudantes finalistas não são elegíveis). Preside à Direção Executiva e representa o clube.'
-        },
-        socialUrl: '',
-        createdAt: now,
-        updatedAt: now
-      },
+      person('ldr-advisor', 1, 'advisor', 'Belma ENGİN GÜDER',
+        { en: 'Academic Advisor', fr: 'Conseiller académique', tr: 'Akademik Danışman', ar: 'المستشار الأكاديمي', pt: 'Orientador Académico' },
+        { en: 'Asst. Prof. Dr.', fr: 'Dr, maître de conférences', tr: 'Dr. Öğr. Üyesi', ar: 'أستاذ مساعد دكتور', pt: 'Professor Auxiliar, Dr.' }),
+      person('ldr-board-1', 10, 'board', 'Mufid Sime SAKA', { en: 'President', fr: 'Président', tr: 'Başkan', ar: 'الرئيس', pt: 'Presidente' }),
+      person('ldr-board-2', 11, 'board', 'Atuh Springer MUNJI', { en: 'Vice President', fr: 'Vice-président', tr: 'Başkan Yardımcısı', ar: 'نائب الرئيس', pt: 'Vice-Presidente' }),
+      person('ldr-board-3', 12, 'board', 'Maliki Oumarou ALİO', { en: 'Secretary', fr: 'Secrétaire', tr: 'Sekreter', ar: 'أمين السر', pt: 'Secretário' }),
+      person('ldr-board-4', 13, 'board', 'Ibrahim MOHAMED IBRAHIM', { en: 'External Relations Officer', fr: 'Responsable des relations extérieures', tr: 'Dış İlişkiler Sorumlusu', ar: 'مسؤول العلاقات الخارجية', pt: 'Responsável pelas Relações Externas' }),
+      person('ldr-board-5', 14, 'board', 'Abdelhak LİMAM', { en: 'Communications Officer', fr: 'Responsable de la communication', tr: 'İletişim Sorumlusu', ar: 'مسؤول التواصل والإعلام', pt: 'Responsável pela Comunicação' }),
+      person('ldr-board-6', 15, 'board', 'Adama SILLAH', { en: 'Treasurer', fr: 'Trésorier', tr: 'Muhasebeci', ar: 'أمين الصندوق', pt: 'Tesoureiro' }),
+      person('ldr-board-7', 16, 'board', 'Modou P BALDEH', { en: 'Sports Officer', fr: 'Responsable des sports', tr: 'Spor Sorumlusu', ar: 'مسؤول الرياضة', pt: 'Responsável pelo Desporto' }),
+      person('ldr-board-8', 17, 'board', 'Ny Aina Mirado HELRICK RAJEMISON', { en: 'Sports Officer', fr: 'Responsable des sports', tr: 'Spor Sorumlusu', ar: 'مسؤول الرياضة', pt: 'Responsável pelo Desporto' }),
+      person('ldr-board-9', 18, 'board', 'Mousabou ABOUBAKARY', { en: 'TÖMER Students Officer', fr: 'Responsable des étudiants du TÖMER', tr: 'TÖMER Öğrencileri Sorumlusu', ar: 'مسؤول طلاب مركز اللغة التركية (TÖMER)', pt: 'Responsável pelos Estudantes do TÖMER' }),
       {
         id: 'ldr-assembly',
         termId: 'term-current',
-        order: 3,
+        order: 30,
         status: 'published',
+        group: 'organ',
         name: {
           en: 'All Registered Members',
           fr: 'Tous les membres inscrits',
@@ -105,7 +48,6 @@
           ar: 'جميع الأعضاء المسجلين',
           pt: 'Todos os Membros Inscritos'
         },
-        avatarSrc: 'assets/images/avatar-1.svg',
         role: {
           en: 'General Assembly',
           fr: 'Assemblée générale',
@@ -134,8 +76,9 @@
       {
         id: 'ldr-exec',
         termId: 'term-current',
-        order: 4,
+        order: 31,
         status: 'published',
+        group: 'organ',
         name: {
           en: '7 Regular + 2 Alternate Members',
           fr: '7 titulaires + 2 suppléants',
@@ -143,7 +86,6 @@
           ar: '7 أعضاء أساسيين + عضوان احتياطيان',
           pt: '7 Efetivos + 2 Suplentes'
         },
-        avatarSrc: 'assets/images/avatar-2.svg',
         role: {
           en: 'Executive Board',
           fr: 'Conseil exécutif',
@@ -172,8 +114,9 @@
       {
         id: 'ldr-supervisory',
         termId: 'term-current',
-        order: 5,
+        order: 32,
         status: 'published',
+        group: 'organ',
         name: {
           en: '3 Regular + 3 Alternate Members',
           fr: '3 titulaires + 3 suppléants',
@@ -181,7 +124,6 @@
           ar: '3 أعضاء أساسيين + 3 أعضاء احتياطيين',
           pt: '3 Efetivos + 3 Suplentes'
         },
-        avatarSrc: 'assets/images/avatar-1.svg',
         role: {
           en: 'Supervisory Board',
           fr: 'Conseil de surveillance',

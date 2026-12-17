@@ -81,7 +81,7 @@
     },
     leadership: {
       title: 'Kulüp Organları ve Yönetim Yapısı',
-      lead: 'Kulübün nasıl yönetildiği. Kulüp başkanı, danışman ve yönetim kurulu üyelerinin isimleri yakında yayımlanacaktır.',
+      lead: 'Kulübün akademik danışmanı, yönetim kurulu ve kulüp organları.',
       currentTerm: 'Kulüp Yapısı',
       pastTerms: 'Önceki Dönemler Arşivi'
     },
@@ -104,7 +104,7 @@
     },
     contact: {
       title: 'İletişim ve Kurumsal Bilgiler',
-      lead: 'Kulüp, Çanakkale Onsekiz Mart Üniversitesi Sağlık Kültür ve Spor Daire Başkanlığı bünyesinde faaliyet gösterir. Resmî e-posta, telefon ve sosyal medya hesapları yakında paylaşılacaktır.',
+      lead: 'Kulüp, Çanakkale Onsekiz Mart Üniversitesi Sağlık Kültür ve Spor Daire Başkanlığı bünyesinde faaliyet gösterir. Bize e-posta ile ya da aşağıdaki formla ulaşabilirsiniz.',
       formHeading: 'Simüle Edilmiş İletişim Mesajı (Demo)',
       formNote: 'Yalnızca önceden doldurulmuş örnek mesaj — gönderildiğinde e-posta iletilmez.',
       sendBtn: 'Mesajı Simüle Et'

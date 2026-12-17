@@ -81,7 +81,7 @@
     },
     leadership: {
       title: 'Club Governance & Organs',
-      lead: 'How the club is organised. The names of the club president, advisor and board members will be published soon.',
+      lead: 'How the club is organised: its academic advisor, executive board and club bodies.',
       currentTerm: 'Club Structure',
       pastTerms: 'Previous Terms Archive'
     },
@@ -104,7 +104,7 @@
     },
     contact: {
       title: 'Contact & Institutional Info',
-      lead: 'The club operates within Çanakkale Onsekiz Mart University’s Department of Health, Culture and Sports. Official email, phone and social media accounts will be shared soon.',
+      lead: 'The club operates within Çanakkale Onsekiz Mart University’s Department of Health, Culture and Sports. You can reach us by email or with the form below.',
       formHeading: 'Simulated Contact Message (Demo)',
       formNote: 'Prefilled sample message only — submitting logs locally and does not send any email.',
       sendBtn: 'Simulate Message'

@@ -81,7 +81,7 @@
     },
     leadership: {
       title: 'Órgãos e Estrutura do Clube',
-      lead: 'Como o clube está organizado. Os nomes do presidente, do orientador e dos membros da direção serão publicados em breve.',
+      lead: 'Como o clube está organizado: orientação académica, direção executiva e órgãos do clube.',
       currentTerm: 'Estrutura do Clube',
       pastTerms: 'Arquivo de Mandatos Anteriores'
     },
@@ -104,7 +104,7 @@
     },
     contact: {
       title: 'Contacto e Informação Institucional',
-      lead: 'O clube funciona no âmbito do Departamento de Saúde, Cultura e Desporto da Universidade Çanakkale Onsekiz Mart. O e-mail, telefone e redes sociais oficiais serão divulgados em breve.',
+      lead: 'O clube funciona no âmbito do Departamento de Saúde, Cultura e Desporto da Universidade Çanakkale Onsekiz Mart. Pode contactar-nos por e-mail ou através do formulário abaixo.',
       formHeading: 'Mensagem de Contacto Simulada (Exemplo)',
       formNote: 'Apenas mensagem de exemplo pré-preenchida — não é enviado qualquer correio eletrónico.',
       sendBtn: 'Simular Envio'

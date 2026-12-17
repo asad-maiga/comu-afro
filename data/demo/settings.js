@@ -41,8 +41,9 @@
         eventRegistration: true,
         contact: true
       },
+      foundedDate: '2026-10-14',
       contact: {
-        email: '',
+        email: 'afrocomu17@gmail.com',
         location: {
           en: 'Çanakkale Onsekiz Mart University · Department of Health, Culture and Sports · Çanakkale, Türkiye',
           fr: 'Université Çanakkale Onsekiz Mart · Direction de la santé, de la culture et des sports · Çanakkale, Türkiye',
@@ -55,11 +56,11 @@
         facebook: ''
       },
       footerText: {
-        en: 'ÇOMÜ AFRO Student Club · Çanakkale Onsekiz Mart University. Founding date, contacts, and officer details awaiting president confirmation.',
-        fr: 'Club étudiant ÇOMÜ AFRO · Université Çanakkale Onsekiz Mart. Date de fondation, coordonnées et responsables en attente de confirmation.',
-        tr: 'ÇOMÜ AFRO Öğrenci Kulübü · Çanakkale Onsekiz Mart Üniversitesi. Kuruluş tarihi, iletişim bilgileri ve görevli kayıtları kulüp başkanından beklenmektedir.',
-        ar: 'النادي الطلابي للأفارقة بجامعة تشاناكالي 18 مارس (ÇOMÜ AFRO). تاريخ التأسيس وبيانات التواصل وأسماء المسؤولين بانتظار تأكيد رئيس النادي.',
-        pt: 'Clube Estudantil ÇOMÜ AFRO · Universidade Çanakkale Onsekiz Mart. Data de fundação, contactos e dirigentes aguardam confirmação da presidência.'
+        en: 'ÇOMÜ AFRO Student Club · Çanakkale Onsekiz Mart University · Founded 14 October 2026.',
+        fr: 'Club étudiant ÇOMÜ AFRO · Université Çanakkale Onsekiz Mart · Fondé le 14 octobre 2026.',
+        tr: 'ÇOMÜ AFRO Öğrenci Kulübü · Çanakkale Onsekiz Mart Üniversitesi · Kuruluş: 14 Ekim 2026.',
+        ar: 'النادي الطلابي للأفارقة بجامعة تشاناكالي 18 مارس (ÇOMÜ AFRO) · تأسس في 14 أكتوبر 2026.',
+        pt: 'Clube Estudantil ÇOMÜ AFRO · Universidade Çanakkale Onsekiz Mart · Fundado a 14 de outubro de 2026.'
       }
     };
   };

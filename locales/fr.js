@@ -81,7 +81,7 @@
     },
     leadership: {
       title: 'Gouvernance et Organes du Club',
-      lead: 'L’organisation du club. Les noms du président, du conseiller et des membres du bureau seront bientôt publiés.',
+      lead: 'L’organisation du club : son encadrement académique, son conseil exécutif et ses organes.',
       currentTerm: 'Structure du club',
       pastTerms: 'Archives des mandats précédents'
     },
@@ -104,7 +104,7 @@
     },
     contact: {
       title: 'Contact et Informations Institutionnelles',
-      lead: 'Le club relève de la Direction de la santé, de la culture et des sports de l’Université Çanakkale Onsekiz Mart. L’e-mail, le téléphone et les réseaux sociaux officiels seront bientôt communiqués.',
+      lead: 'Le club relève de la Direction de la santé, de la culture et des sports de l’Université Çanakkale Onsekiz Mart. Vous pouvez nous écrire par e-mail ou via le formulaire ci-dessous.',
       formHeading: 'Message de contact simulé (Démo)',
       formNote: 'Exemple pré-rempli uniquement — aucun e-mail n’est envoyé.',
       sendBtn: 'Simuler l’envoi'

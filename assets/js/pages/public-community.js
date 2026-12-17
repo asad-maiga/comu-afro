@@ -4,47 +4,62 @@
 
   const extra = {
     en: {
-      pendingHistoryTitle: 'Official Records & Details Awaiting President Confirmation',
-      pendingHistoryBody: 'The founding date, club president, advisor, board members, official contact channels and upcoming events will be published here once confirmed.',
+      foundedTitle: 'Founded',
+      foundedBody: 'ÇOMÜ AFRO Student Club was founded on {date} at Çanakkale Onsekiz Mart University. Its academic advisor is {advisor}.',
+      socialEmpty: 'Phone, WhatsApp and Instagram details will be added soon.',
+      emailLabel: 'Email',
+      advisorHeading: 'Academic Advisor',
+      boardHeading: 'Executive Board',
+      organsHeading: 'Club Bodies',
       announcementsEmptyBody: 'No verified announcements are available yet. Unapproved activities cannot be published as official club events.',
-      pastTermsEmpty: 'Previous leadership terms are not yet archived.',
-      socialEmpty: 'Official email, telephone, WhatsApp, Instagram, and physical office address are awaiting confirmation from the club president.',
       whyJoinTitle: 'Club Membership (Demo)',
       whyJoinBody: 'Open to associate, undergraduate, and graduate students at ÇOMÜ who support the club’s objectives, without discrimination. Applications are reviewed by the Executive Board. This form is a local visual demonstration only.'
     },
     fr: {
-      pendingHistoryTitle: 'Informations officielles en attente de confirmation',
-      pendingHistoryBody: 'La date de fondation, le président, le conseiller, les membres du bureau, les canaux de contact officiels et les prochains événements seront publiés ici dès confirmation.',
+      foundedTitle: 'Fondation',
+      foundedBody: 'Le Club étudiant ÇOMÜ AFRO a été fondé le {date} à l’Université Çanakkale Onsekiz Mart. Son encadrement académique est assuré par {advisor}.',
+      socialEmpty: 'Le téléphone, WhatsApp et Instagram seront bientôt ajoutés.',
+      emailLabel: 'E-mail',
+      advisorHeading: 'Conseiller académique',
+      boardHeading: 'Conseil exécutif',
+      organsHeading: 'Organes du club',
       announcementsEmptyBody: 'Aucune annonce vérifiée n’est disponible pour le moment. Les activités non approuvées ne peuvent pas être publiées comme événements officiels.',
-      pastTermsEmpty: 'Les mandats précédents ne sont pas encore archivés.',
-      socialEmpty: 'L’e-mail officiel, le téléphone, WhatsApp, Instagram et l’adresse du local sont en attente de confirmation par la présidence du club.',
       whyJoinTitle: 'Adhésion au club (Démo)',
       whyJoinBody: 'Ouvert sans discrimination aux étudiants inscrits à ÇOMÜ qui adhèrent aux objectifs du club. Les candidatures sont examinées par le Conseil exécutif. Ce formulaire est une démonstration locale uniquement.'
     },
     tr: {
-      pendingHistoryTitle: 'Resmî Kayıtlar ve Güncel Bilgiler Beklenmektedir',
-      pendingHistoryBody: 'Kuruluş tarihi, kulüp başkanı, danışman, yönetim kurulu üyeleri, resmî iletişim kanalları ve yaklaşan etkinlikler teyit edildiğinde burada yayımlanacaktır.',
+      foundedTitle: 'Kuruluş',
+      foundedBody: 'ÇOMÜ AFRO Öğrenci Kulübü, {date} tarihinde Çanakkale Onsekiz Mart Üniversitesi’nde kuruldu. Kulübün akademik danışmanı {advisor}.',
+      socialEmpty: 'Telefon, WhatsApp ve Instagram bilgileri yakında eklenecek.',
+      emailLabel: 'E-posta',
+      advisorHeading: 'Akademik Danışman',
+      boardHeading: 'Yönetim Kurulu',
+      organsHeading: 'Kulüp Organları',
       announcementsEmptyBody: 'Henüz doğrulanmış duyuru bulunmamaktadır. Üniversite tarafından onaylanmamış etkinlikler resmî kulüp etkinliği olarak duyurulamaz.',
-      pastTermsEmpty: 'Önceki dönem kayıtları henüz arşivlenmemiştir.',
-      socialEmpty: 'Resmî e-posta, telefon, WhatsApp, Instagram ve kulüp ofisi adresi kulüp başkanından beklenmektedir.',
       whyJoinTitle: 'Kulüp Üyeliği (Demo)',
       whyJoinBody: 'Kulübün amaçlarını benimseyen tüm ÇOMÜ önlisans, lisans ve lisansüstü öğrencilerine ayrım gözetmeksizin açıktır. Başvurular Yönetim Kurulu tarafından değerlendirilir. Bu form yalnızca yerel görsel tanıtımdır.'
     },
     ar: {
-      pendingHistoryTitle: 'السجلات الرسمية والتفاصيل بانتظار تأكيد رئيس النادي',
-      pendingHistoryBody: 'سيتم نشر تاريخ التأسيس ورئيس النادي والمستشار وأعضاء المجلس وقنوات التواصل الرسمية والفعاليات القادمة هنا فور تأكيدها.',
+      foundedTitle: 'التأسيس',
+      foundedBody: 'تأسس النادي الطلابي للأفارقة (ÇOMÜ AFRO) في {date} بجامعة تشاناكالي 18 مارس، ويتولى الإشراف الأكاديمي عليه {advisor}.',
+      socialEmpty: 'ستُضاف قريبًا بيانات الهاتف وواتساب وإنستغرام.',
+      emailLabel: 'البريد الإلكتروني',
+      advisorHeading: 'المستشار الأكاديمي',
+      boardHeading: 'مجلس الإدارة',
+      organsHeading: 'أجهزة النادي',
       announcementsEmptyBody: 'لا توجد إعلانات موثقة متاحة حالياً. لا يجوز نشر الأنشطة غير المعتمدة كفعاليات رسمية للنادي.',
-      pastTermsEmpty: 'لم تتم أرشفة الدورات الإدارية السابقة بعد.',
-      socialEmpty: 'البريد الإلكتروني الرسمي ورقم الهاتف وواتساب وإنستغرام وعنوان المكتب الفعلي بانتظار التأكيد من رئيس النادي.',
       whyJoinTitle: 'عضوية النادي (نموذج تجريبي)',
       whyJoinBody: 'مفتوح لجميع طلاب الدبلوم والبكالوريوس والدراسات العليا في جامعة تشاناكالي 18 مارس ممن يؤيدون أهداف النادي دون تمييز. يتولى مجلس الإدارة دراسة الطلبات. هذا النموذج للعرض البصري المحلي فقط.'
     },
     pt: {
-      pendingHistoryTitle: 'Registos Oficiais e Detalhes Aguardam Confirmação',
-      pendingHistoryBody: 'A data de fundação, o presidente, o orientador, os membros da direção, os canais de contacto oficiais e os próximos eventos serão publicados aqui assim que confirmados.',
+      foundedTitle: 'Fundação',
+      foundedBody: 'O Clube Estudantil ÇOMÜ AFRO foi fundado a {date} na Universidade Çanakkale Onsekiz Mart. A orientação académica está a cargo de {advisor}.',
+      socialEmpty: 'Telefone, WhatsApp e Instagram serão adicionados em breve.',
+      emailLabel: 'E-mail',
+      advisorHeading: 'Orientador Académico',
+      boardHeading: 'Direção Executiva',
+      organsHeading: 'Órgãos do Clube',
       announcementsEmptyBody: 'Ainda não existem avisos verificados disponíveis. As atividades não aprovadas não podem ser divulgadas como eventos oficiais do clube.',
-      pastTermsEmpty: 'Os mandatos anteriores ainda não se encontram arquivados.',
-      socialEmpty: 'O correio eletrónico oficial, telefone, WhatsApp, Instagram e morada da sede aguardam confirmação da presidência do clube.',
       whyJoinTitle: 'Adesão ao Clube (Exemplo)',
       whyJoinBody: 'Aberto sem discriminação a estudantes de cursos técnicos superiores, licenciatura e pós-graduação da ÇOMÜ que partilhem os objetivos do clube. Os pedidos são avaliados pela Direção Executiva. Este formulário é apenas uma demonstração visual local.'
     }
@@ -58,6 +73,38 @@
         D.el('p', { className: 'page-header__lead', text: lead })
       ])
     ]);
+  }
+
+  function longDate(iso, lang) {
+    const map = { en: 'en-GB', fr: 'fr-FR', tr: 'tr-TR', ar: 'ar', pt: 'pt-PT' };
+    try {
+      return new Intl.DateTimeFormat(map[lang] || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+    } catch (_) {
+      return iso;
+    }
+  }
+
+  async function advisorLine(lang) {
+    const { members } = await Data.getLeadership();
+    const adv = members.find((m) => m.group === 'advisor');
+    if (!adv) return '';
+    const title = D.pickLocalized(adv.department, lang);
+    return (title ? title + ' ' : '') + D.pickLocalized(adv.name, lang);
+  }
+
+  function foundedBox(settings, lang, c) {
+    if (!settings.foundedDate) return null;
+    const box = D.el('div', { className: 'panel founded-card' }, [
+      D.el('span', { className: 'eyebrow', text: c.foundedTitle }),
+      D.el('p', { className: 'founded-card__date', text: longDate(settings.foundedDate, lang) }),
+      D.el('p', { className: 'founded-card__body', text: '' })
+    ]);
+    advisorLine(lang).then((adv) => {
+      box.querySelector('.founded-card__body').textContent = c.foundedBody
+        .replace('{date}', longDate(settings.foundedDate, lang))
+        .replace('{advisor}', adv || '—');
+    });
+    return box;
   }
 
   async function renderAbout(settings) {
@@ -84,10 +131,7 @@
               ])
             )
           ),
-          D.el('div', { className: 'empty-state' }, [
-            D.el('h3', { text: c.pendingHistoryTitle }),
-            D.el('p', { text: c.pendingHistoryBody })
-          ])
+          foundedBox(settings, lang, c)
         ])
       ])
     );
@@ -170,34 +214,44 @@
     const lang = D.getLang();
     const pick = (o) => D.pickLocalized(o, lang);
     const c = extra[lang] || extra.en;
-    const { terms, members } = await Data.getLeadership();
-    const termLabel = I.t('leadership.currentTerm', lang);
+    const { members } = await Data.getLeadership();
     const charter = await Data.getCharter();
+    const advisors = members.filter((m) => m.group === 'advisor');
+    const board = members.filter((m) => m.group === 'board');
+    const organs = members.filter((m) => m.group === 'organ');
+
+    const personCard = (m, extraClass) =>
+      D.el('article', { className: 'panel person-card' + (extraClass ? ' ' + extraClass : '') }, [
+        extraClass === 'person-card--advisor' ? null : D.el('span', { className: 'eyebrow person-card__role', text: pick(m.role) }),
+        D.el('h3', { className: 'person-card__name', text: pick(m.name) }),
+        m.department ? D.el('p', { className: 'person-card__meta', text: pick(m.department) }) : null
+      ]);
+
+    const sectionTitle = (text) => D.el('h2', { className: 'leadership-heading', text });
 
     host.appendChild(header(I.t('demoBannerBadge', lang), I.t('leadership.title', lang), I.t('leadership.lead', lang)));
     host.appendChild(
       D.el('section', { className: 'page-body' }, [
         D.el('div', { className: 'container' }, [
-          D.el('span', { className: 'tag tag--cobalt', style: 'margin-block-end:var(--space-4);', text: termLabel }),
-          D.el(
-            'div',
-            { className: 'grid-2', style: 'margin-block-end:var(--space-6);' },
-            members.map((m) =>
-              D.el('article', { className: 'panel', style: 'display:flex;gap:1.25rem;align-items:flex-start;' }, [
-                D.el('img', { src: m.avatarSrc, alt: '', width: 76, height: 76, style: 'flex-shrink:0;' }),
-                D.el('div', {}, [
-                  D.el('span', { className: 'eyebrow', text: pick(m.role) }),
-                  D.el('h2', { style: 'font-family:var(--font-display);font-size:1.3rem;margin-block:0.2rem 0.25rem;', text: pick(m.name) }),
-                  D.el('p', { style: 'font-size:0.85rem;color:var(--color-cobalt);font-weight:600;margin-block-end:0.45rem;', text: pick(m.department) }),
-                  D.el('p', { style: 'font-size:0.92rem;color:var(--color-ink-muted);', text: pick(m.bio) })
-                ])
-              ])
-            )
-          ),
-          D.el('div', { className: 'empty-state' }, [
-            D.el('h3', { text: I.t('leadership.pastTerms', lang) }),
-            D.el('p', { text: c.pastTermsEmpty })
-          ]),
+          advisors.length ? sectionTitle(c.advisorHeading) : null,
+          advisors.length ? D.el('div', { className: 'person-grid person-grid--single' }, advisors.map((m) => personCard(m, 'person-card--advisor'))) : null,
+          board.length ? sectionTitle(c.boardHeading) : null,
+          board.length ? D.el('div', { className: 'person-grid' }, board.map((m) => personCard(m))) : null,
+          organs.length ? sectionTitle(c.organsHeading) : null,
+          organs.length
+            ? D.el(
+                'div',
+                { className: 'grid-3', style: 'margin-block-end:var(--space-6);' },
+                organs.map((m) =>
+                  D.el('article', { className: 'panel' }, [
+                    D.el('span', { className: 'eyebrow', text: pick(m.role) }),
+                    D.el('h3', { style: 'font-family:var(--font-display);font-size:1.15rem;margin-block:0.2rem 0.25rem;', text: pick(m.name) }),
+                    D.el('p', { style: 'font-size:0.85rem;color:var(--color-purple);font-weight:600;margin-block-end:0.45rem;', text: pick(m.department) }),
+                    D.el('p', { style: 'font-size:0.92rem;color:var(--color-ink-muted);', text: pick(m.bio) })
+                  ])
+                )
+              )
+            : null,
           charter ? CB.governanceNotes(charter, lang) : null
         ])
       ])
@@ -338,9 +392,13 @@
           D.el('div', { className: 'panel', style: 'display:flex;flex-direction:column;gap:0.9rem;' }, [
             D.el('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;', text: pick(settings.communityName) }),
             D.el('p', { style: 'color:var(--color-ink-muted);', text: pick(settings.contact?.location) }),
-            D.el('div', { className: 'empty-state', style: 'padding:1.25rem;' }, [
-              D.el('p', { text: c.socialEmpty })
-            ])
+            settings.contact?.email
+              ? D.el('p', { className: 'contact-line' }, [
+                  D.el('strong', { text: c.emailLabel + ': ' }),
+                  D.el('a', { href: 'mailto:' + settings.contact.email, className: 'action-link', text: settings.contact.email })
+                ])
+              : null,
+            D.el('p', { className: 'callout', text: c.socialEmpty })
           ]),
           form
         ])
