@@ -375,3 +375,34 @@ dialog::backdrop {
 .site-footer__cols .contact-icons--compact a {
   padding: 0;
 }
+
+/* Photos that open in the photo viewer when clicked */
+.photo-zoom {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: inherit;
+  cursor: zoom-in;
+}
+
+.photo-zoom img {
+  display: block;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.photo-zoom:hover img { filter: brightness(1.05); }
+
+.activity-card .photo-zoom { overflow: hidden; }
+.activity-card .photo-zoom:hover img { transform: scale(1.03); }
+
+.photo-zoom:focus-visible {
+  outline: 3px solid var(--color-violet);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-zoom img { transition: none; }
+  .activity-card .photo-zoom:hover img { transform: none; }
+}

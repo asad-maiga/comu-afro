@@ -92,7 +92,11 @@
     const groups = club.activityGroups.map((g) => {
       const items = club.activities.filter((a) => a.group === g.id);
       return e('article', { className: 'activity-card' }, [
-        e('img', { className: 'activity-card__media', src: g.img, alt: '', loading: 'lazy' }),
+        global.COMU_AFRO.PublicShell.zoomable(
+          e('img', { className: 'activity-card__media', src: g.img, alt: '', loading: 'lazy' }),
+          D.pickLocalized(g.title, lang),
+          lang
+        ),
         e('div', { className: 'activity-card__body' }, [
           e('h3', { className: 'activity-card__title', text: D.pickLocalized(g.title, lang) }),
           compact

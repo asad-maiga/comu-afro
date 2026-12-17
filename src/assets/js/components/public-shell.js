@@ -70,6 +70,25 @@
     document.querySelectorAll('[data-reveal]').forEach((n) => n.classList.add('is-visible'));
   }
 
+  /**
+   * Wraps a photo in a button that opens it in the photo viewer. The viewer
+   * starts at the photo whose src matches and lets the visitor browse all
+   * gallery photos from there. Photos not in the gallery open on their own.
+   */
+  function zoomable(img, label, lang) {
+    return D.el('button', {
+      type: 'button',
+      className: 'photo-zoom',
+      'aria-label': label,
+      onClick: async () => {
+        const media = await Data.getMedia();
+        const src = img.getAttribute('src');
+        const idx = media.findIndex((m) => m.src === src);
+        if (idx >= 0) openLightbox(media, idx, lang);
+      }
+    }, [img]);
+  }
+
   async function openLightbox(items, startIndex, lang) {
     if (!items || !items.length) return;
     let idx = startIndex || 0;
@@ -450,6 +469,7 @@
   global.COMU_AFRO.PublicShell = {
     initPublicPage,
     resolveMediaUrl,
-    openLightbox
+    openLightbox,
+    zoomable
   };
 })(window);

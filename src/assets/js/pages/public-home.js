@@ -186,13 +186,17 @@
           e('div', { className: 'isa-hero__visual' }, [
             createSvgMotif(),
             e('figure', { className: 'isa-hero__frame' }, [
-              e('img', {
-                src: heroPhoto ? heroPhoto.src : 'assets/images/photos/tanitim-gunleri-01.webp',
-                alt: heroPhoto ? pick(heroPhoto.alt) : '',
-                width: 1264,
-                height: 848,
-                fetchpriority: 'high'
-              }),
+              S.zoomable(
+                e('img', {
+                  src: heroPhoto ? heroPhoto.src : 'assets/images/photos/tanitim-gunleri-01.webp',
+                  alt: heroPhoto ? pick(heroPhoto.alt) : '',
+                  width: 1264,
+                  height: 848,
+                  fetchpriority: 'high'
+                }),
+                heroPhoto ? pick(heroPhoto.caption) : c.heroChip,
+                lang
+              ),
               e('figcaption', { className: 'isa-hero__chip', text: c.heroChip })
             ])
           ])
@@ -205,11 +209,15 @@
       e('section', { id: 'who-we-are', className: 'isa-who' }, [
         e('div', { className: 'container isa-who__grid' }, [
           e('figure', { className: 'double-frame' }, [
-            e('img', {
-              src: whoPhoto ? whoPhoto.src : 'assets/images/photos/tanitim-gunleri-03.webp',
-              alt: whoPhoto ? pick(whoPhoto.alt) : '',
-              loading: 'lazy'
-            })
+            S.zoomable(
+              e('img', {
+                src: whoPhoto ? whoPhoto.src : 'assets/images/photos/tanitim-gunleri-03.webp',
+                alt: whoPhoto ? pick(whoPhoto.alt) : '',
+                loading: 'lazy'
+              }),
+              whoPhoto ? pick(whoPhoto.caption) : c.whoHeading,
+              lang
+            )
           ]),
           e('div', {}, [
             e('h2', { className: 'isa-who__heading', text: c.whoHeading }),
