@@ -39,8 +39,7 @@ Kontrol başarısız olursa yayın yapılmaz ve canlı site son başarılı hâl
 3. Formun adresini (`https://formspree.io/f/xxxxxxxx`) `config.js` içine yazın:
    ```js
    forms: Object.freeze({
-     endpoint: 'https://formspree.io/f/xxxxxxxx',
-     accessKey: ''
+     endpoint: 'https://formspree.io/f/xxxxxxxx'
    })
    ```
 4. Siteden bir deneme mesajı gönderin; Formspree panelindeki **Submissions** listesinde ve e-posta kutusunda (gerekirse **Spam** klasöründe) görünmelidir.

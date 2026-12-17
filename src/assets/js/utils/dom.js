@@ -95,7 +95,6 @@
     if (!isoString) return '';
     const date = new Date(isoString);
     if (Number.isNaN(date.getTime())) return isoString;
-    const localeMap = { en: 'en-GB', fr: 'fr-FR', tr: 'tr-TR', ar: 'ar', pt: 'pt-PT' };
     const options = {
       timeZone: CONFIG.timezone,
       year: 'numeric',
@@ -107,121 +106,14 @@
       options.minute = '2-digit';
     }
     try {
-      return new Intl.DateTimeFormat(localeMap[lang] || 'en-GB', options).format(date);
+      return new Intl.DateTimeFormat(CONFIG.languageMeta[lang]?.intl || 'en-GB', options).format(date);
     } catch (_err) {
       return date.toISOString().slice(0, 10);
     }
   }
 
-  function formatBytes(bytes) {
-    if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB';
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-  }
-
-  function slugify(text) {
-    return String(text || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 64) || `item-${Date.now()}`;
-  }
-
-  function isSafeUrl(url) {
-    if (!url) return false;
-    const trimmed = String(url).trim();
-    if (trimmed.startsWith('#') || trimmed.startsWith('/')) return true;
-    try {
-      const parsed = new URL(trimmed, global.location.origin);
-      return parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:';
-    } catch (_err) {
-      return false;
-    }
-  }
-
   function getQueryParam(name) {
     return new URLSearchParams(global.location.search).get(name) || '';
-  }
-
-  function showToast(message, type = 'info') {
-    let region = document.getElementById('comu-afro-toast-region');
-    if (!region) {
-      region = el('div', { id: 'comu-afro-toast-region', className: 'toast-region', 'aria-live': 'polite' });
-      document.body.appendChild(region);
-    }
-    const toast = el('div', { className: `toast toast--${type}` }, [
-      el('span', { text: message }),
-      el('button', {
-        type: 'button',
-        className: 'btn btn--sm btn--ghost',
-        style: 'min-height:28px;padding:0.15rem 0.5rem;color:#fff;border-color:rgba(255,255,255,0.3);background:transparent;',
-        text: '×',
-        'aria-label': 'Dismiss notification',
-        onClick: () => toast.remove()
-      })
-    ]);
-    region.appendChild(toast);
-    global.setTimeout(() => {
-      if (toast.parentNode) toast.remove();
-    }, 4200);
-  }
-
-  /**
-   * Native <dialog> confirmation helper.
-   */
-  function confirmDialog({ title, message, confirmLabel = 'Confirm', cancelLabel = 'Cancel', danger = false }) {
-    return new Promise((resolve) => {
-      const dialog = el('dialog', {
-        className: 'modal',
-        'aria-labelledby': 'comu-afro-confirm-title'
-      });
-
-      const form = el('form', { method: 'dialog' }, [
-        el('div', { className: 'modal__header' }, [
-          el('h1', { id: 'comu-afro-confirm-title', className: 'modal__title', text: title }),
-          el('button', {
-            type: 'submit',
-            value: 'cancel',
-            className: 'btn btn--sm btn--ghost',
-            text: '×',
-            'aria-label': cancelLabel
-          })
-        ]),
-        el('div', { className: 'modal__body' }, [
-          el('p', { text: message })
-        ]),
-        el('div', { className: 'modal__footer' }, [
-          el('button', {
-            type: 'submit',
-            value: 'cancel',
-            className: 'btn btn--ghost',
-            autofocus: true,
-            text: cancelLabel
-          }),
-          el('button', {
-            type: 'submit',
-            value: 'confirm',
-            className: `btn ${danger ? 'btn--danger' : 'btn--primary'}`,
-            text: confirmLabel
-          })
-        ])
-      ]);
-
-      dialog.appendChild(form);
-      document.body.appendChild(dialog);
-
-      dialog.addEventListener('close', () => {
-        const result = dialog.returnValue === 'confirm';
-        dialog.returnValue = '';
-        dialog.remove();
-        resolve(result);
-      });
-
-      dialog.showModal();
-    });
   }
 
   /**
@@ -244,13 +136,9 @@
     getLang,
     setLang,
     pickLocalized,
+    applyDocLang,
     formatDate,
-    formatBytes,
-    slugify,
-    isSafeUrl,
     getQueryParam,
-    showToast,
-    confirmDialog,
     enableDialogLightDismiss
   };
 })(window);

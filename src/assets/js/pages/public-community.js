@@ -151,7 +151,7 @@
               )
             : [
                 D.el('div', { className: 'empty-state' }, [
-                  D.el('h3', { text: I.t('interface.s7', lang) }),
+                  D.el('h3', { text: I.t('announcementsEmpty', lang) }),
                   D.el('p', { text: c.announcementsEmptyBody })
                 ])
               ]

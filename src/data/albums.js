@@ -88,17 +88,17 @@
       )
     },
     {
-      id: 'alb-kulup-bulusmasi',
-      slug: 'kulup-bulusmasi',
+      id: 'alb-ulke-tanitimi',
+      slug: 'ulke-tanitimi',
       order: 6,
-      coverMediaId: 'med-bulusma-01',
-      title: L('Club Meeting', 'Rencontre du club', 'Kulüp Buluşması', 'لقاء النادي', 'Encontro do Clube'),
+      coverMediaId: 'med-ulke-01',
+      title: L('Country Presentation', 'Présentation de pays', 'Ülke Tanıtımı', 'التعريف بالبلدان', 'Apresentação de País'),
       description: L(
-        'Club members together at an indoor meeting.',
-        'Les membres du club réunis lors d’une rencontre en salle.',
-        'Kulüp üyelerinin bir araya geldiği salon buluşması.',
-        'أعضاء النادي معاً في لقاء داخلي.',
-        'Membros do clube reunidos num encontro em sala.'
+        'Members introduce their home countries: culture, history and everyday life.',
+        'Nos membres présentent leur pays : culture, histoire et vie quotidienne.',
+        'Üyelerimiz kendi ülkelerini tanıtıyor: kültür, tarih ve gündelik yaşam.',
+        'يعرّف أعضاؤنا ببلدانهم: الثقافة والتاريخ والحياة اليومية.',
+        'Os nossos membros apresentam os seus países: cultura, história e vida quotidiana.'
       )
     }
   ];
@@ -149,8 +149,8 @@
       L('Football night group photo', 'Photo de groupe de la soirée football', 'Futbol buluşmasından toplu fotoğraf', 'صورة جماعية من لقاء كرة القدم', 'Fotografia de grupo do encontro de futebol'),
       L('A large group of students on a floodlit football pitch at night.', 'Un grand groupe d’étudiants sur un terrain de football éclairé, de nuit.', 'Gece ışıklandırılmış futbol sahasında kalabalık bir öğrenci grubu.', 'مجموعة كبيرة من الطلاب في ملعب كرة قدم مضاء ليلاً.', 'Um grande grupo de estudantes num campo de futebol iluminado, à noite.')],
 
-    ['med-bulusma-01', 'alb-kulup-bulusmasi', 'kulup-bulusmasi-01.webp', false,
-      L('Members at a club meeting', 'Des membres lors d’une rencontre du club', 'Kulüp buluşmasında üyelerimiz', 'أعضاؤنا في لقاء النادي', 'Membros num encontro do clube'),
+    ['med-ulke-01', 'alb-ulke-tanitimi', 'ulke-tanitimi-01.webp', false,
+      L('Members at the country presentation', 'Des membres lors de la présentation de pays', 'Ülke tanıtımı etkinliğinde üyelerimiz', 'أعضاؤنا في فعالية التعريف بالبلدان', 'Membros na apresentação de país'),
       L('A group of members posing together in a meeting room.', 'Un groupe de membres posant ensemble dans une salle de réunion.', 'Bir toplantı salonunda birlikte poz veren bir grup üye.', 'مجموعة من الأعضاء معاً في قاعة اجتماعات.', 'Um grupo de membros a posar juntos numa sala de reuniões.')]
   ];
 

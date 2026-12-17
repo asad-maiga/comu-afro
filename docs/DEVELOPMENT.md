@@ -53,4 +53,4 @@ Tarayıcının geliştirici araçlarındaki cihaz modu (`F12` → `Ctrl+Shift+M`
 - `main` dalına gönderilen her commit **canlı siteyi günceller**. Denemeleri ayrı bir dalda yapın.
 - Commit mesajları İngilizce, kısa ve emir kipinde: `Add spring 2027 events`.
 - Herkese açık depoda kişisel e-posta görünmemesi için GitHub'ın `noreply` adresini kullanın (**Settings → Emails → Keep my email addresses private**).
-- `docs/private/` ve `.verification/` yerel çalışma klasörleridir; git'e girmez.
+- `docs/private/` yerel bir not klasörüdür; git'e girmez.

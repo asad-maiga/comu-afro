@@ -1,9 +1,6 @@
 # Build output
 _site/
 
-# Local QA screenshots and scripts (large, not part of the site)
-.verification/
-
 # OS / editor noise
 .DS_Store
 Thumbs.db

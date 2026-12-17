@@ -20,11 +20,6 @@
   color: var(--color-violet);
 }
 
-.tag--violet {
-  background: var(--color-violet);
-  color: #FFFFFF;
-}
-
 /* Pill Buttons (ISANSW-inspired friendly rounded pills) */
 .btn {
   display: inline-flex;
@@ -220,14 +215,6 @@
 button[aria-busy="true"] {
   opacity: 0.7;
   cursor: progress;
-}
-
-/* Photo Disclosure */
-.photo-disclosure {
-  font-size: 0.78rem;
-  color: var(--color-ink-muted);
-  text-align: center;
-  padding-block: var(--space-4) var(--space-5);
 }
 
 /* Native Dialog & Lightbox */

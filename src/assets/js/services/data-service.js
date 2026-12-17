@@ -105,10 +105,6 @@
     });
   }
 
-  async function getAnnouncementBySlugOrId(key) {
-    const list = await getAnnouncements({ includeExpired: true });
-    return list.find((a) => a.slug === key || a.id === key) || null;
-  }
 
   async function getLeadership() {
     const { terms, members } = readLeadership();
@@ -140,7 +136,6 @@
     getMedia,
     getMediaById,
     getAnnouncements,
-    getAnnouncementBySlugOrId,
     getLeadership,
     getGuides
   };

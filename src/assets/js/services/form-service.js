@@ -1,8 +1,7 @@
 /**
  * Form Service — static-hosting friendly submissions.
- * Sends forms to a free third-party form backend (Formspree or Web3Forms)
- * configured in CONFIG.forms. With no endpoint configured, forms stay in demo
- * mode and nothing leaves the browser.
+ * Sends forms to Formspree (CONFIG.forms.endpoint). With no endpoint set,
+ * the forms say so and nothing leaves the browser.
  */
 (function (global) {
   'use strict';
@@ -37,7 +36,6 @@
       membershipLead: 'Open to all associate, undergraduate and graduate students of ÇOMÜ who support the club’s objectives. Applications are reviewed by the Executive Board.',
       contactHeading: 'Send us a message',
       registerNote: 'Register your interest; the organisers will confirm by email.',
-      privacyForms: 'When you submit a form (membership, contact or event registration), your name, email and the details you enter are delivered to the club’s mailbox through a third-party form service. They are used only to answer your request, are not shared for any other purpose, and you can ask for deletion at any time via the contact page.'
     },
     fr: {
       fullName: 'Nom complet',
@@ -65,7 +63,6 @@
       membershipLead: 'Ouvert à tous les étudiants de ÇOMÜ (associé, licence, master, doctorat) qui soutiennent les objectifs du club. Les candidatures sont examinées par le Bureau exécutif.',
       contactHeading: 'Envoyez-nous un message',
       registerNote: 'Inscrivez-vous ; les organisateurs confirmeront par e-mail.',
-      privacyForms: 'Lorsque vous envoyez un formulaire (adhésion, contact ou inscription), votre nom, votre e-mail et les informations saisies sont transmis à la boîte e-mail du club via un service de formulaires tiers. Ils servent uniquement à répondre à votre demande, ne sont partagés à aucune autre fin, et vous pouvez demander leur suppression à tout moment via la page contact.'
     },
     tr: {
       fullName: 'Ad Soyad',
@@ -93,7 +90,6 @@
       membershipLead: 'Kulübün amaçlarını benimseyen tüm ÇOMÜ ön lisans, lisans ve lisansüstü öğrencilerine açıktır. Başvurular Yönetim Kurulu tarafından değerlendirilir.',
       contactHeading: 'Bize mesaj gönderin',
       registerNote: 'Katılım kaydınızı bırakın; düzenleyiciler e-posta ile onaylayacak.',
-      privacyForms: 'Bir form gönderdiğinizde (üyelik, iletişim veya etkinlik kaydı) adınız, e-posta adresiniz ve girdiğiniz bilgiler üçüncü taraf bir form servisi aracılığıyla kulübün e-posta kutusuna iletilir. Bu bilgiler yalnızca talebinizi yanıtlamak için kullanılır, başka bir amaçla paylaşılmaz ve iletişim sayfası üzerinden dilediğiniz zaman silinmesini talep edebilirsiniz (6698 sayılı KVKK).'
     },
     ar: {
       fullName: 'الاسم الكامل',
@@ -121,7 +117,6 @@
       membershipLead: 'العضوية مفتوحة لجميع طلاب جامعة ÇOMÜ في مراحل الدبلوم والبكالوريوس والدراسات العليا ممن يدعمون أهداف النادي. يراجع المجلس التنفيذي الطلبات.',
       contactHeading: 'أرسل لنا رسالة',
       registerNote: 'سجّل اهتمامك، وسيؤكد المنظمون عبر البريد الإلكتروني.',
-      privacyForms: 'عند إرسال نموذج (العضوية أو التواصل أو التسجيل في فعالية) يُنقل اسمك وبريدك الإلكتروني والمعلومات التي تدخلها إلى بريد النادي عبر خدمة نماذج خارجية. تُستخدم فقط للرد على طلبك، ولا تُشارك لأي غرض آخر، ويمكنك طلب حذفها في أي وقت عبر صفحة التواصل.'
     },
     pt: {
       fullName: 'Nome completo',
@@ -149,7 +144,6 @@
       membershipLead: 'Aberta a todos os estudantes da ÇOMÜ (cursos curtos, licenciatura e pós-graduação) que apoiem os objetivos do clube. As candidaturas são analisadas pela Direção.',
       contactHeading: 'Envie-nos uma mensagem',
       registerNote: 'Registe o seu interesse; a organização confirmará por e-mail.',
-      privacyForms: 'Ao enviar um formulário (adesão, contacto ou inscrição em evento), o seu nome, e-mail e os dados introduzidos são entregues na caixa de correio do clube através de um serviço de formulários externo. São usados apenas para responder ao seu pedido, não são partilhados para outros fins, e pode pedir a sua eliminação a qualquer momento através da página de contacto.'
     }
   };
 
@@ -248,11 +242,8 @@
         form: opts.formName,
         language: lang,
         page: global.location.pathname,
-        subject: opts.subject,
-        _subject: opts.subject,
-        from_name: 'ÇOMÜ AFRO website'
+        _subject: opts.subject
       });
-      if (cfg.accessKey) payload.access_key = cfg.accessKey;
       if (data.email) payload._replyto = data.email;
 
       const button = form.querySelector('button[type="submit"]');
@@ -287,5 +278,5 @@
   }
 
   global.COMU_AFRO = global.COMU_AFRO || {};
-  global.COMU_AFRO.FormService = { s, isEnabled, field, consentField, honeypot, statusBox, showStatus, attach };
+  global.COMU_AFRO.FormService = { s, isEnabled, field, consentField, honeypot, statusBox, attach };
 })(window);

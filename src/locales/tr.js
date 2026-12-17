@@ -5,7 +5,6 @@
 
   global.COMU_AFRO.LOCALES.tr = {
     demoBannerBadge: 'ÇOMÜ AFRO ÖĞRENCİ KULÜBÜ',
-    demoBannerText: 'Kuruluş tarihi, görevli isimleri, etkinlikler, fotoğraflar ve resmî iletişim bilgileri kulüp tarafından teyit edildiğinde yayımlanacaktır.',
     skipToContent: 'Ana içeriğe geç',
     nav: {
       privacy: 'Gizlilik',
@@ -25,23 +24,7 @@
       close: 'Kapat'
     },
     home: {
-      eyebrow: 'Geçici Topluluk Portalı · Çanakkale',
-      exploreBtn: 'Topluluğumuzu Keşfet',
-      joinBtn: 'Topluluğa Katıl',
-      heroCaption: 'Örnek tanıtım görseli — Çanakkale’de Afrikalı öğrenci yaşamı ve kıyı atmosferi.',
-      introEyebrow: 'Topluluk Hakkında',
-      featuredEyebrow: 'Öne Çıkan Yaklaşan Etkinlik',
-      announcementsEyebrow: 'Son Duyurular',
-      activitiesEyebrow: 'Yaklaşan ve Geçmiş Etkinlikler',
-      diversityEyebrow: 'Kültürel Çeşitlilik',
-      galleryEyebrow: 'Seçilmiş Anlar',
-      guideEyebrow: 'Yeni Öğrenci Rehberliği',
-      ctaEyebrow: 'Topluluğun Parçası Olun',
-      viewAllEvents: 'Tüm etkinlikleri gör',
-      viewAllAnnouncements: 'Tüm duyurular',
-      viewGallery: 'Galeriyi aç',
-      openGuide: 'Öğrenci rehberini oku',
-      applyDemo: 'Örnek başvuruyu aç'
+      viewGallery: 'Galeriyi aç'
     },
     events: {
       title: 'Etkinlikler ve Faaliyet Alanları',
@@ -52,39 +35,29 @@
       searchPlaceholder: 'Başlık veya konuma göre ara...',
       noResults: 'Mevcut filtreye uygun yayınlanmış etkinlik bulunamadı.',
       registerHeading: 'Simüle Edilmiş Etkinlik Kaydı (Demo)',
-      registerNote: 'Yalnızca önceden doldurulmuş kurgusal örnek. Gerçek kişisel bilgi girmeyin; veri gönderilmez.',
-      registerSubmit: 'Kayıt Durumunu Önizle',
-      registerSuccess: 'Yalnızca görsel prototip: hiçbir kayıt verisi gönderilmedi veya saklanmadı.',
       albumLink: 'İlgili fotoğraf albümünü gör',
-      statusCancelled: 'İptal Edildi',
-      statusPostponed: 'Ertelendi',
-      statusUpcoming: 'Yaklaşan',
-      statusPast: 'Geçmiş Etkinlik'
+      statusPast: 'Geçmiş Etkinlik',
+      statusUpcoming: 'Yaklaşan'
     },
     gallery: {
       title: 'Fotoğraf ve Video Arşivi',
       lead: 'Etkinliklerimizden kareler: tanıtım günleri, dil dersleri, geziler, spor ve daha fazlası.',
       albumsHeading: 'Etkinlik Albümleri',
-      videosHeading: 'Yerel Video Önizlemeleri',
-      videoDemoNote: 'Yerel önizleme durumu — harici video oynatıcı veya uzak yayın yüklenmez.',
       photosCount: 'fotoğraf',
-      prev: 'Önceki',
-      next: 'Sonraki',
+      backToGallery: 'Galeriye Dön',
       close: 'Kapat',
-      backToGallery: 'Galeriye Dön'
+      prev: 'Önceki',
+      next: 'Sonraki'
     },
     announcements: {
       title: 'Haberler ve Duyurular',
       lead: 'Onaylanmış resmî duyurular burada paylaşılacaktır. Üniversite tarafından onaylanmamış etkinlikler resmî etkinlik gibi duyurulamaz.',
       pinned: 'Sabitlendi',
-      expired: 'Arşivlenmiş / Süresi Dolmuş',
       readMore: 'Duyuruyu oku'
     },
     leadership: {
       title: 'Kulüp Organları ve Yönetim Yapısı',
-      lead: 'Kulübün akademik danışmanı, yönetim kurulu ve kulüp organları.',
-      currentTerm: 'Kulüp Yapısı',
-      pastTerms: 'Önceki Dönemler Arşivi'
+      lead: 'Kulübün akademik danışmanı, yönetim kurulu ve kulüp organları.'
     },
     guide: {
       title: 'Öğrenci Rehberi',
@@ -94,61 +67,22 @@
     membership: {
       title: 'Üyelik Başvurusu',
       lead: 'Kulübün amaçlarını benimseyen tüm ÇOMÜ öğrencilerine açıktır. Başvurular Yönetim Kurulu tarafından değerlendirilir.',
-      disabledTitle: 'Üyelik Başvuruları Devre Dışı',
-      disabledText: 'Bu bölüm şu anda kullanılamıyor.',
-      prefillBtn: 'Örnek Veriyi Sıfırla',
-      submitBtn: 'Başvuru Durumunu Önizle',
-      successTitle: 'Yalnızca Görsel Prototip',
-      successText: 'Hiçbir bilgi gönderilmedi veya saklanmadı.',
-      consentLabel: 'Bunun kurgusal veriler kullanan yerel bir önyüz demosu olduğunu ve veri iletilmediğini anlıyorum.',
       privacyLink: 'Gizlilik Politikası ve Aydınlatma Metni'
     },
     contact: {
       title: 'İletişim ve Kurumsal Bilgiler',
-      lead: 'Kulüp, Çanakkale Onsekiz Mart Üniversitesi Sağlık Kültür ve Spor Daire Başkanlığı bünyesinde faaliyet gösterir. Bize e-posta ile ya da aşağıdaki formla ulaşabilirsiniz.',
-      formHeading: 'Simüle Edilmiş İletişim Mesajı (Demo)',
-      formNote: 'Yalnızca önceden doldurulmuş örnek mesaj — gönderildiğinde e-posta iletilmez.',
-      sendBtn: 'Mesajı Simüle Et'
+      lead: 'Kulüp, Çanakkale Onsekiz Mart Üniversitesi Sağlık Kültür ve Spor Daire Başkanlığı bünyesinde faaliyet gösterir. Bize e-posta ile ya da aşağıdaki formla ulaşabilirsiniz.'
     },
     common: {
-      loading: 'Yerel demo verileri yükleniyor...',
-      unavailableTitle: 'Bölüm Kullanılamıyor',
-      unavailableText: 'Bu bölüm şu anda bu demoda etkin değil.',
-      backHome: 'Ana Sayfaya Dön',
-      readMore: 'Devamını oku',
       date: 'Tarih',
-      location: 'Konum',
       category: 'Kategori',
-      status: 'Durum',
-      privacy: 'Gizlilik Politikası',
-      footerDemoNote: 'Yalnızca yerel önyüz demosu. Kurgusal örnek veriler; sunucu veya dış veri aktarımı yoktur.'
-    }
-  };
-})(window);
-
-window.COMU_AFRO.LOCALES.tr.interface = {"s0": "Misyon", "s1": "Vizyon", "s2": "Değerler", "s3": "Bölgeler ve kültürler", "s4": "Geçici tarihçe", "s5": "Hikâyemiz yazılmayı bekliyor", "s6": "Kuruluş tarihleri ve önemli dönüm noktaları henüz onaylanmamıştır.", "s7": "Doğrulanmış duyuru bulunmamaktadır.", "s8": "Duyuru bulunamadı", "s9": "Etkinlik bulunamadı", "s10": "Bu etkinlik mevcut değil veya bağlantı geçersiz.", "s11": "Albüm bulunamadı", "s12": "Bu albümde henüz fotoğraf yok.", "s13": "Örnek ad", "s14": "Örnek e-posta", "s15": "Bölüm (Örnek)", "s16": "Ad soyad (Örnek)", "s17": "E-posta adresi (example.com)", "s18": "Ülke (Örnek)", "s19": "Üniversite bölümü", "s20": "Sınıf", "s21": "1. sınıf", "s22": "2. sınıf", "s23": "3. sınıf", "s24": "4. sınıf", "s25": "Yüksek lisans / Doktora", "s26": "Telefon (isteğe bağlı örnek)", "s27": "Katılma nedeni (Örnek)", "s28": "Çanakkale’de etkinliklere ve akademik dayanışmaya katılmak istiyorum (örnek).", "s29": "Kurgusal örneklerle doldurulmuş demo formu. Bilgiler gönderilmez veya saklanmaz.", "s30": "Onay bekleyen iletişim kanalları", "s31": "E-posta", "s32": "Konum", "s33": "Sosyal bağlantılar", "s34": "Örnek mesaj", "s35": "Merhaba! Bu bir örnek iletişim mesajıdır.", "s36": "Bu yerel demo hakkında bilgiler.", "s37": "Demo sınırlamaları", "s38": "Gerçek kişisel bilgilerinizi girmeyin. Bu demo form verilerini göndermez veya saklamaz.", "s39": "Yalnızca seçtiğiniz dil (EN / FR / TR) tarayıcıda hatırlanır.", "s40": "Uygulama sunucusu, veritabanı, e-posta gönderimi veya uzaktan eşitleme yoktur.", "s41": "Formlar demodur; kişisel veri toplanmaz veya saklanmaz.", "s42": "Kuruluş tarihi, görevli isimleri, etkinlikler, medya ve resmî iletişim bilgileri kulüp başkanından beklenmektedir.", "s43": "Mesaj gönderilmedi veya saklanmadı.", "s44": "Resmî hesaplar onay bekliyor", "s45": "Lütfen demo bildirimini onaylayın."};
-
-;(function (global) {
-  const loc = global.COMU_AFRO.LOCALES.tr;
-  loc.events = loc.events || {};
-  loc.events.lead = 'Kulübün kültürel, akademik ve tanışma faaliyetleri. Tüm etkinlikler Kulüp Danışmanı ve üniversitenin onayıyla düzenlenir.';
-  loc.form = {
-    fullName: 'Ad Soyad (Örnek)',
-    email: 'E-posta Adresi (Örnek)',
-    department: 'Bölüm (Örnek)',
-    message: 'Mesaj (Örnek)'
-  };
-  loc.contact.submitBtn = loc.contact.sendBtn || 'Mesaj Durumunu Önizle';
-  loc.contact.successText = 'Yalnızca görsel prototip: hiçbir mesaj gönderilmedi veya kaydedilmedi.';
-  loc.privacy = {
-    title: 'Gizlilik Politikası ve Aydınlatma Metni',
-    lead: 'Bu yerel önyüz tanıtımı hakkında önemli bilgilendirme.',
-    body1: 'Bu statik önyüz tanıtımı hiçbir kişisel veriyi göndermez, saklamaz veya iletmez. Formlar yalnızca görsel prototiptir.',
-    body2: 'Tarayıcı LocalStorage alanında yalnızca seçtiğiniz arayüz dili (EN / FR / TR) hatırlanır.'
-  };
-  loc.notFound = {
-    title: 'Sayfa Bulunamadı',
-    lead: 'Aradığınız sayfa bulunamadı. Bağlantı eski olabilir veya sayfa taşınmış olabilir.',
-    backHome: 'Ana Sayfaya Dön'
+      readMore: 'Devamını oku'
+    },
+    notFound: {
+      title: 'Sayfa Bulunamadı',
+      lead: 'Aradığınız sayfa bulunamadı. Bağlantı eski olabilir veya sayfa taşınmış olabilir.',
+      backHome: 'Ana Sayfaya Dön'
+    },
+    announcementsEmpty: 'Doğrulanmış duyuru bulunmamaktadır.'
   };
 })(window);

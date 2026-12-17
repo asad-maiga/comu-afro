@@ -13,7 +13,7 @@
 | `images/photos/doga-gezisi-01…03.webp` | WebP | Gerçek — Doğa Gezisi ve Piknik | Topluluk kartı, galeri |
 | `images/photos/sertifika-01…02.webp` | WebP | Gerçek — Sertifika Töreni | Kariyer kartı, galeri |
 | `images/photos/futbol-01.webp` | WebP | Gerçek — Futbol Buluşması | Gönüllülük/Spor kartı, galeri |
-| `images/photos/kulup-bulusmasi-01.webp` | WebP | Gerçek — Kulüp Buluşması | Galeri |
+| `images/photos/ulke-tanitimi-01.webp` | WebP | Gerçek — Ülke Tanıtımı | Galeri |
 | `fonts/ibm-plex-sans-arabic-*.woff2` | WOFF2 | [IBM Plex Sans Arabic](https://github.com/IBM/plex), SIL Open Font License | Arapça metinler |
 
 > Fotoğraflar kulüp tarafından sağlanan WhatsApp fotoğraflarından seçildi (17 Aralık 2026), 1600 px'e küçültüldü ve meta verileri temizlendi. Yüzü seçilebilen herkesin yayın izni kulüp tarafından alınmış olmalıdır. Cami ziyareti fotoğrafları, dini inancı açığa çıkarabileceği için (KVKK m. 6) açık rıza alınmadan eklenmedi. Nasıl ekleneceği: [CONTENT_GUIDE.md → Fotoğraf eklemek](CONTENT_GUIDE.md#fotoğraf-eklemek).

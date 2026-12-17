@@ -276,7 +276,6 @@
   }
 
   .isa-who,
-  .isa-events-sec,
   .isa-resources-sec,
   .isa-join-sec {
     padding-block: 2.25rem;
@@ -315,13 +314,11 @@
     padding: 1.35rem;
   }
 
-  .page-header,
-  .page-hero {
+  .page-header {
     padding-block: 1.5rem 1.35rem;
   }
 
-  .page-header__title,
-  .page-hero__title {
+  .page-header__title {
     font-size: clamp(1.65rem, 6.2vw, 2.15rem);
   }
 

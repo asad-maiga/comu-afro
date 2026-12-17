@@ -3,7 +3,6 @@
   --color-violet: #382478;
   --color-violet-deep: #2B1B5E;
   --color-purple: #7653CF;
-  --color-purple-hover: #6340BD;
   --color-lilac: #E9E2FF;
   --color-lilac-tint: #F7F4FF;
   --color-bg: #FFFFFF;
@@ -19,8 +18,6 @@
 
   /* Semantic Aliases */
   --color-primary: var(--color-violet);
-  --color-primary-hover: var(--color-violet-deep);
-  --color-secondary: var(--color-purple);
   --color-warning-bg: #F7F4FF;
   --color-warning-border: rgba(118, 83, 207, 0.35);
 

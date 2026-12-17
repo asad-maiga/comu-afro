@@ -170,5 +170,5 @@
     ]);
   }
 
-  global.COMU_AFRO.ClubBlocks = { ui, aims, activities, principles, membershipInfo, governanceNotes, noEvents };
+  global.COMU_AFRO.ClubBlocks = { aims, activities, principles, membershipInfo, governanceNotes, noEvents };
 })(window);

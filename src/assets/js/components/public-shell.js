@@ -166,12 +166,7 @@
       const c = extra[lang] || extra.en;
       const t = (k) => I.t('nav.' + k, lang);
       const e = D.el;
-      if (D.applyDocLang) {
-        D.applyDocLang(lang);
-      } else {
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      }
+      D.applyDocLang(lang);
 
       const clubTitle = D.pickLocalized(settings.communityName, lang);
       const pageKey = opts.activePage;
@@ -455,7 +450,6 @@
   global.COMU_AFRO.PublicShell = {
     initPublicPage,
     resolveMediaUrl,
-    observeReveals,
     openLightbox
   };
 })(window);

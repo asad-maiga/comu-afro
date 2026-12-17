@@ -12,14 +12,6 @@
         ar: 'النادي الطلابي للأفارقة بجامعة تشاناكالي 18 مارس (ÇOMÜ AFRO)',
         pt: 'Clube Estudantil ÇOMÜ AFRO'
       },
-      shortName: 'comu-afro',
-      slogan: {
-        en: 'Different cultures, a shared future.',
-        fr: 'Des cultures différentes, un avenir commun.',
-        tr: 'Farklı kültürler, ortak bir gelecek.',
-        ar: 'ثقافات متنوعة، ومستقبل مشترك.',
-        pt: 'Culturas diferentes, um futuro partilhado.'
-      },
       shortDescription: {
         en: 'ÇOMÜ AFRO Student Club aims to celebrate Africa\'s cultural diversity, strengthen friendship and solidarity among students of different nationalities, and support their social, cultural and academic development.',
         fr: 'Le Club étudiant ÇOMÜ AFRO a pour objectif de promouvoir la diversité culturelle africaine, de renforcer l\'amitié et la solidarité entre les étudiants de différentes nationalités et de contribuer à leur développement social, culturel et académique.',
@@ -27,9 +19,7 @@
         ar: 'يهدف النادي الطلابي للأفارقة بجامعة تشاناكالي 18 مارس (ÇOMÜ AFRO) إلى التعريف بالتنوع الثقافي الإفريقي، وتعزيز الصداقة والتضامن بين الطلاب من مختلف الجنسيات، ودعم تطورهم الاجتماعي والثقافي والأكاديمي، وهو مفتوح لجميع طلاب الجامعة المؤهلين.',
         pt: 'O Clube Estudantil ÇOMÜ AFRO tem como objetivo celebrar a diversidade cultural de África, fortalecer a amizade e a solidariedade entre estudantes de diferentes nacionalidades e apoiar o seu desenvolvimento social, cultural e académico.'
       },
-      logoSrc: 'assets/images/comu-afro-logo.png',
       heroMediaId: 'med-tanitim-01',
-      enabledLanguages: ['en', 'fr', 'tr', 'ar', 'pt'],
       defaultLanguage: 'en',
       modules: {
         events: true,
@@ -54,15 +44,7 @@
         instagram: 'afrocomu',
         // Club president's number, used for both phone and WhatsApp
         phone: '+905446624521',
-        whatsapp: '+905446624521',
-        facebook: ''
-      },
-      footerText: {
-        en: 'ÇOMÜ AFRO Student Club · Çanakkale Onsekiz Mart University · Founded 14 October 2026.',
-        fr: 'Club étudiant ÇOMÜ AFRO · Université Çanakkale Onsekiz Mart · Fondé le 14 octobre 2026.',
-        tr: 'ÇOMÜ AFRO Öğrenci Kulübü · Çanakkale Onsekiz Mart Üniversitesi · Kuruluş: 14 Ekim 2026.',
-        ar: 'النادي الطلابي للأفارقة بجامعة تشاناكالي 18 مارس (ÇOMÜ AFRO) · تأسس في 14 أكتوبر 2026.',
-        pt: 'Clube Estudantil ÇOMÜ AFRO · Universidade Çanakkale Onsekiz Mart · Fundado a 14 de outubro de 2026.'
+        whatsapp: '+905446624521'
       }
     };
   };

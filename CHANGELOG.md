@@ -10,7 +10,7 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınara
 - Dokümantasyon baştan yazıldı: README, mimari, içerik rehberi, geliştirme, yayın ve görseller belgeleri.
 
 ### Eklendi
-- Kulübün gerçek fotoğrafları: 6 albümde 14 fotoğraf (tanıtım günleri, dil dersleri ve Speaking Club, doğa gezisi, sertifika töreni, futbol, kulüp buluşması). Ana sayfa, faaliyet kartları ve galeri bu fotoğrafları kullanıyor.
+- Kulübün gerçek fotoğrafları: 6 albümde 14 fotoğraf (tanıtım günleri, dil dersleri ve Speaking Club, doğa gezisi, sertifika töreni, futbol, ülke tanıtımı). Ana sayfa, faaliyet kartları ve galeri bu fotoğrafları kullanıyor.
 - Beş dilde Gizlilik Politikası ve Aydınlatma Metni (KVKK m. 10–11, 5651 künye bilgisi); içindekiler ve bölüm bağlantıları.
 - `npm run dev | check | build | preview` komutları (bağımlılık yok).
 - `scripts/check.mjs`: JS sözdizimi ve kırık dosya bağlantısı kontrolü; yayın sırasında da çalışır.
@@ -23,6 +23,7 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınara
 ### Kaldırıldı
 - Yapay zekâ ile üretilmiş 6 temsili görsel ve “temsili görsel” uyarısı.
 - Kullanılmayan 11 görsel (eski geçici logolar, kurgusal avatarlar, kullanılmayan fotoğraflar).
+- Hiçbir sayfanın okumadığı kod ve içerik: dil dosyalarında her dilde 158 metinden kullanılmayan 100’ü, 6 kullanılmayan yardımcı fonksiyon, eski bilet kartı ve sayfa başlığı stilleri, 3 CSS değişkeni, `settings.js` içindeki okunmayan alanlar ve Web3Forms kalıntıları.
 
 ## 2026-12-17
 

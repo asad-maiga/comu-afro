@@ -1,6 +1,6 @@
 /**
- * Internationalization Helper (en / fr / tr)
- * Resolves UI strings from local locale bundles with English fallback.
+ * Interface strings: I.t('section.key', lang) resolves from src/locales/<lang>.js,
+ * falling back to the default language, then to the key itself.
  */
 (function (global) {
   'use strict';
@@ -22,24 +22,6 @@
     return fbVal !== undefined ? fbVal : path;
   }
 
-  function applyStaticTranslations(root = document) {
-    const lang = DOM.getLang();
-    if (DOM.applyDocLang) {
-      DOM.applyDocLang(lang);
-    } else {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    }
-    for (const node of root.querySelectorAll('[data-i18n]')) {
-      const key = node.getAttribute('data-i18n');
-      if (key) node.textContent = t(key, lang);
-    }
-    for (const node of root.querySelectorAll('[data-i18n-placeholder]')) {
-      const key = node.getAttribute('data-i18n-placeholder');
-      if (key) node.setAttribute('placeholder', t(key, lang));
-    }
-  }
-
   global.COMU_AFRO = global.COMU_AFRO || {};
-  global.COMU_AFRO.I18n = { t, applyStaticTranslations };
+  global.COMU_AFRO.I18n = { t };
 })(window);
