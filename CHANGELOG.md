@@ -10,9 +10,14 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınara
 - Dokümantasyon baştan yazıldı: README, mimari, içerik rehberi, geliştirme, yayın ve görseller belgeleri.
 
 ### Eklendi
+- Beş dilde Gizlilik Politikası ve Aydınlatma Metni (KVKK m. 10–11, 5651 künye bilgisi); içindekiler ve bölüm bağlantıları.
 - `npm run dev | check | build | preview` komutları (bağımlılık yok).
 - `scripts/check.mjs`: JS sözdizimi ve kırık dosya bağlantısı kontrolü; yayın sırasında da çalışır.
 - `.editorconfig`, `.gitattributes`, duyurular için kopyala-doldur şablonu.
+
+### Düzeltildi
+- Form onay kutusu artık metni okuduğunuzu teyit eder ve verilerin yurt dışındaki hizmetlerden geçeceğini söyler (aydınlatma ≠ rıza).
+- Menüde, sekme başlığında ve 404 sayfasında kalan eski “Demo” ve “geçici merkez” ifadeleri.
 
 ### Kaldırıldı
 - Kullanılmayan 11 görsel (eski geçici logolar, kurgusal avatarlar, kullanılmayan fotoğraflar).

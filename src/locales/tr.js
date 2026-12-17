@@ -8,6 +8,7 @@
     demoBannerText: 'Kuruluş tarihi, görevli isimleri, etkinlikler, fotoğraflar ve resmî iletişim bilgileri kulüp tarafından teyit edildiğinde yayımlanacaktır.',
     skipToContent: 'Ana içeriğe geç',
     nav: {
+      privacy: 'Gizlilik',
       home: 'Ana Sayfa',
       about: 'Hakkımızda',
       events: 'Etkinlikler',
@@ -100,7 +101,7 @@
       successTitle: 'Yalnızca Görsel Prototip',
       successText: 'Hiçbir bilgi gönderilmedi veya saklanmadı.',
       consentLabel: 'Bunun kurgusal veriler kullanan yerel bir önyüz demosu olduğunu ve veri iletilmediğini anlıyorum.',
-      privacyLink: 'Demo Gizlilik Bildirimini Oku'
+      privacyLink: 'Gizlilik Politikası ve Aydınlatma Metni'
     },
     contact: {
       title: 'İletişim ve Kurumsal Bilgiler',
@@ -119,7 +120,7 @@
       location: 'Konum',
       category: 'Kategori',
       status: 'Durum',
-      privacy: 'Demo Gizlilik ve Sınırlamalar',
+      privacy: 'Gizlilik Politikası',
       footerDemoNote: 'Yalnızca yerel önyüz demosu. Kurgusal örnek veriler; sunucu veya dış veri aktarımı yoktur.'
     }
   };
@@ -140,14 +141,14 @@ window.COMU_AFRO.LOCALES.tr.interface = {"s0": "Misyon", "s1": "Vizyon", "s2": "
   loc.contact.submitBtn = loc.contact.sendBtn || 'Mesaj Durumunu Önizle';
   loc.contact.successText = 'Yalnızca görsel prototip: hiçbir mesaj gönderilmedi veya kaydedilmedi.';
   loc.privacy = {
-    title: 'Gizlilik ve Demo Sınırları',
+    title: 'Gizlilik Politikası ve Aydınlatma Metni',
     lead: 'Bu yerel önyüz tanıtımı hakkında önemli bilgilendirme.',
     body1: 'Bu statik önyüz tanıtımı hiçbir kişisel veriyi göndermez, saklamaz veya iletmez. Formlar yalnızca görsel prototiptir.',
     body2: 'Tarayıcı LocalStorage alanında yalnızca seçtiğiniz arayüz dili (EN / FR / TR) hatırlanır.'
   };
   loc.notFound = {
     title: 'Sayfa Bulunamadı',
-    lead: 'Aradığınız sayfa bu geçici topluluk merkezinde mevcut değil.',
-    backHome: 'Ana Merkeze Dön'
+    lead: 'Aradığınız sayfa bulunamadı. Bağlantı eski olabilir veya sayfa taşınmış olabilir.',
+    backHome: 'Ana Sayfaya Dön'
   };
 })(window);

@@ -122,6 +122,19 @@ Temsili görseller gerçek fotoğraflarla değiştirildiğinde [ASSETS.md](ASSET
 
 Dosya: [`src/data/club.js`](../src/data/club.js). Hakkımızda, Etkinlikler ve Üyelik sayfalarındaki bölümler buradan gelir. Her madde `L('İngilizce', 'Fransızca', 'Türkçe', 'Arapça', 'Portekizce')` biçimindedir; **sıra önemlidir**.
 
+## Gizlilik politikası
+
+Dosya: [`src/data/privacy.js`](../src/data/privacy.js). Beş dilde tam metin; **Türkçesi esastır**.
+
+Şunlardan biri değişirse metin de **aynı gün** güncellenmelidir; aksi hâlde aydınlatma metni gerçeği yansıtmaz (KVKK m. 10):
+
+- formlara yeni bir alan eklenmesi veya bir alanın kaldırılması,
+- yeni bir hizmetin (form servisi, e-posta, analiz aracı, harita, video …) kullanılmaya başlanması,
+- kulüp e-posta adresinin veya adresin değişmesi,
+- saklama sürelerinin değişmesi.
+
+Her değişiklikte beş dili de düzenleyin ve dosyanın başındaki `UPDATED` tarihini yenileyin.
+
 ## Arayüz metinleri
 
 Menü, buton ve başlık yazıları `src/locales/<dil>.js` dosyalarındadır. Bir yazıyı değiştirirken **beş dosyada da** aynı anahtarı güncelleyin.

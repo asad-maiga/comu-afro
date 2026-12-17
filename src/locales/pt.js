@@ -8,6 +8,7 @@
     demoBannerText: 'A data de fundação, os dirigentes, os eventos, as fotografias e os contactos oficiais serão publicados assim que confirmados pelo clube.',
     skipToContent: 'Saltar para o conteúdo principal',
     nav: {
+      privacy: 'Privacidade',
       home: 'Início',
       about: 'Sobre',
       events: 'Atividades',
@@ -100,7 +101,7 @@
       successTitle: 'Apenas Protótipo Visual',
       successText: 'Nenhuma informação foi enviada ou guardada. A receção oficial de pedidos será configurada posteriormente.',
       consentLabel: 'Compreendo que esta é uma demonstração local com dados fictícios e sem transmissão de dados pessoais.',
-      privacyLink: 'Ler Nota de Privacidade'
+      privacyLink: 'Ler a Política de Privacidade'
     },
     contact: {
       title: 'Contacto e Informação Institucional',
@@ -119,7 +120,7 @@
       location: 'Local',
       category: 'Categoria',
       status: 'Estado',
-      privacy: 'Privacidade e Limites da Demonstração',
+      privacy: 'Política de Privacidade',
       footerDemoNote: 'Apenas demonstração local de interface. Sem servidor ou transmissão externa.'
     }
   };
@@ -187,14 +188,14 @@ window.COMU_AFRO.LOCALES.pt.interface = {
   loc.contact.submitBtn = loc.contact.sendBtn || 'Pré-visualizar Mensagem';
   loc.contact.successText = 'Apenas protótipo visual: nenhuma mensagem foi enviada ou guardada.';
   loc.privacy = {
-    title: 'Privacidade e Limites da Demonstração',
+    title: 'Política de Privacidade',
     lead: 'Esclarecimentos importantes sobre esta demonstração estática.',
     body1: 'Esta demonstração estática não envia, não guarda nem transmite dados pessoais. Os formulários são apenas protótipos visuais.',
     body2: 'Apenas a sua preferência de idioma é memorizada no LocalStorage do navegador.'
   };
   loc.notFound = {
     title: 'Página Não Encontrada',
-    lead: 'A página que procura não existe neste portal do clube.',
-    backHome: 'Voltar ao Início'
+    lead: 'Não encontrámos esta página. A ligação pode estar desatualizada ou a página pode ter mudado.',
+    backHome: 'Voltar ao início'
   };
 })(window);

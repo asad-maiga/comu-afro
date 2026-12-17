@@ -40,6 +40,7 @@ Beş dilde, her cihazda çalışan, sunucusuz ve ücretsiz yayınlanan statik bi
 | 💬 **Tek dokunuşla iletişim** | E-posta, WhatsApp, telefon ve Instagram ikonları. |
 | 🖼️ **Galeri** | Albümler, parmakla kaydırma ve klavye destekli fotoğraf görüntüleyici. |
 | 🔍 **Paylaşıma hazır** | Her sayfada başlık ve açıklama, Open Graph önizlemesi, `sitemap.xml`, `robots.txt`. |
+| 🔒 **KVKK uyumlu bilgilendirme** | Beş dilde gizlilik politikası ve aydınlatma metni; çerez ve takip aracı yok. |
 | ♿ **Erişilebilir** | Anlamlı HTML, klavyeyle gezinme, görünür odak, ekran okuyucu etiketleri, azaltılmış hareket tercihi. |
 | 💸 **Ücretsiz** | Sunucu, veritabanı ve derleme aracı yok. GitHub Pages'te yayınlanır; `main`'e her gönderimde kendini günceller. |
 
@@ -102,6 +103,7 @@ Ayrıntılar: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 | İletişim bilgileri, kuruluş tarihi, kulüp tanıtımı | [`src/data/settings.js`](src/data/settings.js) |
 | Fotoğraflar ve albümler | [`src/data/albums.js`](src/data/albums.js) + `src/assets/images/` |
 | Amaçlar, faaliyet alanları, üyelik bilgileri | [`src/data/club.js`](src/data/club.js) |
+| Gizlilik politikası ve aydınlatma metni | [`src/data/privacy.js`](src/data/privacy.js) |
 | Buton ve menü yazıları | `src/locales/*.js` |
 
 Adım adım örnekler: [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md)

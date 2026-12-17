@@ -8,6 +8,7 @@
     demoBannerText: 'The founding date, officer names, events, photos and official contact details will be published once confirmed by the club.',
     skipToContent: 'Skip to main content',
     nav: {
+      privacy: 'Privacy',
       home: 'Home',
       about: 'About',
       events: 'Events',
@@ -100,7 +101,7 @@
       successTitle: 'Visual Prototype Only',
       successText: 'No information was submitted or stored. Official membership intake will be configured later.',
       consentLabel: 'I understand this is a local frontend demonstration using fictional data and no personal data is transmitted.',
-      privacyLink: 'Read Demo Privacy Notice'
+      privacyLink: 'Read the Privacy Policy'
     },
     contact: {
       title: 'Contact & Institutional Info',
@@ -119,7 +120,7 @@
       location: 'Location',
       category: 'Category',
       status: 'Status',
-      privacy: 'Demo Privacy & Limitations',
+      privacy: 'Privacy Policy',
       footerDemoNote: 'Local frontend demonstration only. Fictional sample data; no backend or external transmission.'
     }
   };
@@ -140,14 +141,14 @@ window.COMU_AFRO.LOCALES.en.interface = {"s0": "Mission", "s1": "Vision", "s2": 
   loc.contact.submitBtn = loc.contact.sendBtn || 'Preview Message State';
   loc.contact.successText = 'Visual prototype only: no message was sent or stored.';
   loc.privacy = {
-    title: 'Demo Privacy & Limitations',
+    title: 'Privacy Policy and Information Notice',
     lead: 'Important disclosures for this local frontend demonstration.',
     body1: 'This static frontend demonstration does not submit, store, or transmit personal data. Forms are visual prototypes only.',
     body2: 'Only your selected interface language (EN / FR / TR) is remembered in browser LocalStorage.'
   };
   loc.notFound = {
     title: 'Page Not Found',
-    lead: 'The page you are looking for does not exist in this provisional hub.',
-    backHome: 'Return to Hub'
+    lead: 'We couldn’t find that page. The link may be out of date or the page may have moved.',
+    backHome: 'Back to Home'
   };
 })(window);

@@ -60,7 +60,7 @@ Dil değiştirildiğinde seçim `localStorage`'a yazılır ve aynı `render()` y
 | `pages/public-home.js` | Ana sayfa |
 | `pages/public-events.js` | Etkinlik listesi ve detay |
 | `pages/public-gallery.js` | Galeri ve albüm |
-| `pages/public-community.js` | Hakkımızda, yönetim, duyurular, rehber, üyelik, iletişim, gizlilik, 404 |
+| `pages/public-community.js` | Hakkımızda, yönetim, duyurular, rehber, üyelik, iletişim, gizlilik (`data/privacy.js`), 404 |
 
 ## CSS katmanları
 

@@ -69,6 +69,9 @@ Kulübe ait ayrı bir alan adı (ör. `comuafro.org`) kullanılacaksa:
 - [x] ÇOMÜ amblemli logonun kullanım onayı
 - [x] Form servisinin bağlanması
 - [ ] Formdan gönderilen deneme mesajının kulüp e-postasına ulaştığının doğrulanması
+- [x] Gizlilik politikası ve aydınlatma metni (KVKK)
+- [ ] Gizlilik metninin SKS Daire Başkanlığı / ÇOMÜ KVKK birimince gözden geçirilmesi
+- [ ] Form verilerinin yurt dışına aktarımı için KVKK m. 9 dayanağının netleştirilmesi
 - [ ] Denetleme Kurulu üyeleri
 - [ ] Onaylı etkinlik ve duyurular
 - [ ] Temsili görsellerin gerçek, izinli fotoğraflarla değiştirilmesi

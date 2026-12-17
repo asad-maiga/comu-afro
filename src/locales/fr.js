@@ -8,6 +8,7 @@
     demoBannerText: 'La date de fondation, les responsables, les événements, les photos et les coordonnées officielles seront publiés dès confirmation par le club.',
     skipToContent: 'Aller au contenu principal',
     nav: {
+      privacy: 'Confidentialité',
       home: 'Accueil',
       about: 'À propos',
       events: 'Événements',
@@ -100,7 +101,7 @@
       successTitle: 'Prototype visuel uniquement',
       successText: 'Aucune information n’a été transmise ou enregistrée.',
       consentLabel: 'Je comprends qu’il s’agit d’une démonstration locale avec des données fictives et sans transmission externe.',
-      privacyLink: 'Lire la notice de confidentialité'
+      privacyLink: 'Lire la politique de confidentialité'
     },
     contact: {
       title: 'Contact et Informations Institutionnelles',
@@ -119,7 +120,7 @@
       location: 'Lieu',
       category: 'Catégorie',
       status: 'Statut',
-      privacy: 'Confidentialité & Limites Démo',
+      privacy: 'Politique de confidentialité',
       footerDemoNote: 'Démonstration frontend locale uniquement. Données fictives ; aucun serveur ni transmission externe.'
     }
   };
@@ -140,14 +141,14 @@ window.COMU_AFRO.LOCALES.fr.interface = {"s0": "Mission", "s1": "Vision", "s2": 
   loc.contact.submitBtn = loc.contact.sendBtn || 'Aperçu de l’envoi';
   loc.contact.successText = 'Prototype visuel uniquement : aucun message n’a été envoyé ou enregistré.';
   loc.privacy = {
-    title: 'Confidentialité & Limites (Démo)',
+    title: 'Politique de confidentialité',
     lead: 'Informations importantes concernant cette démonstration statique.',
     body1: 'Cette démonstration ne soumet, ne stocke et ne transmet aucune donnée personnelle. Les formulaires sont purement visuels.',
     body2: 'Seule votre préférence de langue (EN / FR / TR) est conservée dans le LocalStorage du navigateur.'
   };
   loc.notFound = {
     title: 'Page introuvable',
-    lead: 'La page demandée n’existe pas dans ce portail provisoire.',
+    lead: 'Cette page est introuvable. Le lien est peut-être ancien ou la page a été déplacée.',
     backHome: 'Retour à l’accueil'
   };
 })(window);

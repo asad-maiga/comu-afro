@@ -981,3 +981,26 @@
 .contact-line a {
   overflow-wrap: anywhere;
 }
+
+/* ---------- Privacy policy ---------- */
+.policy { display: grid; gap: 1.25rem; }
+.policy p, .policy li { line-height: 1.7; }
+.policy__updated { margin: 0; font-size: 0.9rem; color: var(--color-ink-muted, #585368); }
+.policy__note { margin: 0; }
+.policy__intro p { margin: 0 0 0.75rem; }
+.policy__toc { padding: 1.25rem 1.5rem; }
+.policy__toc-title { margin: 0 0 0.5rem; font-size: 1rem; }
+.policy__toc ol { margin: 0; padding-inline-start: 1.25rem; columns: 2 16rem; column-gap: 2rem; }
+.policy__toc li { break-inside: avoid; padding-block: 0.15rem; }
+.policy__toc a { color: inherit; text-decoration: underline; text-decoration-color: rgba(118, 83, 207, 0.4); text-underline-offset: 3px; }
+.policy__toc a:hover { color: var(--color-primary, #382478); text-decoration-color: currentColor; }
+.policy__section { scroll-margin-block-start: 5.5rem; padding-block-start: 0.5rem; border-block-start: 1px solid rgba(56, 36, 120, 0.1); }
+.policy__section h2 { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); margin: 0.75rem 0 0.6rem; }
+.policy__section p { margin: 0 0 0.75rem; }
+.policy__list { margin: 0 0 0.75rem; padding-inline-start: 1.25rem; display: grid; gap: 0.4rem; }
+.policy__section, .policy__list li { overflow-wrap: anywhere; }
+@media (pointer: coarse) { .policy__toc li { padding-block: 0.4rem; } }
+.policy__list { list-style: disc; }
+.policy__list li::marker { color: var(--color-violet, #7653CF); }
+.policy__toc ol { list-style: decimal; }
+.policy__toc li::marker { color: var(--color-ink-muted, #585368); font-variant-numeric: tabular-nums; }

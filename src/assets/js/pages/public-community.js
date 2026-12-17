@@ -340,7 +340,7 @@
               D.el('h2', { style: 'font-family:var(--font-display);font-size:1.6rem;margin-block:0.85rem 0.5rem;', text: F.s('membershipTitle', lang) }),
               D.el('p', { style: 'color:rgba(255,255,255,0.88);', text: F.s('membershipLead', lang) })
             ]),
-            D.el('a', { href: 'privacy.html', className: 'action-link action-link--on-dark', text: F.s('privacyLink', lang) + ' →' })
+            D.el('a', { href: 'privacy.html', className: 'action-link action-link--on-dark', text: I.t('membership.privacyLink', lang) + ' →' })
           ]),
           form
         ])
@@ -395,16 +395,33 @@
     const host = document.getElementById('main-content');
     D.clear(host);
     const lang = D.getLang();
-    host.appendChild(header(I.t('demoBannerBadge', lang), I.t('privacy.title', lang), I.t('privacy.lead', lang)));
+    const data = global.COMU_AFRO.CONTENT.privacy();
+    const doc = data.policy[lang] || data.policy.en;
+    const e = D.el;
+    const block = (b) => Array.isArray(b)
+      ? e('ul', { className: 'policy__list' }, b.map((item) => e('li', { text: item })))
+      : e('p', { text: b });
+
+    host.appendChild(header(I.t('demoBannerBadge', lang), doc.title, doc.lead));
     host.appendChild(
-      D.el('section', { className: 'page-body' }, [
-        D.el('div', { className: 'container--narrow' }, [
-          D.el('div', { className: 'panel prose' }, [
-            F.isEnabled()
-              ? D.el('p', { text: F.s('privacyForms', lang) })
-              : D.el('p', { text: I.t('privacy.body1', lang) }),
-            D.el('p', { text: I.t('privacy.body2', lang) })
-          ])
+      e('section', { className: 'page-body' }, [
+        e('div', { className: 'container--narrow policy' }, [
+          e('p', { className: 'policy__updated' }, [
+            e('span', { text: doc.updatedLabel + ': ' }),
+            e('time', { datetime: data.updated, text: longDate(data.updated, lang) })
+          ]),
+          doc.translationNote ? e('p', { className: 'callout policy__note', text: doc.translationNote }) : null,
+          e('div', { className: 'policy__intro' }, doc.intro.map((t) => e('p', { text: t }))),
+          e('nav', { className: 'panel policy__toc', 'aria-label': doc.tocLabel }, [
+            e('h2', { className: 'policy__toc-title', text: doc.tocLabel }),
+            e('ol', {}, doc.sections.map((sec) => e('li', {}, [e('a', { href: '#' + sec.id, text: sec.h.replace(/^\d+\.\s*/, '') })])))
+          ]),
+          ...doc.sections.map((sec) =>
+            e('section', { className: 'policy__section', id: sec.id }, [
+              e('h2', { text: sec.h }),
+              ...sec.blocks.map(block)
+            ])
+          )
         ])
       ])
     );
