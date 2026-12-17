@@ -22,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The home page carousel opens with the ÇOMÜ Rector's visit to the club stand during the promotion days.
 
 ### Added
-- Gallery and events: Dinner Together (March 2025), TÖMER Graduation 2025, Extracurricular Activity Certificates 2025 and Breakfast Gathering (1 November 2025), tagged "Before the club's founding". New photos for the certificate, language class and country presentation albums.
+- Gallery and events: Dinner Together (March 2025), TÖMER Graduation 2025, Extracurricular Activity Certificates 2025 and Breakfast Gathering (1 November 2025), tagged "Before the club's founding". New photos for the certificate, language class (including two speaking practice photos) and country presentation albums.
 - Events can give just a day (`2025-11-01`) or a year (`2025`) when the exact time is unknown.
 - Events: the weekly language classes and Speaking Club at Terzioğlu Genç Ofis (Tuesday to Friday, 17:30–19:30) and the Club Promotion Days. Weekly events show their next session and have a registration form.
 - Photos on the home page and activity cards open in the photo viewer.
