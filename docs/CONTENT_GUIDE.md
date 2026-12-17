@@ -1,26 +1,26 @@
-# İçerik Rehberi
+# Content Guide
 
-Bu rehber, kod bilmeyen bir kulüp üyesinin siteyi güncelleyebilmesi için yazıldı.
+This guide is written so that a club member who does not code can update the site.
 
-## Temel yöntem (GitHub web arayüzü)
+## The basic method (GitHub web interface)
 
-1. [github.com/asad-maiga/comu-afro](https://github.com/asad-maiga/comu-afro) adresinde düzenlemek istediğiniz dosyayı açın.
-2. Sağ üstteki ✏️ (**Edit this file**) simgesine tıklayın.
-3. Değişikliği yapın; tırnak işaretlerine ve virgüllere dikkat edin.
-4. **Commit changes…** → kısa bir açıklama yazın (ör. "Afrika Günleri etkinliği eklendi") → **Commit changes**.
-5. 1–2 dakika sonra site kendiliğinden güncellenir. **Actions** sekmesinde yeşil ✓ görürseniz yayın başarılıdır; kırmızı ✗ görürseniz değişiklikte bir yazım hatası vardır ve canlı site eski hâlinde kalır.
+1. Open the file you want to edit at [github.com/asad-maiga/comu-afro](https://github.com/asad-maiga/comu-afro).
+2. Click the ✏️ (**Edit this file**) icon at the top right.
+3. Make the change; watch the quotes and commas.
+4. **Commit changes…** → write a short description (e.g. "Add African Days event") → **Commit changes**.
+5. The site updates itself after 1–2 minutes. A green ✓ in the **Actions** tab means it was published; a red ✗ means the change has a typo and the live site stays as it was.
 
-> **Dil kuralı:** Her metin alanı `{ tr: '…', en: '…', fr: '…', ar: '…', pt: '…' }` biçimindedir. Eksik dil İngilizceye düşer; başlamak için `tr` ve `en` yeterlidir.
+> **Language rule:** Every text field has the form `{ tr: '…', en: '…', fr: '…', ar: '…', pt: '…' }`. A missing language falls back to English; `tr` and `en` are enough to start.
 >
-> **Tırnak kuralı:** Metin içinde kesme işareti kullanacaksanız düz `'` yerine `’` yazın (ör. `Çanakkale’de`). Düz `'` dosyayı bozar.
+> **Quote rule:** For an apostrophe inside text, type `’` instead of a straight `'` (e.g. `Çanakkale’de`). A straight `'` breaks the file.
 
 ---
 
-## Etkinlik eklemek
+## Adding an event
 
-Dosya: [`src/data/events.js`](../src/data/events.js)
+File: [`src/data/events.js`](../src/data/events.js)
 
-Dosyanın başındaki şablonu `return [` ile `];` arasına kopyalayıp doldurun:
+Copy the template at the top of the file between `return [` and `];` and fill it in:
 
 ```js
 return [
@@ -29,74 +29,74 @@ return [
     slug: 'afrika-kultur-gunleri-2027',
     category: 'culture',                    // culture | academic | community | career | social
     status: 'published',
-    allowRegistration: true,                // kayıt formu gösterilsin mi?
-    startDate: '2027-04-15T18:00:00+03:00', // tarih ve saat (Türkiye saati)
+    allowRegistration: true,                // show the registration form?
+    startDate: '2027-04-15T18:00:00+03:00', // date and time (Turkey time)
     location: { tr: 'ÇOMÜ Terzioğlu Yerleşkesi, Kongre Merkezi', en: 'ÇOMÜ Terzioğlu Campus, Congress Centre' },
     title:    { tr: 'Afrika Kültür Günleri', en: 'African Cultural Days' },
     summary:  { tr: 'Müzik, yemek ve ülke tanıtımlarıyla bir akşam.', en: 'An evening of music, food and country presentations.' },
     description: { tr: 'Ayrıntılı açıklama…', en: 'Full description…' },
-    coverMediaId: 'med-cultural',           // galerideki bir fotoğrafın kimliği
+    coverMediaId: 'med-tanitim-01',         // id of a photo in the gallery
     albumId: null
   }
 ];
 ```
 
-- Birden fazla etkinlik için nesneleri virgülle ayırın.
-- Geçmiş tarihli etkinlikler otomatik olarak "geçmiş" kısmında listelenir.
-- Yalnızca **Kulüp Danışmanının ve üniversitenin onayladığı** etkinlikleri yayınlayın.
+- Separate several events with commas.
+- Past events are listed under "past" automatically.
+- Publish only events **approved by the Club Advisor and the university**.
 
-## Duyuru eklemek
+## Adding an announcement
 
-Dosya: [`src/data/announcements.js`](../src/data/announcements.js). Şablon dosyanın başındadır.
+File: [`src/data/announcements.js`](../src/data/announcements.js). The template is at the top of the file.
 
-- `pinned: true` duyuruyu en üstte tutar.
-- `expiresAt: '2027-05-01T00:00:00+03:00'` verilirse duyuru o tarihten sonra kendiliğinden gizlenir.
-- `status: 'draft'` duyuruyu yayınlamadan saklar.
+- `pinned: true` keeps the announcement at the top.
+- With `expiresAt: '2027-05-01T00:00:00+03:00'`, the announcement hides itself after that date.
+- `status: 'draft'` keeps it without publishing.
 
-## Yönetim kurulunu güncellemek
+## Updating the executive board
 
-Dosya: [`src/data/leadership.js`](../src/data/leadership.js)
+File: [`src/data/leadership.js`](../src/data/leadership.js)
 
-Her kişi tek satırdır:
+Each person is one line:
 
 ```js
 person('ldr-board-1', 10, 'board', 'Mufid Sime SAKA', { en: 'President', fr: 'Président', tr: 'Başkan', ar: 'الرئيس', pt: 'Presidente' }),
 ```
 
-| Alan | Anlamı |
+| Field | Meaning |
 | --- | --- |
-| `'ldr-board-1'` | Benzersiz kimlik |
-| `10` | Sıra (küçük olan önce) |
-| `'board'` | Grup: `advisor` (danışman), `board` (yönetim kurulu) |
-| `'Mufid Sime SAKA'` | Ad soyad (her dilde aynı) |
-| `{ … }` | Görev adı, beş dilde |
+| `'ldr-board-1'` | Unique id |
+| `10` | Order (smaller comes first) |
+| `'board'` | Group: `advisor`, `board` (executive board) |
+| `'Mufid Sime SAKA'` | Full name (the same in every language) |
+| `{ … }` | Role, in five languages |
 
-Yeni dönemde isimleri değiştirmek yeterlidir. Sayfada şu an yalnızca danışman ve yönetim kurulu bölümleri var; Denetleme Kurulu üyeleri eklenecekse sayfaya yeni bir bölüm gerekir (geliştiriciye iletin).
+For a new term, changing the names is enough. The page currently has only advisor and executive board sections; adding the Audit Board members needs a new section on the page (ask the developer).
 
-Kulüp isteği üzerine yönetim kurulu için **fotoğraf kullanılmaz**.
+At the club's request, **no photos are used** for the executive board.
 
-## İletişim bilgileri ve kuruluş tarihi
+## Contact details and founding date
 
-Dosya: [`src/data/settings.js`](../src/data/settings.js)
+File: [`src/data/settings.js`](../src/data/settings.js)
 
 ```js
 foundedDate: '2026-10-14',
 contact: {
   email: 'afrocomu17@gmail.com',
-  instagram: 'afrocomu',          // @ olmadan
-  phone: '+905446624521',         // uluslararası biçim
+  instagram: 'afrocomu',          // without @
+  phone: '+905446624521',         // international format
   whatsapp: '+905446624521',
   …
 }
 ```
 
-Boş bırakılan (`''`) kanalın ikonu sitede görünmez.
+A channel left empty (`''`) has no icon on the site.
 
-## Fotoğraf eklemek
+## Adding photos
 
-1. Fotoğrafı **WebP** biçiminde, uzun kenarı en fazla **1600 px** ve tercihen **300 KB'den küçük** olacak şekilde hazırlayın ([squoosh.app](https://squoosh.app) ücretsizdir).
-2. `src/assets/images/photos/` klasörüne yükleyin (GitHub'da **Add file → Upload files**). Dosya adında Türkçe karakter ve boşluk kullanmayın: `afrika-gunleri-2027-01.webp`.
-3. [`src/data/albums.js`](../src/data/albums.js) içindeki `PHOTOS` listesine bir satır ekleyin:
+1. Prepare the photo as **WebP**, with the long edge at most **1600 px** and preferably **under 300 KB** ([squoosh.app](https://squoosh.app) is free).
+2. Upload it to `src/assets/images/photos/` (on GitHub: **Add file → Upload files**). Use no Turkish characters or spaces in the file name: `afrika-gunleri-2027-01.webp`.
+3. Add a row to the `PHOTOS` list in [`src/data/albums.js`](../src/data/albums.js):
 
 ```js
 ['med-afrika-gunleri-01', 'alb-afrika-gunleri', 'afrika-gunleri-2027-01.webp', false,
@@ -104,37 +104,37 @@ Boş bırakılan (`''`) kanalın ikonu sitede görünmez.
   L('Club president speaking on stage', '…', 'Sahnede konuşma yapan kulüp başkanı', '…', '…')],
 ```
 
-   Sıra: kimlik, albüm kimliği, dosya adı, ana sayfa kaydırıcısında gösterilsin mi (`true`/`false`), başlık, `alt` metni. `L(...)` içindeki dil sırası: İngilizce, Fransızca, Türkçe, Arapça, Portekizce.
+   Order: id, album id, file name, show it in the home page carousel (`true`/`false`), caption, `alt` text. Language order inside `L(...)`: English, French, Turkish, Arabic, Portuguese. The carousel shows the `true` photos in the order they appear in the list.
 
-4. Yeni bir albüm için `ALBUMS` listesine bir kayıt ekleyin (`id`, `slug`, `order`, `coverMediaId`, `title`, `description`). `order` küçük olan önce gösterilir.
+4. For a new album, add an entry to the `ALBUMS` list (`id`, `slug`, `order`, `coverMediaId`, `title`, `description`). A smaller `order` is shown first.
 
-> **İzin:** Fotoğraflarda yüzü seçilebilen herkesin paylaşıma izin vermiş olması gerekir.
+> **Permission:** Everyone whose face can be recognised in a photo must have agreed to it being shared.
 >
-> **`alt` metni:** Görme engelli ziyaretçiler için fotoğrafta ne olduğunu bir cümleyle anlatın.
+> **`alt` text:** Describe in one sentence what the photo shows, for visitors who are blind or have low vision.
 
-Yeni fotoğraf eklediğinizde [ASSETS.md](ASSETS.md) tablosunu da güncelleyin.
+When you add photos, update the table in [ASSETS.md](ASSETS.md) too.
 
-## Kulüp tanıtımı (amaçlar, faaliyetler, üyelik)
+## Club introduction (aims, activities, membership)
 
-Dosya: [`src/data/club.js`](../src/data/club.js). Hakkımızda, Etkinlikler ve Üyelik sayfalarındaki bölümler buradan gelir. Her madde `L('İngilizce', 'Fransızca', 'Türkçe', 'Arapça', 'Portekizce')` biçimindedir; **sıra önemlidir**.
+File: [`src/data/club.js`](../src/data/club.js). The sections on the About, Events and Membership pages come from here. Each item has the form `L('English', 'French', 'Turkish', 'Arabic', 'Portuguese')`; **the order matters**.
 
-## Gizlilik politikası
+## Privacy policy
 
-Dosya: [`src/data/privacy.js`](../src/data/privacy.js). Beş dilde tam metin; **Türkçesi esastır**.
+File: [`src/data/privacy.js`](../src/data/privacy.js). The full text in five languages; **the Turkish text is authoritative**.
 
-Şunlardan biri değişirse metin de **aynı gün** güncellenmelidir; aksi hâlde aydınlatma metni gerçeği yansıtmaz (KVKK m. 10):
+If any of the following changes, the text must be updated **the same day**; otherwise the information notice no longer reflects reality (KVKK Art. 10):
 
-- formlara yeni bir alan eklenmesi veya bir alanın kaldırılması,
-- yeni bir hizmetin (form servisi, e-posta, analiz aracı, harita, video …) kullanılmaya başlanması,
-- kulüp e-posta adresinin veya adresin değişmesi,
-- saklama sürelerinin değişmesi.
+- a field is added to or removed from a form,
+- a new service starts being used (form service, email, analytics, maps, video …),
+- the club email address or postal address changes,
+- retention periods change.
 
-Her değişiklikte beş dili de düzenleyin ve dosyanın başındaki `UPDATED` tarihini yenileyin.
+Edit all five languages each time and refresh the `UPDATED` date at the top of the file.
 
-## Arayüz metinleri
+## Interface text
 
-Menü, buton ve başlık yazıları `src/locales/<dil>.js` dosyalarındadır. Bir yazıyı değiştirirken **beş dosyada da** aynı anahtarı güncelleyin.
+Menu, button and heading labels live in `src/locales/<lang>.js`. When you change a label, update the same key in **all five files**.
 
-## Bir değişiklik siteyi bozarsa
+## If a change breaks the site
 
-GitHub'da **Actions** sekmesindeki kırmızı ✗'e tıklayın; hata mesajı hangi dosyanın hangi satırında sorun olduğunu söyler. Canlı site son başarılı hâlinde kalır. Geri almak için dosyanın **History** sayfasından önceki sürümü açıp içeriği geri yapıştırabilirsiniz.
+Click the red ✗ in the **Actions** tab on GitHub; the error message says which line of which file has the problem. The live site stays at its last successful version. To undo, open the earlier version from the file's **History** page and paste its content back.

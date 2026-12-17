@@ -1,48 +1,50 @@
-# Sürüm Notları
+# Changelog
 
-Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınarak yazılmıştır.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Yayınlanmadı]
+## [Unreleased]
 
-### Değişti
-- Proje yapısı: yayınlanan tüm dosyalar `src/` altına taşındı; içerik `src/data/` altında tek düzeye indirildi (`data/demo/*` → `data/*`, `data/club/charter.js` → `data/club.js`).
-- Kod içindeki adlar sadeleştirildi: `DEMO_DATA` → `CONTENT`, `CharterBlocks` → `ClubBlocks`.
-- Dokümantasyon baştan yazıldı: README, mimari, içerik rehberi, geliştirme, yayın ve görseller belgeleri.
+### Changed
+- Project structure: every published file moved under `src/`; content flattened into `src/data/` (`data/demo/*` → `data/*`, `data/club/charter.js` → `data/club.js`).
+- Simpler names in the code: `DEMO_DATA` → `CONTENT`, `CharterBlocks` → `ClubBlocks`.
+- Documentation rewritten, now in English: README, architecture, content guide, development, deployment and assets.
+- The home page carousel opens with the ÇOMÜ Rector's visit to the club stand during the promotion days.
 
-### Eklendi
-- Kulübün gerçek fotoğrafları: 6 albümde 14 fotoğraf (tanıtım günleri, dil dersleri ve Speaking Club, doğa gezisi, sertifika töreni, futbol, ülke tanıtımı). Ana sayfa, faaliyet kartları ve galeri bu fotoğrafları kullanıyor.
-- Beş dilde Gizlilik Politikası ve Aydınlatma Metni (KVKK m. 10–11, 5651 künye bilgisi); içindekiler ve bölüm bağlantıları.
-- `npm run dev | check | build | preview` komutları (bağımlılık yok).
-- `scripts/check.mjs`: JS sözdizimi ve kırık dosya bağlantısı kontrolü; yayın sırasında da çalışır.
-- `.editorconfig`, `.gitattributes`, duyurular için kopyala-doldur şablonu.
+### Added
+- The club's real photos: 18 photos in 6 albums (promotion days, language classes and Speaking Club, nature trip, certificate ceremony, football, country presentation). The home page, activity cards and gallery use them.
+- Privacy policy and KVKK information notice in five languages (KVKK Art. 10–11, Law 5651 site notice), with a table of contents and section links.
+- `npm run dev | check | build | preview` commands (no dependencies).
+- `scripts/check.mjs`: JS syntax and broken file reference check; also runs on deploy.
+- `.editorconfig`, `.gitattributes`, a copy-and-fill template for announcements.
 
-### Düzeltildi
-- Form onay kutusu artık metni okuduğunuzu teyit eder ve verilerin yurt dışındaki hizmetlerden geçeceğini söyler (aydınlatma ≠ rıza).
-- Menüde, sekme başlığında ve 404 sayfasında kalan eski “Demo” ve “geçici merkez” ifadeleri.
+### Fixed
+- The form consent checkbox now confirms the notice was read and says the data passes through services abroad (notice ≠ consent).
+- Leftover "Demo" and "temporary hub" wording in the menu, tab title and 404 page.
+- The "Club Meeting" album is a country presentation, and is now named so.
 
-### Kaldırıldı
-- Yapay zekâ ile üretilmiş 6 temsili görsel ve “temsili görsel” uyarısı.
-- Kullanılmayan 11 görsel (eski geçici logolar, kurgusal avatarlar, kullanılmayan fotoğraflar).
-- Hiçbir sayfanın okumadığı kod ve içerik: dil dosyalarında her dilde 158 metinden kullanılmayan 100’ü, 6 kullanılmayan yardımcı fonksiyon, eski bilet kartı ve sayfa başlığı stilleri, 3 CSS değişkeni, `settings.js` içindeki okunmayan alanlar ve Web3Forms kalıntıları.
+### Removed
+- The 6 placeholder illustrations and the "illustrative images" notice.
+- 11 unused images (old placeholder logos, fictional avatars, unused photos).
+- Code and content no page read: 100 of the 158 strings in each language file, 7 unused helper functions, old ticket-card and page-hero styles, 3 CSS variables, unread fields in `settings.js` and the Web3Forms leftovers.
 
 ## 2026-12-17
 
-### Eklendi
-- Gerçek kulüp bilgileri: kuruluş tarihi (14 Ekim 2026), akademik danışman, 9 kişilik yönetim kurulu, kulüp e-postası.
-- Instagram (@afrocomu), telefon ve WhatsApp; iletişim kanalları tıklanabilir ikonlar olarak.
-- Formların Formspree ile e-postaya bağlanması.
+### Added
+- Real club details: founding date (14 October 2026), academic advisor, 9-member executive board, club email.
+- Instagram (@afrocomu), phone and WhatsApp; contact channels as clickable icons.
+- Forms connected to email through Formspree.
 
-### Düzeltildi
-- Yapışkan üst menü hiçbir ekranda çalışmıyordu.
-- iOS Safari'de dil seçicilerine dokununca sayfa yakınlaşıyordu.
-- Dokunmatik ekranlarda (iPad yatay dahil) 44 px dokunma alanları.
-- Yatay telefonda daha ince üst menü; mobil menüde düzenli dil ızgarası.
-- Arapçada galeri kaydırma ve ok tuşları okuma yönüne göre çalışıyor.
-- Galeri kapak görselinde sayfa kayması.
+### Fixed
+- The sticky header did not work on any screen.
+- iOS Safari zoomed in when the language pickers were tapped.
+- 44 px touch targets on touch screens (including iPad landscape).
+- A slimmer header on landscape phones; a tidy language grid in the mobile menu.
+- In Arabic, gallery scrolling and arrow keys follow the reading direction.
+- Layout shift from the gallery cover image.
 
 ## 2026-12-15
 
-### Eklendi
-- GitHub Pages için ücretsiz, sunucusuz yayın (GitHub Actions, sitemap, Open Graph).
-- Kulüp içeriği: amaçlar, faaliyet alanları, ilkeler, üyelik ve kulüp organları.
-- Beş dil desteği (TR, EN, FR, AR, PT) ve duyarlı tasarım.
+### Added
+- Free, serverless publishing on GitHub Pages (GitHub Actions, sitemap, Open Graph).
+- Club content: aims, activity areas, principles, membership and club bodies.
+- Five languages (TR, EN, FR, AR, PT) and responsive design.

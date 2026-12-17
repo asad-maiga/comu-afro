@@ -105,6 +105,9 @@
 
   // [id, albumId, file, featured, caption, alt]
   const PHOTOS = [
+    ['med-tanitim-05', 'alb-tanitim-gunleri', 'tanitim-gunleri-05.webp', true,
+      L('The ÇOMÜ Rector visits our stand', 'Le recteur de l’ÇOMÜ visite notre stand', 'ÇOMÜ Rektörü standımızı ziyaret etti', 'رئيس جامعة ÇOMÜ يزور جناحنا', 'O Reitor da ÇOMÜ visita o nosso stand'),
+      L('The ÇOMÜ Rector and guests in suits at the club stand during the promotion days, as a member in a patterned shirt hands over a gift bag.', 'Le recteur de l’ÇOMÜ et des invités en costume au stand du club pendant les journées de présentation ; un membre en chemise à motifs remet un sac cadeau.', 'Kulüp tanıtım günlerinde ÇOMÜ Rektörü ve takım elbiseli konuklar kulüp standında; desenli gömlekli bir üye hediye paketi uzatıyor.', 'رئيس جامعة ÇOMÜ وضيوف بملابس رسمية في جناح النادي خلال أيام التعريف، بينما يقدّم عضو بقميص مزخرف كيس هدية.', 'O Reitor da ÇOMÜ e convidados de fato no stand do clube durante os dias de apresentação, enquanto um membro de camisa estampada entrega um saco de oferta.')],
     ['med-tanitim-01', 'alb-tanitim-gunleri', 'tanitim-gunleri-01.webp', true,
       L('Our members in traditional clothing at the stand', 'Nos membres en tenue traditionnelle au stand', 'Geleneksel kıyafetleriyle üyelerimiz standımızda', 'أعضاؤنا بالأزياء التقليدية في الجناح', 'Os nossos membros com trajes tradicionais no stand'),
       L('Club members, several in colourful traditional clothing, standing behind a table of brochures with flags in the background.', 'Des membres du club, plusieurs en tenue traditionnelle colorée, derrière une table de brochures, avec des drapeaux en arrière-plan.', 'Bir kısmı renkli geleneksel kıyafetler giymiş kulüp üyeleri, arkada bayraklar, önde broşürlerle dolu bir masa.', 'أعضاء من النادي، بعضهم بأزياء تقليدية ملونة، يقفون خلف طاولة عليها كتيبات وخلفهم أعلام.', 'Membros do clube, vários com trajes tradicionais coloridos, atrás de uma mesa com folhetos e bandeiras ao fundo.')],
@@ -117,9 +120,6 @@
     ['med-tanitim-04', 'alb-tanitim-gunleri', 'tanitim-gunleri-04.webp', true,
       L('Flags and dishes from our countries', 'Drapeaux et plats de nos pays', 'Ülkelerimizden bayraklar ve lezzetler', 'أعلام وأطباق من بلداننا', 'Bandeiras e pratos dos nossos países'),
       L('A stand table covered with national flags and plates of food, with students standing behind it.', 'Une table de stand couverte de drapeaux nationaux et d’assiettes de nourriture, avec des étudiants derrière.', 'Üzeri ülke bayrakları ve yemek tabaklarıyla dolu bir stand masası ve arkasında duran öğrenciler.', 'طاولة جناح مغطاة بأعلام وطنية وأطباق طعام ويقف خلفها طلاب.', 'Uma mesa de stand coberta de bandeiras nacionais e pratos de comida, com estudantes atrás.')],
-    ['med-tanitim-05', 'alb-tanitim-gunleri', 'tanitim-gunleri-05.webp', false,
-      L('Guests visiting our stand', 'Des invités visitent notre stand', 'Standımızı ziyaret eden konuklar', 'ضيوف يزورون جناحنا', 'Convidados a visitar o nosso stand'),
-      L('Guests in suits talking with club members at the stand, with flags behind them.', 'Des invités en costume échangent avec des membres du club au stand, devant des drapeaux.', 'Takım elbiseli konukların standda kulüp üyeleriyle sohbet ettiği an; arkada bayraklar.', 'ضيوف بملابس رسمية يتحدثون مع أعضاء النادي في الجناح وخلفهم أعلام.', 'Convidados de fato a conversar com membros do clube no stand, com bandeiras atrás.')],
 
     ['med-dil-01', 'alb-dil-dersleri', 'dil-dersleri-01.webp', true,
       L('Speaking Club session', 'Séance du Speaking Club', 'Speaking Club oturumu', 'جلسة نادي المحادثة', 'Sessão do Speaking Club'),
@@ -127,6 +127,18 @@
     ['med-dil-02', 'alb-dil-dersleri', 'dil-dersleri-02.webp', false,
       L('Language class', 'Cours de langue', 'Yabancı dil dersi', 'درس لغة', 'Aula de línguas'),
       L('A full classroom of students facing a presenter beside a projection screen.', 'Une salle pleine d’étudiants face à un intervenant près d’un écran de projection.', 'Projeksiyon perdesinin yanındaki eğitmene dönük, dolu bir sınıf.', 'قاعة ممتلئة بالطلاب أمام محاضر بجانب شاشة عرض.', 'Uma sala cheia de estudantes virados para um formador junto a um ecrã de projeção.')],
+    ['med-dil-03', 'alb-dil-dersleri', 'dil-dersleri-03.webp', false,
+      L('Conversation practice in a small group', 'Pratique de conversation en petit groupe', 'Küçük grupla konuşma pratiği', 'تدريب على المحادثة في مجموعة صغيرة', 'Prática de conversação em pequeno grupo'),
+      L('A speaker standing at the front of a classroom talking to a small group of seated students.', 'Un intervenant debout à l’avant d’une salle parle à un petit groupe d’étudiants assis.', 'Sınıfın önünde ayakta duran bir konuşmacı, oturan küçük bir öğrenci grubuna anlatıyor.', 'متحدث يقف في مقدمة الفصل ويخاطب مجموعة صغيرة من الطلاب الجالسين.', 'Um orador de pé à frente da sala a falar para um pequeno grupo de estudantes sentados.')],
+    ['med-dil-04', 'alb-dil-dersleri', 'dil-dersleri-04.webp', false,
+      L('A full class follows the lesson', 'Une classe pleine suit le cours', 'Dersi dolu bir sınıf takip ediyor', 'فصل ممتلئ يتابع الدرس', 'Uma turma cheia acompanha a aula'),
+      L('Rows of students seen from behind, facing a projected slide at the front of the room.', 'Des rangées d’étudiants vus de dos, face à une diapositive projetée à l’avant de la salle.', 'Arkadan görülen sıra sıra öğrenciler, sınıfın önündeki yansıtılmış slayta bakıyor.', 'صفوف من الطلاب من الخلف يواجهون شريحة معروضة في مقدمة القاعة.', 'Filas de estudantes vistos de costas, virados para um diapositivo projetado à frente da sala.')],
+    ['med-dil-05', 'alb-dil-dersleri', 'dil-dersleri-05.webp', false,
+      L('Lesson at the board', 'Cours au tableau', 'Tahtada anlatım', 'شرح على السبورة', 'Aula no quadro'),
+      L('An instructor pointing at a projected slide while students in blue chairs watch.', 'Un enseignant montre une diapositive projetée pendant que des étudiants assis sur des chaises bleues regardent.', 'Mavi sandalyelerde oturan öğrenciler izlerken yansıtılmış slaytı gösteren bir eğitmen.', 'مدرّس يشير إلى شريحة معروضة بينما يتابع الطلاب الجالسون على كراسٍ زرقاء.', 'Um formador aponta para um diapositivo projetado enquanto estudantes em cadeiras azuis observam.')],
+    ['med-dil-06', 'alb-dil-dersleri', 'dil-dersleri-06.webp', false,
+      L('Speaking Club around the table', 'Speaking Club autour de la table', 'Masa etrafında Speaking Club', 'نادي المحادثة حول الطاولة', 'Speaking Club à volta da mesa'),
+      L('Students seated around a U-shaped table in a meeting room during a speaking session.', 'Des étudiants assis autour d’une table en U dans une salle de réunion pendant une séance de conversation.', 'Konuşma oturumunda toplantı salonundaki U masanın etrafında oturan öğrenciler.', 'طلاب يجلسون حول طاولة على شكل U في قاعة اجتماعات خلال جلسة محادثة.', 'Estudantes sentados à volta de uma mesa em U numa sala de reuniões durante uma sessão de conversação.')],
 
     ['med-doga-01', 'alb-doga-gezisi', 'doga-gezisi-01.webp', false,
       L('Group photo in the forest', 'Photo de groupe en forêt', 'Ormanda toplu fotoğraf', 'صورة جماعية في الغابة', 'Fotografia de grupo na floresta'),

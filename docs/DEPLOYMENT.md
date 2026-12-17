@@ -1,79 +1,79 @@
-# Yayına Alma (GitHub Pages — ücretsiz)
+# Deployment (GitHub Pages — free)
 
-Site tamamen statiktir; sunucu, veritabanı veya ücretli barındırma gerekmez.
+The site is fully static; it needs no server, database or paid hosting.
 
 | | |
 | --- | --- |
-| **Depo** | [github.com/asad-maiga/comu-afro](https://github.com/asad-maiga/comu-afro) (herkese açık) |
-| **Canlı adres** | http://asadmaiga.me/comu-afro/ |
-| **İş akışı** | [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) |
-| **Form servisi** | Formspree, adres [`src/assets/js/core/config.js`](../src/assets/js/core/config.js) içinde |
+| **Repository** | [github.com/asad-maiga/comu-afro](https://github.com/asad-maiga/comu-afro) (public) |
+| **Live address** | http://asadmaiga.me/comu-afro/ |
+| **Workflow** | [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) |
+| **Form service** | Formspree, endpoint in [`src/assets/js/core/config.js`](../src/assets/js/core/config.js) |
 
-## Nasıl çalışır?
+## How it works
 
-`main` dalına her gönderimde GitHub Actions şunları yapar:
+On every push to `main`, GitHub Actions runs:
 
 ```text
 checkout → Node 22 → scripts/check.mjs → scripts/build.mjs → _site/ → GitHub Pages
 ```
 
-Kontrol başarısız olursa yayın yapılmaz ve canlı site son başarılı hâlinde kalır. Durumu depodaki **Actions** sekmesinden izleyebilirsiniz; yayın genelde 1–2 dakika sürer.
+If the check fails, nothing is published and the live site stays at its last successful version. You can follow the status in the repository's **Actions** tab; a deployment usually takes 1–2 minutes.
 
-## İlk kurulum (yeni bir depoya taşınırsa)
+## First-time setup (if the site moves to a new repository)
 
-1. GitHub'da herkese açık bir depo oluşturun ve kodu gönderin:
+1. Create a public repository on GitHub and push the code:
    ```bash
-   git remote add origin https://github.com/<kullanici>/comu-afro.git
+   git remote add origin https://github.com/<user>/comu-afro.git
    git push -u origin main
    ```
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions** seçin.
-3. **Actions** sekmesinde "Deploy to GitHub Pages" iş akışının yeşil olmasını bekleyin.
-   Site `https://<kullanici>.github.io/comu-afro/` adresinde açılır.
+2. Choose **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Wait for the "Deploy to GitHub Pages" workflow in the **Actions** tab to turn green.
+   The site opens at `https://<user>.github.io/comu-afro/`.
 
-## Formlar (Formspree)
+## Forms (Formspree)
 
-Üyelik, iletişim ve etkinlik kaydı formları [Formspree](https://formspree.io) üzerinden e-postaya iletilir. Ücretsiz plan ayda sınırlı sayıda gönderim kabul eder.
+The membership, contact and event registration forms are delivered by email through [Formspree](https://formspree.io). The free plan accepts a limited number of submissions per month.
 
-1. Formspree'de hesap açın, **+ New Form** ile bir form oluşturun ve bildirimin gideceği e-postayı (kulüp adresi) seçin.
-2. Formspree'nin gönderdiği **doğrulama e-postasındaki bağlantıya tıklayın**. Doğrulanmamış adrese hiçbir gönderim iletilmez.
-3. Formun adresini (`https://formspree.io/f/xxxxxxxx`) `config.js` içine yazın:
+1. Create a Formspree account, add a form with **+ New Form** and choose the email that receives notifications (the club address).
+2. **Click the link in Formspree's verification email.** Nothing is delivered to an unverified address.
+3. Put the form endpoint (`https://formspree.io/f/xxxxxxxx`) in `config.js`:
    ```js
    forms: Object.freeze({
      endpoint: 'https://formspree.io/f/xxxxxxxx'
    })
    ```
-4. Siteden bir deneme mesajı gönderin; Formspree panelindeki **Submissions** listesinde ve e-posta kutusunda (gerekirse **Spam** klasöründe) görünmelidir.
+4. Send a test message from the site; it should appear in the **Submissions** list on the Formspree dashboard and in the inbox (check **Spam** if needed).
 
-Bu adres tasarım gereği herkese açıktır ve depoya yazılması güvenlidir. Her gönderiye formun türü (`membership`, `contact`, `event-registration`) ve ziyaretçinin dili eklenir. Görünmeyen bir tuzak alanı (`_gotcha`) basit spam botlarını engeller; gerekirse Formspree panelinden ek koruma açılabilir.
+This endpoint is public by design and safe to commit. Each submission includes the form type (`membership`, `contact`, `event-registration`) and the visitor's language. A hidden trap field (`_gotcha`) stops simple spam bots; more protection can be turned on in the Formspree dashboard.
 
-`endpoint` boş bırakılırsa formlar **gönderim yapmaz** ve ziyaretçiye bunu açıkça söyler.
+If `endpoint` is left empty, the forms **send nothing** and tell the visitor so.
 
-**Mesaj gelmiyorsa:** Formspree → form → **Submissions** (ve **Spam**) bölümüne bakın. Gönderi oradaysa sorun e-posta tarafındadır: hedef adresin doğrulandığını ve gelen kutusunun spam klasörünü kontrol edin. Orada da yoksa tarayıcı konsolundaki hatayı inceleyin.
+**If messages do not arrive:** check Formspree → the form → **Submissions** (and **Spam**). If the submission is there, the problem is on the email side: check that the target address is verified and look in the spam folder. If it is not there either, look at the error in the browser console.
 
-## Özel alan adı
+## Custom domain
 
-Site şu an kullanıcı sayfasının alan adı (`asadmaiga.me`) altında yayınlanıyor; bu ayar depoda değil, kullanıcı sayfası deposundadır.
+The site is currently served under the user page's domain (`asadmaiga.me`); that setting lives in the user page repository, not in this one.
 
-Kulübe ait ayrı bir alan adı (ör. `comuafro.org`) kullanılacaksa:
+To use a separate domain for the club (e.g. `comuafro.org`):
 
-1. `src/CNAME` dosyası oluşturup içine yalnızca alan adını yazın (derleme bunu `_site/`'a kopyalar).
-2. Alan adı sağlayıcısında GitHub Pages DNS kayıtlarını ekleyin ([GitHub belgesi](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)).
-3. **Settings → Pages** altında alan adını girin, DNS doğrulandıktan sonra **Enforce HTTPS** kutusunu işaretleyin.
+1. Create a `src/CNAME` file containing only the domain (the build copies it into `_site/`).
+2. Add the GitHub Pages DNS records at the domain provider ([GitHub docs](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)).
+3. Enter the domain under **Settings → Pages** and, once DNS is verified, tick **Enforce HTTPS**.
 
-> **HTTPS:** Canlı adres şu an `http://` ile açılıyor. Kullanıcı sayfası deposunda **Settings → Pages → Enforce HTTPS** işaretlenmelidir; formlar ve tarayıcı uyarıları açısından önemlidir.
+> **HTTPS:** The live address currently opens over `http://`. **Settings → Pages → Enforce HTTPS** should be ticked in the user page repository; it matters for the forms and for browser warnings.
 
-## Yayından önce kontrol listesi
+## Pre-launch checklist
 
-- [x] Kuruluş tarihi, danışman, yönetim kurulu, iletişim kanalları
-- [x] ÇOMÜ amblemli logonun kullanım onayı
-- [x] Form servisinin bağlanması
-- [ ] Formdan gönderilen deneme mesajının kulüp e-postasına ulaştığının doğrulanması
-- [x] Gizlilik politikası ve aydınlatma metni (KVKK)
-- [ ] Gizlilik metninin SKS Daire Başkanlığı / ÇOMÜ KVKK birimince gözden geçirilmesi
-- [ ] Form verilerinin yurt dışına aktarımı için KVKK m. 9 dayanağının netleştirilmesi
-- [ ] Denetleme Kurulu üyeleri
-- [ ] Onaylı etkinlik ve duyurular
-- [x] Temsili görsellerin gerçek fotoğraflarla değiştirilmesi
-- [ ] Fotoğraflardaki kişilerin yayın izninin teyidi
-- [ ] `https://` zorunlu hâle getirilmesi
-- [ ] `npm run check` temiz ve [cihaz test listesi](DEVELOPMENT.md#yayından-önce-elle-test-listesi) tamam
+- [x] Founding date, advisor, executive board, contact channels
+- [x] Approval to use the logo with the ÇOMÜ emblem
+- [x] Form service connected
+- [ ] Confirm that a test message sent from a form reaches the club email
+- [x] Privacy policy and information notice (KVKK)
+- [ ] Review of the privacy text by the Department of Health, Culture and Sports / the ÇOMÜ KVKK office
+- [ ] Settle the KVKK Art. 9 basis for transferring form data abroad
+- [ ] Audit Board members
+- [ ] Approved events and announcements
+- [x] Replace the illustrative images with real photos
+- [ ] Confirm publication permission from the people in the photos
+- [ ] Enforce `https://`
+- [ ] `npm run check` is clean and the [device test list](DEVELOPMENT.md#manual-test-list-before-publishing) is done

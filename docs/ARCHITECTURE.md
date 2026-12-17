@@ -1,95 +1,95 @@
-# Mimari
+# Architecture
 
-Site **derleme aracı olmayan statik bir uygulamadır**: tarayıcı HTML'i yükler, JavaScript içeriği `src/data/` dosyalarından okuyup sayfayı oluşturur. Sunucu tarafı kod, veritabanı veya paket bağımlılığı yoktur.
+The site is **a static application with no build-time framework**: the browser loads the HTML, and JavaScript reads the content from the `src/data/` files and renders the page. There is no server-side code, database or package dependency.
 
-## Klasörler
+## Folders
 
-| Yol | Görev |
+| Path | Purpose |
 | --- | --- |
-| `src/` | Yayınlanan sitenin tamamı. GitHub Pages yalnızca bunun derlenmiş hâlini (`_site/`) sunar. |
-| `src/*.html` | Her sayfa için ince bir kabuk: `<head>` (başlık, açıklama, stiller, betikler) ve boş `#site-header-host`, `<main>`, `#site-footer-host`. |
-| `src/assets/css/` | Tasarım sistemi (aşağıda). |
-| `src/assets/js/` | Uygulama kodu (aşağıda). |
-| `src/data/` | Site içeriği. Her dosya `window.COMU_AFRO.CONTENT` altına bir fonksiyon ekler. |
-| `src/locales/` | Arayüz metinleri; her dil bir dosya. |
-| `scripts/` | Derleme, kontrol ve yerel önizleme araçları. Yayınlanmaz. |
-| `docs/` | Bu belgeler. Yayınlanmaz. |
-| `_site/` | Derleme çıktısı (git'e girmez). |
+| `src/` | The whole published site. GitHub Pages serves only its built version (`_site/`). |
+| `src/*.html` | A thin shell per page: `<head>` (title, description, styles, scripts) and an empty `#site-header-host`, `<main>` and `#site-footer-host`. |
+| `src/assets/css/` | The design system (see below). |
+| `src/assets/js/` | Application code (see below). |
+| `src/data/` | Site content. Each file adds a function under `window.COMU_AFRO.CONTENT`. |
+| `src/locales/` | Interface text; one file per language. |
+| `scripts/` | Build, check and local preview tools. Not published. |
+| `docs/` | These documents. Not published. |
+| `_site/` | Build output (not committed). |
 
-## Bir sayfa nasıl oluşur?
+## How a page is built
 
 ```text
-HTML yüklenir
-  └─ <script defer> dosyaları sırayla çalışır:
-       core/config.js         → COMU_AFRO.CONFIG (diller, saat dilimi, form adresi)
-       utils/dom.js           → COMU_AFRO.DOM   (D.el, dil seçimi, tarih biçimi)
+HTML loads
+  └─ <script defer> files run in order:
+       core/config.js         → COMU_AFRO.CONFIG (languages, time zone, form endpoint)
+       utils/dom.js           → COMU_AFRO.DOM   (D.el, language choice, date format)
        locales/*.js           → COMU_AFRO.LOCALES
        core/i18n.js           → COMU_AFRO.I18n  (I.t('nav.home'))
        data/*.js              → COMU_AFRO.CONTENT (settings, events, albums …)
-       services/*.js          → DataService (içerik okuma), FormService (form gönderme)
+       services/*.js          → DataService (content), FormService (form submission)
        components/*.js        → PublicShell, ContactIcons, ClubBlocks
-       pages/public-*.js      → sayfa denetleyicisi
+       pages/public-*.js      → page controller
   └─ DOMContentLoaded
-       denetleyici <body data-page="…"> değerine bakar
-       PublicShell.initPublicPage(sayfa, render)
-         ├─ dili ve yönü (ltr/rtl) uygular, sekme başlığını yazar
-         ├─ üst menüyü ve alt bilgiyi çizer
-         └─ render() → <main> içeriğini çizer
+       the controller reads <body data-page="…">
+       PublicShell.initPublicPage(page, render)
+         ├─ applies language and direction (ltr/rtl), sets the tab title
+         ├─ draws the header and footer
+         └─ render() → draws the <main> content
 ```
 
-Dil değiştirildiğinde seçim `localStorage`'a yazılır ve aynı `render()` yeniden çalışır; sayfa yenilenmez.
+When the language changes, the choice is saved to `localStorage` and the same `render()` runs again; the page does not reload.
 
-### Kurallar
+### Rules
 
-- **DOM yalnızca `D.el(etiket, öznitelikler, çocuklar)` ile oluşturulur.** `innerHTML` kullanılmaz; içerik her zaman metin olarak eklenir. Bu, XSS riskini ortadan kaldırır.
-- **Modüller global ad alanına bağlanır** (`window.COMU_AFRO`). Paketleyici olmadığı için yükleme sırası HTML'deki `<script>` sırasıdır.
-- **Çok dilli alanlar** `{ tr, en, fr, ar, pt }` nesneleridir. `D.pickLocalized(alan, dil)` istenen dili, yoksa İngilizceyi döndürür.
+- **The DOM is built only with `D.el(tag, attributes, children)`.** `innerHTML` is never used; content is always inserted as text, which rules out XSS.
+- **Modules attach to a global namespace** (`window.COMU_AFRO`). With no bundler, load order is the order of the `<script>` tags in the HTML.
+- **Multilingual fields** are `{ tr, en, fr, ar, pt }` objects. `D.pickLocalized(field, lang)` returns the requested language, or English if it is missing.
 
-## JavaScript modülleri
+## JavaScript modules
 
-| Dosya | Sorumluluk |
+| File | Responsibility |
 | --- | --- |
-| `core/config.js` | Desteklenen diller, varsayılan dil, saat dilimi, **form servisi adresi** |
-| `core/i18n.js` | `I.t(anahtar, dil)` ile arayüz metni |
-| `utils/dom.js` | `el`, `clear`, `getLang`/`setLang`, `formatDate`, `pickLocalized`, dialog yardımcıları |
-| `services/data-service.js` | `src/data/` içeriğini okur, filtreler (yayın durumu, tarih), sıralar |
-| `services/form-service.js` | Form alanları, onay kutusu, spam tuzağı, gönderim ve durum mesajları |
-| `components/public-shell.js` | Üst menü, mobil menü, alt bilgi, dil seçimi, fotoğraf görüntüleyici |
-| `components/contact-icons.js` | E-posta / WhatsApp / telefon / Instagram ikon butonları |
-| `components/club-blocks.js` | Amaçlar, faaliyet alanları, ilkeler, üyelik ve yönetim notları bölümleri |
-| `pages/public-home.js` | Ana sayfa |
-| `pages/public-events.js` | Etkinlik listesi ve detay |
-| `pages/public-gallery.js` | Galeri ve albüm |
-| `pages/public-community.js` | Hakkımızda, yönetim, duyurular, rehber, üyelik, iletişim, gizlilik (`data/privacy.js`), 404 |
+| `core/config.js` | Supported languages, default language, time zone, **form endpoint** |
+| `core/i18n.js` | Interface text through `I.t(key, lang)` |
+| `utils/dom.js` | `el`, `clear`, `getLang`/`setLang`, `applyDocLang`, `formatDate`, `pickLocalized`, dialog helpers |
+| `services/data-service.js` | Reads the `src/data/` content, filters it (publication status, dates) and sorts it |
+| `services/form-service.js` | Form fields, consent checkbox, spam trap, submission and status messages |
+| `components/public-shell.js` | Header, mobile menu, footer, language picker, photo viewer |
+| `components/contact-icons.js` | Email / WhatsApp / phone / Instagram icon buttons |
+| `components/club-blocks.js` | Aims, activity areas, principles, membership and governance sections |
+| `pages/public-home.js` | Home page |
+| `pages/public-events.js` | Event list and detail |
+| `pages/public-gallery.js` | Gallery and album |
+| `pages/public-community.js` | About, leadership, announcements, guide, membership, contact, privacy (`data/privacy.js`), 404 |
 
-## CSS katmanları
+## CSS layers
 
-Stiller bu sırayla yüklenir; sonraki dosya öncekini ezebilir.
+Styles load in this order; a later file can override an earlier one.
 
-| Dosya | İçerik |
+| File | Contents |
 | --- | --- |
-| `variables.css` | Renkler, boşluklar, köşe yarıçapları, gölgeler, yazı tipleri (tasarım belirteçleri) |
-| `base.css` | Sıfırlama, tipografi, odak stili |
-| `components.css` | Buton, etiket, panel, form alanı, uyarı kutusu, fotoğraf görüntüleyici, iletişim ikonları |
-| `layout.css` | Üst menü, mobil menü, alt bilgi, kapsayıcılar |
-| `pages.css` | Sayfaya özel bölümler (kahraman alanı, kartlar, yönetim, kuruluş kartı …) |
-| `animations.css` | Geçişler ve `prefers-reduced-motion` |
-| `rtl.css` | Arapça için sağdan sola düzeltmeler |
-| `mobile.css` | Kırılım noktaları, dokunmatik ekran (`pointer: coarse`) ve yatay telefon ayarları |
+| `variables.css` | Colours, spacing, radii, shadows, fonts (design tokens) |
+| `base.css` | Reset, typography, focus style |
+| `components.css` | Buttons, tags, panels, form fields, callouts, photo viewer, contact icons |
+| `layout.css` | Header, mobile menu, footer, containers |
+| `pages.css` | Page-specific sections (hero, cards, leadership, founding card …) |
+| `animations.css` | Transitions and `prefers-reduced-motion` |
+| `rtl.css` | Right-to-left fixes for Arabic |
+| `mobile.css` | Breakpoints, touch screens (`pointer: coarse`) and landscape phones |
 
-**Kırılım noktaları:** 640 px (büyük telefon), 860 px (iki sütun), 980 px (masaüstü menüsü), 1366 px (tam dil satırı).
-Mümkün olan her yerde mantıksal özellikler (`margin-inline`, `padding-block`, `inset-inline-start`) kullanılır; böylece aynı CSS hem soldan sağa hem sağdan sola çalışır.
+**Breakpoints:** 640 px (large phone), 860 px (two columns), 980 px (desktop menu), 1366 px (full language row).
+Logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) are used wherever possible, so the same CSS works both left-to-right and right-to-left.
 
-## Derleme (`scripts/build.mjs`)
+## Build (`scripts/build.mjs`)
 
-1. `src/` içindeki `assets/`, `data/`, `locales/` klasörlerini `_site/`'a kopyalar (`.md` hariç).
-2. Her HTML'de `?v=` önbellek belirtecini commit SHA'sı ile değiştirir; ziyaretçiler hep güncel dosyayı alır.
-3. `canonical`, Open Graph ve Twitter etiketlerini ekler.
-4. `404.html`'e sabit `<base>` ekler (iç içe adreslerde de stiller yüklensin diye).
-5. `sitemap.xml`, `robots.txt` ve `.nojekyll` üretir; `src/CNAME` varsa kopyalar.
+1. Copies the `assets/`, `data/` and `locales/` folders from `src/` into `_site/` (except `.md` files).
+2. Replaces the `?v=` cache token in every HTML file with the commit SHA, so visitors always get the latest files.
+3. Adds `canonical`, Open Graph and Twitter tags.
+4. Adds a fixed `<base>` to `404.html` (so styles load on nested URLs too).
+5. Generates `sitemap.xml`, `robots.txt` and `.nojekyll`; copies `src/CNAME` if it exists.
 
-## Güvenlik ve gizlilik
+## Security and privacy
 
-- Tarayıcıda yalnızca seçilen arayüz dili saklanır (`localStorage`). Çerez yok, analiz aracı yok.
-- Form verisi yalnızca kullanıcı onay kutusunu işaretleyip gönderdiğinde Formspree'ye iletilir.
-- Formspree adresi tasarım gereği herkese açıktır; gizli anahtar içermez.
+- The browser stores only the chosen interface language (`localStorage`). No cookies, no analytics.
+- Form data is sent to Formspree only when the visitor ticks the consent box and submits.
+- The Formspree endpoint is public by design and contains no secret key.
