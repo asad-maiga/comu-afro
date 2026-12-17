@@ -60,7 +60,7 @@ To use a separate domain for the club (e.g. `comuafro.org`):
 2. Add the GitHub Pages DNS records at the domain provider ([GitHub docs](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)).
 3. Enter the domain under **Settings → Pages** and, once DNS is verified, tick **Enforce HTTPS**.
 
-> **HTTPS:** The live address currently opens over `http://`. **Settings → Pages → Enforce HTTPS** should be ticked in the user page repository; it matters for the forms and for browser warnings.
+> **HTTPS:** The live address currently opens only over `http://`: `https://asadmaiga.me` fails with a certificate error, because GitHub has not issued a certificate for the domain yet, and `https://asad-maiga.github.io/comu-afro/` redirects to the `http://` address. Over plain HTTP, someone on the same network (for example public Wi-Fi) could alter the pages a visitor sees. To fix it, in the **asad-maiga.github.io** repository go to **Settings → Pages**, remove the custom domain, save, enter `asadmaiga.me` again, wait until GitHub reports the certificate as issued (minutes to about a day), then tick **Enforce HTTPS**. Afterwards, add `upgrade-insecure-requests` to the CSP list in `scripts/build.mjs`.
 
 ## Pre-launch checklist
 

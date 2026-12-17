@@ -93,3 +93,6 @@ Logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) are 
 - The browser stores only the chosen interface language (`localStorage`). No cookies, no analytics.
 - Form data is sent to Formspree only when the visitor ticks the consent box and submits.
 - The Formspree endpoint is public by design and contains no secret key.
+- **Content Security Policy:** the build adds a CSP `<meta>` tag to every published page (GitHub Pages cannot send headers). Scripts load only from the site itself, data can be sent only to the site and the Formspree origin, and plugins, frames and foreign `<base>` tags are blocked. Inline style attributes are allowed; inline `<script>` is not, and the build stops if a page contains one. The local development server (`npm run dev`) serves `src/` without the policy.
+- Pages also set `referrer: strict-origin-when-cross-origin`, so external sites see only the site's address, never the full page URL.
+- Text from the URL (`?slug=`, `?id=`, `#…`) is only compared with known content and never inserted as HTML.

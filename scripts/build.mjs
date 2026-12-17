@@ -7,7 +7,7 @@
  * - copies the public site from src/ (HTML, assets, data, locales) into the output folder;
  *   docs, scripts and repo files live outside src/ and are never published
  * - replaces the ?v= cache-busting token with a fresh version (commit SHA or timestamp)
- * - adds canonical / Open Graph URLs, sitemap.xml, robots.txt, .nojekyll, and CNAME
+ * - adds a Content Security Policy, canonical / Open Graph URLs, sitemap.xml, robots.txt, .nojekyll and CNAME
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -55,6 +55,28 @@ for (const dir of ['assets', 'data', 'locales']) {
   });
 }
 
+// Content Security Policy for the published pages. GitHub Pages cannot send
+// headers, so it goes in a <meta> tag right after <meta charset>. Scripts may
+// only come from this site; forms may only post to the Formspree origin.
+// Inline style attributes are allowed (the pages set some from JavaScript).
+// Add `upgrade-insecure-requests` only once the site is served over HTTPS.
+const configText = readFileSync(join(root, 'assets', 'js', 'core', 'config.js'), 'utf8');
+const formEndpoint = (configText.match(/endpoint:\s*'([^']*)'/) || [])[1] || '';
+const formOrigin = /^https:\/\//.test(formEndpoint) ? new URL(formEndpoint).origin : '';
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self'${formOrigin ? ' ' + formOrigin : ''}`,
+  `form-action 'self'${formOrigin ? ' ' + formOrigin : ''}`,
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "manifest-src 'self'"
+].join('; ');
+
 const htmlFiles = readdirSync(root).filter((f) => f.endsWith('.html'));
 for (const file of htmlFiles) {
   let html = readFileSync(join(root, file), 'utf8').replace(/^\uFEFF/, '');
@@ -62,6 +84,13 @@ for (const file of htmlFiles) {
   // 404.html: GitHub Pages serves it at any missing (possibly nested) URL, so its
   // relative assets need a static <base>. The runtime fallback script is for local use.
   html = html.replace(/<script>[\s\S]*?%BASE_PATH%[\s\S]*?<\/script>/, `<base href="${basePath}">`);
+
+  // The CSP allows no inline scripts, so the build must not publish any.
+  if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) {
+    console.error(`Inline <script> in ${file}: move it to a file under assets/js/ (the CSP blocks inline scripts).`);
+    process.exit(1);
+  }
+  html = html.replace(/(<meta charset="[^"]*">)/i, `$1\n  <meta http-equiv="Content-Security-Policy" content="${CSP}">\n  <meta name="referrer" content="strict-origin-when-cross-origin">`);
 
   const pageUrl = baseUrl + (file === 'index.html' ? '' : file);
   const tags = [];

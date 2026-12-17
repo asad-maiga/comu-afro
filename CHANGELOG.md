@@ -4,6 +4,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+- The published pages carry a Content Security Policy: scripts only from the site itself, form data only to Formspree, no plugins or frames; the build refuses pages with inline scripts. Pages also limit the referrer to the site address.
+
 ### Changed
 - Contact: the call button was removed at the club's request; WhatsApp, email and Instagram remain.
 - Cropped photos in cards and thumbnails keep the important part in view: each photo, and each activity card, can set its own focus point.
