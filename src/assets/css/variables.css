@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   /* Required Brand Color System */
   --color-violet: #382478;
   --color-violet-deep: #2B1B5E;
@@ -21,7 +21,7 @@
   --color-warning-bg: #F7F4FF;
   --color-warning-border: rgba(118, 83, 207, 0.35);
 
-  /* Typography (Contemporary Friendly Sans-Serif) */
+  /* Typography */
   --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
@@ -30,6 +30,7 @@
   --container-max: 1240px;
   --container-narrow: 840px;
   --gutter: clamp(1rem, 3.2vw, 2.25rem);
+  --header-h: 68px;
 
   --radius-sm: 10px;
   --radius-md: 16px;

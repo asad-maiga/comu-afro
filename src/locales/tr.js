@@ -4,7 +4,7 @@
   global.COMU_AFRO.LOCALES = global.COMU_AFRO.LOCALES || {};
 
   global.COMU_AFRO.LOCALES.tr = {
-    demoBannerBadge: 'ÇOMÜ AFRO ÖĞRENCİ KULÜBÜ',
+    clubBadge: 'ÇOMÜ AFRO ÖĞRENCİ KULÜBÜ',
     skipToContent: 'Ana içeriğe geç',
     nav: {
       privacy: 'Gizlilik',
@@ -32,17 +32,19 @@
       all: 'Tümü',
       upcoming: 'Yaklaşan',
       past: 'Geçmiş',
-      searchPlaceholder: 'Başlık veya konuma göre ara...',
+      searchLabel: 'Etkinlik ara',
+      searchPlaceholder: 'Başlık veya konum...',
       noResults: 'Mevcut filtreye uygun yayınlanmış etkinlik bulunamadı.',
-      registerHeading: 'Simüle Edilmiş Etkinlik Kaydı (Demo)',
+      registerHeading: 'Etkinlik Kaydı',
       albumLink: 'İlgili fotoğraf albümünü gör',
       statusPast: 'Geçmiş Etkinlik',
       statusUpcoming: 'Yaklaşan'
     },
     gallery: {
-      title: 'Fotoğraf ve Video Arşivi',
-      lead: 'Etkinliklerimizden kareler: tanıtım günleri, dil dersleri, geziler, spor ve daha fazlası.',
+      title: 'Fotoğraf Galerisi',
+      lead: 'Etkinliklerimizden kareler: tanıtım günleri, dil dersleri, geziler, spor ve ülke tanıtımları.',
       albumsHeading: 'Etkinlik Albümleri',
+      allPhotosHeading: 'Tüm Fotoğraflar',
       photosCount: 'fotoğraf',
       backToGallery: 'Galeriye Dön',
       close: 'Kapat',
@@ -51,7 +53,7 @@
     },
     announcements: {
       title: 'Haberler ve Duyurular',
-      lead: 'Onaylanmış resmî duyurular burada paylaşılacaktır. Üniversite tarafından onaylanmamış etkinlikler resmî etkinlik gibi duyurulamaz.',
+      lead: 'Kulübün onaylı resmî duyuru ve bilgilendirmeleri burada yayımlanır.',
       pinned: 'Sabitlendi',
       readMore: 'Duyuruyu oku'
     },
@@ -61,8 +63,8 @@
     },
     guide: {
       title: 'Öğrenci Rehberi',
-      lead: 'Kulübe katılım, diğer öğrencilerle tanışma ve üniversite yaşamına uyum hakkında temel bilgiler.',
-      placeholderNotice: 'Not: İkamet izni, sağlık sigortası ve üniversite kayıt işlemleri yetkili Türk makamları ve Çanakkale Onsekiz Mart Üniversitesi ile teyit edilmelidir.'
+      lead: 'Kulübe katılım, dil programımız ve üniversite yaşamına uyum hakkında temel bilgiler.',
+      authoritiesNotice: 'Not: İkamet izni, sağlık sigortası ve üniversite kayıt işlemleri yetkili Türk makamları ve Çanakkale Onsekiz Mart Üniversitesi ile teyit edilmelidir.'
     },
     membership: {
       title: 'Üyelik Başvurusu',
@@ -71,7 +73,7 @@
     },
     contact: {
       title: 'İletişim ve Kurumsal Bilgiler',
-      lead: 'Kulüp, Çanakkale Onsekiz Mart Üniversitesi Sağlık Kültür ve Spor Daire Başkanlığı bünyesinde faaliyet gösterir. Bize e-posta ile ya da aşağıdaki formla ulaşabilirsiniz.'
+      lead: 'Kulüp, Çanakkale Onsekiz Mart Üniversitesi Sağlık Kültür ve Spor Daire Başkanlığı bünyesinde faaliyet gösterir. Bize e-posta veya aşağıdaki resmî kanallarımız üzerinden ulaşabilirsiniz.'
     },
     common: {
       date: 'Tarih',
@@ -83,6 +85,6 @@
       lead: 'Aradığınız sayfa bulunamadı. Bağlantı eski olabilir veya sayfa taşınmış olabilir.',
       backHome: 'Ana Sayfaya Dön'
     },
-    announcementsEmpty: 'Doğrulanmış duyuru bulunmamaktadır.'
+    announcementsEmpty: 'Henüz yayımlanmış bir duyuru bulunmamaktadır.'
   };
 })(window);

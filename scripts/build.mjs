@@ -2,12 +2,12 @@
 /**
  * Static build for GitHub Pages (no dependencies, Node 18+).
  *
- *   node scripts/build.mjs --base-url https://<user>.github.io/<repo>/ [--out _site]
+ *   node scripts/build.mjs [--base-url https://comu-afro.com/] [--cname comu-afro.com] [--out _site]
  *
  * - copies the public site from src/ (HTML, assets, data, locales) into the output folder;
  *   docs, scripts and repo files live outside src/ and are never published
  * - replaces the ?v= cache-busting token with a fresh version (commit SHA or timestamp)
- * - adds canonical / Open Graph URLs, sitemap.xml, robots.txt and .nojekyll
+ * - adds canonical / Open Graph URLs, sitemap.xml, robots.txt, .nojekyll, and CNAME
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -21,9 +21,22 @@ const opt = (name, fallback) => {
 const repo = resolve(import.meta.dirname, '..');
 const root = join(repo, 'src');
 const out = resolve(repo, opt('--out', '_site'));
-let baseUrl = opt('--base-url', process.env.SITE_URL || 'http://localhost:8080/');
-if (!baseUrl.endsWith('/')) baseUrl += '/';
-const basePath = new URL(baseUrl).pathname;
+let baseUrl = opt('--base-url', process.env.SITE_URL || 'http://localhost:8080/').trim();
+baseUrl = baseUrl.replace(/\/+$/, '') + '/';
+
+let parsedBase;
+try {
+  parsedBase = new URL(baseUrl);
+} catch {
+  console.error(`Invalid --base-url: ${baseUrl}`);
+  process.exit(1);
+}
+if (!['http:', 'https:'].includes(parsedBase.protocol)) {
+  console.error(`--base-url must use http:// or https:// (got ${parsedBase.protocol})`);
+  process.exit(1);
+}
+
+const basePath = parsedBase.pathname;
 const version = (process.env.GITHUB_SHA || Date.now().toString(36)).slice(0, 10);
 
 // Pages listed in the sitemap (detail pages need a ?id= and are reached through these).
@@ -44,7 +57,7 @@ for (const dir of ['assets', 'data', 'locales']) {
 
 const htmlFiles = readdirSync(root).filter((f) => f.endsWith('.html'));
 for (const file of htmlFiles) {
-  let html = readFileSync(join(root, file), 'utf8').replace(/^﻿/, '');
+  let html = readFileSync(join(root, file), 'utf8').replace(/^\uFEFF/, '');
   html = html.replace(/\?v=[\w.-]+/g, `?v=${version}`);
   // 404.html: GitHub Pages serves it at any missing (possibly nested) URL, so its
   // relative assets need a static <base>. The runtime fallback script is for local use.
@@ -85,7 +98,17 @@ ${SITEMAP_PAGES.filter((p) => existsSync(join(root, p)))
 writeFileSync(join(out, 'sitemap.xml'), sitemap);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}sitemap.xml\n`);
 writeFileSync(join(out, '.nojekyll'), '');
-if (existsSync(join(root, 'CNAME'))) cpSync(join(root, 'CNAME'), join(out, 'CNAME'));
+
+const cnameArg = opt('--cname', process.env.CUSTOM_DOMAIN || '').trim();
+if (cnameArg) {
+  if (/[:/\s]/.test(cnameArg) || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(cnameArg)) {
+    console.error(`Invalid custom domain / CNAME host (must be bare hostname like comu-afro.com): ${cnameArg}`);
+    process.exit(1);
+  }
+  writeFileSync(join(out, 'CNAME'), `${cnameArg}\n`);
+} else if (existsSync(join(root, 'CNAME'))) {
+  cpSync(join(root, 'CNAME'), join(out, 'CNAME'));
+}
 
 console.log(`Built ${htmlFiles.length} pages into ${out}`);
 console.log(`Base URL: ${baseUrl}  ·  asset version: ${version}`);

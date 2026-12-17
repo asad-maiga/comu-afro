@@ -1,7 +1,7 @@
 /**
  * Form Service — static-hosting friendly submissions.
- * Sends forms to Formspree (CONFIG.forms.endpoint). With no endpoint set,
- * the forms say so and nothing leaves the browser.
+ * Sends forms to Formspree (CONFIG.forms.endpoint). With no endpoint set, pages
+ * show a direct email / Instagram panel instead and nothing leaves the browser.
  */
 (function (global) {
   'use strict';
@@ -19,7 +19,7 @@
       message: 'Message',
       motivation: 'Why would you like to join?',
       optional: '(optional)',
-      consent: 'I understand that my information will be processed for this request and sent through form and email services located abroad, as explained in the',
+      noticeConfirm: 'I have read and understood the personal-data processing and cross-border transfer disclosures in the',
       privacyLink: 'privacy notice.',
       membershipSubmit: 'Send application',
       contactSubmit: 'Send message',
@@ -30,12 +30,24 @@
       contactSuccess: 'Thank you! Your message was sent. We will get back to you soon.',
       registerSuccess: 'You are registered. Event details will be sent to your email.',
       error: 'Sending failed. Please check your connection and try again.',
-      demoNote: 'Forms are not connected yet: nothing you type is sent or stored.',
-      demoResult: 'Demo mode: nothing was sent. Forms will work once the club connects its form service.',
-      membershipTitle: 'Membership Application',
-      membershipLead: 'Open to all associate, undergraduate and graduate students of ÇOMÜ who support the club’s objectives. Applications are reviewed by the Executive Board.',
+      whitespaceError: 'Please enter a valid non-empty value.',
+      duplicateSubmission: 'This submission was already sent. Modify a field before sending again.',
+      unavailableStatus: 'Online form submission is unavailable. Please contact the club by email at afrocomu17@gmail.com.',
       contactHeading: 'Send us a message',
       registerNote: 'Register your interest; the organisers will confirm by email.',
+      alt: {
+        membershipTitle: 'Apply via Official Channels',
+        membershipBody: 'Interested ÇOMÜ students can apply for membership by emailing the Executive Board directly or speaking with us at campus events.',
+        membershipEmailCta: 'Email Membership Application',
+        membershipSubject: 'ÇOMÜ AFRO — Membership Inquiry',
+        contactTitle: 'Direct Club Contact',
+        contactBody: 'Send your questions, collaboration proposals, or student inquiries directly to our official club mailbox or connect with us on Instagram.',
+        contactEmailCta: 'Email the Club',
+        contactSubject: 'ÇOMÜ AFRO — Club Inquiry',
+        eventBody: 'For attendance inquiries or schedule questions about this activity, write directly to the club email or visit us at the venue listed here.',
+        eventEmailCta: 'Email Event Organisers',
+        instagramCta: 'Instagram (@afrocomu)'
+      }
     },
     fr: {
       fullName: 'Nom complet',
@@ -46,8 +58,8 @@
       message: 'Message',
       motivation: 'Pourquoi souhaitez-vous rejoindre le club ?',
       optional: '(facultatif)',
-      consent: 'Je comprends que mes informations seront traitées pour cette demande et transmises via des services de formulaires et d’e-mail situés à l’étranger, comme l’explique la',
-      privacyLink: 'politique de confidentialité.',
+      noticeConfirm: 'J’ai lu et compris les informations relatives au traitement et au transfert à l’étranger de mes données dans la',
+      privacyLink: 'notice d’information.',
       membershipSubmit: 'Envoyer la candidature',
       contactSubmit: 'Envoyer le message',
       registerSubmit: 'S’inscrire',
@@ -57,12 +69,24 @@
       contactSuccess: 'Merci ! Votre message a été envoyé. Nous vous répondrons bientôt.',
       registerSuccess: 'Vous êtes inscrit(e). Les détails de l’événement vous seront envoyés par e-mail.',
       error: 'Échec de l’envoi. Vérifiez votre connexion et réessayez.',
-      demoNote: 'Les formulaires ne sont pas encore connectés : rien de ce que vous saisissez n’est envoyé ni enregistré.',
-      demoResult: 'Mode démo : rien n’a été envoyé. Les formulaires fonctionneront dès que le club aura connecté son service.',
-      membershipTitle: 'Demande d’adhésion',
-      membershipLead: 'Ouvert à tous les étudiants de ÇOMÜ (associé, licence, master, doctorat) qui soutiennent les objectifs du club. Les candidatures sont examinées par le Bureau exécutif.',
+      whitespaceError: 'Veuillez saisir une valeur valide et non vide.',
+      duplicateSubmission: 'Ce formulaire vient déjà d’être envoyé. Modifiez un champ avant de renvoyer.',
+      unavailableStatus: 'L’envoi en ligne n’est pas disponible. Veuillez contacter le club à afrocomu17@gmail.com.',
       contactHeading: 'Envoyez-nous un message',
       registerNote: 'Inscrivez-vous ; les organisateurs confirmeront par e-mail.',
+      alt: {
+        membershipTitle: 'Adhésion via nos canaux officiels',
+        membershipBody: 'Les étudiants de ÇOMÜ qui souhaitent rejoindre le club peuvent écrire directement par e-mail au Bureau exécutif ou nous rencontrer sur le campus.',
+        membershipEmailCta: 'Envoyer un e-mail d’adhésion',
+        membershipSubject: 'ÇOMÜ AFRO — Demande d’adhésion',
+        contactTitle: 'Contact direct',
+        contactBody: 'Pour toute question ou proposition étudiante, écrivez directement à l’adresse officielle du club ou rejoignez-nous sur Instagram.',
+        contactEmailCta: 'Écrire par e-mail',
+        contactSubject: 'ÇOMÜ AFRO — Message au club',
+        eventBody: 'Pour toute question sur la participation ou les horaires de cette activité, contactez les organisateurs par e-mail ou rejoignez la séance indiquée.',
+        eventEmailCta: 'Contacter l’organisation par e-mail',
+        instagramCta: 'Instagram (@afrocomu)'
+      }
     },
     tr: {
       fullName: 'Ad Soyad',
@@ -73,7 +97,7 @@
       message: 'Mesajınız',
       motivation: 'Kulübe neden katılmak istiyorsunuz?',
       optional: '(isteğe bağlı)',
-      consent: 'Bilgilerimin bu talep için işleneceğini ve yurt dışındaki form/e-posta hizmetleri üzerinden iletileceğini açıklayan',
+      noticeConfirm: 'Kişisel verilerimin işlenmesine ve yurt dışına aktarım esaslarına ilişkin açıklamaları içeren',
       privacyLink: 'Aydınlatma Metni’ni okudum.',
       membershipSubmit: 'Başvuruyu gönder',
       contactSubmit: 'Mesajı gönder',
@@ -84,12 +108,24 @@
       contactSuccess: 'Teşekkürler! Mesajınız gönderildi. En kısa sürede dönüş yapacağız.',
       registerSuccess: 'Kaydınız alındı. Etkinlik ayrıntıları e-posta adresinize gönderilecek.',
       error: 'Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.',
-      demoNote: 'Formlar henüz bağlı değil: yazdığınız hiçbir bilgi gönderilmez veya saklanmaz.',
-      demoResult: 'Demo modu: hiçbir şey gönderilmedi. Kulüp form servisini bağladığında formlar çalışacak.',
-      membershipTitle: 'Üyelik Başvurusu',
-      membershipLead: 'Kulübün amaçlarını benimseyen tüm ÇOMÜ ön lisans, lisans ve lisansüstü öğrencilerine açıktır. Başvurular Yönetim Kurulu tarafından değerlendirilir.',
+      whitespaceError: 'Lütfen boşluk olmayan geçerli bir değer girin.',
+      duplicateSubmission: 'Bu gönderim az önce iletildi. Tekrar göndermek için alanları güncelleyin.',
+      unavailableStatus: 'Çevrimiçi gönderim şu anda kapalıdır. Lütfen afrocomu17@gmail.com adresinden kulübe ulaşın.',
       contactHeading: 'Bize mesaj gönderin',
       registerNote: 'Katılım kaydınızı bırakın; düzenleyiciler e-posta ile onaylayacak.',
+      alt: {
+        membershipTitle: 'Resmî Kanallar Üzerinden Başvuru',
+        membershipBody: 'Kulübe katılmak isteyen ÇOMÜ öğrencileri resmî kulüp e-posta adresine yazarak veya kampüsteki etkinliklerimize uğrayarak Yönetim Kuruluna başvurabilir.',
+        membershipEmailCta: 'E-posta ile Başvur',
+        membershipSubject: 'ÇOMÜ AFRO — Üyelik Başvurusu',
+        contactTitle: 'Doğrudan İletişim',
+        contactBody: 'Soru, öneri ve iş birliği talepleriniz için kulübün resmî e-posta adresine doğrudan yazabilir veya Instagram hesabımızdan ulaşabilirsiniz.',
+        contactEmailCta: 'E-posta Gönder',
+        contactSubject: 'ÇOMÜ AFRO — İletişim',
+        eventBody: 'Bu etkinlik hakkında katılım bilgisi almak veya soru sormak için resmî e-posta adresimizden düzenleyicilere ulaşabilirsiniz.',
+        eventEmailCta: 'E-posta ile Bilgi Al',
+        instagramCta: 'Instagram (@afrocomu)'
+      }
     },
     ar: {
       fullName: 'الاسم الكامل',
@@ -100,8 +136,8 @@
       message: 'الرسالة',
       motivation: 'لماذا ترغب في الانضمام؟',
       optional: '(اختياري)',
-      consent: 'أفهم أن معلوماتي ستُعالج لهذا الطلب وتُرسل عبر خدمات نماذج وبريد إلكتروني موجودة خارج تركيا، كما يوضح',
-      privacyLink: 'إشعار الخصوصية.',
+      noticeConfirm: 'قرأتُ وفهمتُ ما يتضمنه بشأن معالجة بياناتي ونقلها إلى الخارج:',
+      privacyLink: 'إشعار المعلومات والخصوصية.',
       membershipSubmit: 'إرسال الطلب',
       contactSubmit: 'إرسال الرسالة',
       registerSubmit: 'التسجيل',
@@ -111,12 +147,24 @@
       contactSuccess: 'شكرًا لك! تم إرسال رسالتك، وسنرد عليك قريبًا.',
       registerSuccess: 'تم تسجيلك. ستصلك تفاصيل الفعالية عبر البريد الإلكتروني.',
       error: 'تعذّر الإرسال. تحقق من اتصالك وحاول مرة أخرى.',
-      demoNote: 'النماذج غير متصلة بعد: لا يتم إرسال أو حفظ أي شيء تكتبه.',
-      demoResult: 'وضع العرض: لم يُرسل أي شيء. ستعمل النماذج عندما يربط النادي خدمة النماذج.',
-      membershipTitle: 'طلب العضوية',
-      membershipLead: 'العضوية مفتوحة لجميع طلاب جامعة ÇOMÜ في مراحل الدبلوم والبكالوريوس والدراسات العليا ممن يدعمون أهداف النادي. يراجع المجلس التنفيذي الطلبات.',
+      whitespaceError: 'يرجى إدخال قيمة صحيحة غير فارغة.',
+      duplicateSubmission: 'تم إرسال هذه البيانات للتو. عدّل أحد الحقول قبل الإرسال مجددًا.',
+      unavailableStatus: 'الإرسال عبر الموقع غير متاح حاليًا. يرجى التواصل عبر afrocomu17@gmail.com.',
       contactHeading: 'أرسل لنا رسالة',
       registerNote: 'سجّل اهتمامك، وسيؤكد المنظمون عبر البريد الإلكتروني.',
+      alt: {
+        membershipTitle: 'التقديم عبر القنوات الرسمية',
+        membershipBody: 'يمكن لطلاب جامعة ÇOMÜ الراغبين في الانضمام مراسلة المجلس التنفيذي عبر البريد الإلكتروني الرسمي أو التواصل معنا خلال الأنشطة الجامعية.',
+        membershipEmailCta: 'مراسلة طلب العضوية',
+        membershipSubject: 'ÇOMÜ AFRO — طلب عضوية',
+        contactTitle: 'التواصل المباشر',
+        contactBody: 'للاستفسارات والمقترحات الطلابية، يمكنكم مراسلتنا مباشرة على البريد الإلكتروني الرسمي أو عبر حساب النادي على إنستغرام.',
+        contactEmailCta: 'مراسلة النادي بالبريد',
+        contactSubject: 'ÇOMÜ AFRO — تواصل',
+        eventBody: 'للاستفسار عن المشاركة أو المواعيد الخاصة بهذه الفعالية، يرجى مراسلة البريد الإلكتروني الرسمي للنادي.',
+        eventEmailCta: 'مراسلة منظمي الفعالية',
+        instagramCta: 'إنستغرام (@afrocomu)'
+      }
     },
     pt: {
       fullName: 'Nome completo',
@@ -125,25 +173,37 @@
       studentNo: 'Número de estudante',
       country: 'País de origem',
       message: 'Mensagem',
-      motivation: 'Porque gostaria de aderir?',
+      motivation: 'Por que razão gostaria de aderir?',
       optional: '(opcional)',
-      consent: 'Compreendo que as minhas informações serão tratadas para este pedido e enviadas através de serviços de formulários e e-mail situados no estrangeiro, conforme explica o',
-      privacyLink: 'aviso de privacidade.',
+      noticeConfirm: 'Li e compreendi as informações sobre o tratamento e a transferência internacional dos meus dados no',
+      privacyLink: 'aviso informativo.',
       membershipSubmit: 'Enviar candidatura',
       contactSubmit: 'Enviar mensagem',
       registerSubmit: 'Inscrever-me',
       clear: 'Limpar',
       sending: 'A enviar…',
-      membershipSuccess: 'Obrigado! A sua candidatura foi recebida. A Direção entrará em contacto por e-mail.',
+      membershipSuccess: 'Obrigado! A sua candidatura foi recebida. A Direção Executiva entrará em contacto por e-mail.',
       contactSuccess: 'Obrigado! A sua mensagem foi enviada. Responderemos em breve.',
       registerSuccess: 'Inscrição registada. Os detalhes do evento serão enviados para o seu e-mail.',
       error: 'Falha no envio. Verifique a ligação e tente novamente.',
-      demoNote: 'Os formulários ainda não estão ligados: nada do que escrever é enviado ou guardado.',
-      demoResult: 'Modo de demonstração: nada foi enviado. Os formulários funcionarão quando o clube ligar o seu serviço.',
-      membershipTitle: 'Candidatura a Membro',
-      membershipLead: 'Aberta a todos os estudantes da ÇOMÜ (cursos curtos, licenciatura e pós-graduação) que apoiem os objetivos do clube. As candidaturas são analisadas pela Direção.',
+      whitespaceError: 'Introduza um valor válido e não vazio.',
+      duplicateSubmission: 'Este envio já foi registado. Altere um campo antes de enviar novamente.',
+      unavailableStatus: 'O envio online não está disponível de momento. Contacte o clube através de afrocomu17@gmail.com.',
       contactHeading: 'Envie-nos uma mensagem',
       registerNote: 'Registe o seu interesse; a organização confirmará por e-mail.',
+      alt: {
+        membershipTitle: 'Adesão pelos Canais Oficiais',
+        membershipBody: 'Os estudantes da ÇOMÜ interessados em aderir podem escrever diretamente para o e-mail oficial da Direção Executiva ou falar connosco no campus.',
+        membershipEmailCta: 'Enviar Candidatura por E-mail',
+        membershipSubject: 'ÇOMÜ AFRO — Pedido de Adesão',
+        contactTitle: 'Contacto Direto',
+        contactBody: 'Para questões ou propostas estudantis, escreva diretamente para o e-mail oficial do clube ou acompanhe as nossas atividades no Instagram.',
+        contactEmailCta: 'Enviar E-mail',
+        contactSubject: 'ÇOMÜ AFRO — Contacto',
+        eventBody: 'Para informações sobre participação ou horários desta atividade, contacte a organização por e-mail ou compareça no local indicado.',
+        eventEmailCta: 'Contactar Organização por E-mail',
+        instagramCta: 'Instagram (@afrocomu)'
+      }
     }
   };
 
@@ -152,9 +212,62 @@
     return bundle[key] !== undefined ? bundle[key] : STRINGS.en[key] || key;
   }
 
-  function isEnabled() {
+  function isLocalHost() {
+    const host = (global.location && global.location.hostname) || '';
+    return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  }
+
+  /**
+   * Forms are live whenever a Formspree endpoint is configured. Without one,
+   * pages show the direct email / Instagram panel instead and nothing is sent.
+   * On localhost, `window.__COMU_AFRO_MOCK_FORMS__ = true` fakes submissions for testing.
+   */
+  function getAvailability() {
     const cfg = CONFIG.forms || {};
-    return typeof cfg.endpoint === 'string' && /^https:\/\//.test(cfg.endpoint.trim());
+    const hasEndpoint = typeof cfg.endpoint === 'string' && /^https:\/\//.test(cfg.endpoint.trim());
+    if (!hasEndpoint) {
+      return { enabled: false, reason: 'unconfigured', mode: 'disabled' };
+    }
+    if (isLocalHost() && global.__COMU_AFRO_MOCK_FORMS__ === true) {
+      return { enabled: true, reason: 'mock', mode: 'mock' };
+    }
+    return { enabled: true, reason: 'live', mode: 'live' };
+  }
+
+  /**
+   * Render a clean direct-contact interface without collecting personal data online
+   * or exposing internal configuration/compliance status to site visitors.
+   */
+  function alternativePanel({ kind, contact, lang = D.getLang(), customHeading = '', customSubject = '', extraNote = '' }) {
+    const bundle = STRINGS[lang] || STRINGS.en;
+    const alt = bundle.alt || STRINGS.en.alt;
+    const email = (contact && contact.email) || 'afrocomu17@gmail.com';
+    const ig = (contact && contact.instagram) || 'afrocomu';
+    const e = D.el;
+
+    const titleMap = { membership: alt.membershipTitle, contact: alt.contactTitle, event: customHeading || s('contactHeading', lang) };
+    const bodyMap = { membership: alt.membershipBody, contact: alt.contactBody, event: alt.eventBody };
+    const ctaMap = { membership: alt.membershipEmailCta, contact: alt.contactEmailCta, event: alt.eventEmailCta };
+    const subjMap = { membership: alt.membershipSubject, contact: alt.contactSubject, event: customSubject || alt.contactSubject };
+
+    const heading = titleMap[kind] || alt.contactTitle;
+    const body = bodyMap[kind] || alt.contactBody;
+    const emailCta = ctaMap[kind] || alt.contactEmailCta;
+    const subject = subjMap[kind] || alt.contactSubject;
+    const mailHref = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+    const igHref = `https://www.instagram.com/${encodeURIComponent(ig)}/`;
+    const locationText = contact && contact.location ? D.pickLocalized(contact.location, lang) : '';
+
+    return e('div', { className: 'panel stack-md', 'data-alt-contact-panel': kind }, [
+      e('h2', { style: 'font-family:var(--font-display);font-size:clamp(1.25rem,2.2vw,1.5rem);color:var(--color-violet);', text: heading }),
+      e('p', { className: 'muted-text', text: body }),
+      extraNote ? e('p', { className: 'muted-text', style: 'font-size:0.9rem;', text: extraNote }) : null,
+      e('div', { className: 'btn-row' }, [
+        e('a', { href: mailHref, className: 'btn btn--primary' }, [emailCta + ' ', D.arrow('→')]),
+        e('a', { href: igHref, className: 'btn btn--outline', target: '_blank', rel: 'noopener noreferrer', text: alt.instagramCta })
+      ]),
+      locationText ? e('p', { className: 'muted-text', style: 'font-size:0.86rem;border-block-start:1px solid var(--color-border);padding-block-start:0.85rem;', text: locationText }) : null
+    ]);
   }
 
   /* ---------- Field builders ---------- */
@@ -180,9 +293,9 @@
 
   function consentField(id, lang) {
     return D.el('div', { className: 'field field--check' }, [
-      D.el('input', { id, name: 'consent', type: 'checkbox', value: 'yes', required: true }),
+      D.el('input', { id, name: 'notice_acknowledged', type: 'checkbox', value: 'yes', required: true }),
       D.el('label', { for: id }, [
-        s('consent', lang) + ' ',
+        s('noticeConfirm', lang) + ' ',
         D.el('a', { href: 'privacy.html', className: 'action-link', text: s('privacyLink', lang) })
       ])
     ]);
@@ -206,46 +319,99 @@
     box.hidden = false;
   }
 
-  /* ---------- Submission ---------- */
+  /* ---------- Validation & submission ---------- */
+
+  function validateTrimmed(form, lang) {
+    const controls = form.querySelectorAll('input[required], textarea[required]');
+    for (const ctrl of controls) {
+      if (ctrl.type === 'checkbox') {
+        ctrl.setCustomValidity('');
+        continue;
+      }
+      const trimmed = String(ctrl.value || '').trim();
+      if (!trimmed) {
+        ctrl.setCustomValidity(s('whitespaceError', lang));
+      } else {
+        ctrl.value = trimmed;
+        ctrl.setCustomValidity('');
+      }
+    }
+  }
 
   /**
-   * Wire a form element for submission.
+   * Wire a form element for submission with validation, availability gating,
+   * and duplicate-submission protection.
    * @param {HTMLFormElement} form
    * @param {{ formName: string, subject: string, successKey: string, status: HTMLElement, extra?: object }} opts
    */
   function attach(form, opts) {
     const lang = D.getLang();
+    const avail = getAvailability();
+    const submitBtn = form.querySelector('button[type="submit"]');
+    let inFlight = false;
+    let lastSubmittedSig = '';
+    let lastSubmittedAt = 0;
+
+    if (!avail.enabled && submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('aria-disabled', 'true');
+    }
+
+    form.addEventListener('input', (ev) => {
+      if (ev.target && typeof ev.target.setCustomValidity === 'function') {
+        ev.target.setCustomValidity('');
+      }
+    });
+
     form.setAttribute('novalidate', '');
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
+      if (inFlight) return;
+
+      const currentAvail = getAvailability();
+      if (!currentAvail.enabled) {
+        showStatus(opts.status, 'warning', s('unavailableStatus', lang));
+        return;
+      }
+
+      validateTrimmed(form, lang);
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
 
-      if (!isEnabled()) {
-        showStatus(opts.status, 'warning', s('demoResult', lang));
-        return;
+      const raw = Object.fromEntries(new FormData(form).entries());
+      const gotcha = raw._gotcha;
+      delete raw._gotcha;
+
+      const cleaned = {};
+      for (const [k, v] of Object.entries(raw)) {
+        const str = String(v || '').trim();
+        if (str) cleaned[k] = str;
       }
 
-      const data = Object.fromEntries(new FormData(form).entries());
-      if (data._gotcha) {
-        // Bot filled the trap: pretend success, send nothing.
+      if (gotcha) {
         form.reset();
         showStatus(opts.status, 'success', s(opts.successKey, lang));
         return;
       }
-      delete data._gotcha;
+
+      const sig = JSON.stringify({ form: opts.formName, cleaned, extra: opts.extra || {} });
+      if (sig === lastSubmittedSig && Date.now() - lastSubmittedAt < 60000) {
+        showStatus(opts.status, 'warning', s('duplicateSubmission', lang));
+        return;
+      }
 
       const cfg = CONFIG.forms;
-      const payload = Object.assign({}, data, opts.extra || {}, {
+      const payload = Object.assign({}, cleaned, opts.extra || {}, {
         form: opts.formName,
         language: lang,
         page: global.location.pathname,
         _subject: opts.subject
       });
-      if (data.email) payload._replyto = data.email;
+      if (cleaned.email) payload._replyto = cleaned.email;
 
+      inFlight = true;
       const button = form.querySelector('button[type="submit"]');
       const originalLabel = button ? button.textContent : '';
       if (button) {
@@ -263,13 +429,16 @@
         let body = {};
         try { body = await res.json(); } catch (_err) { /* non-JSON response */ }
         if (!res.ok || body.success === false || body.ok === false) throw new Error('Form service rejected the submission');
+        lastSubmittedSig = sig;
+        lastSubmittedAt = Date.now();
         form.reset();
         showStatus(opts.status, 'success', s(opts.successKey, lang));
       } catch (_err) {
         showStatus(opts.status, 'error', s('error', lang));
       } finally {
+        inFlight = false;
         if (button) {
-          button.disabled = false;
+          button.disabled = !getAvailability().enabled;
           button.removeAttribute('aria-busy');
           button.textContent = originalLabel;
         }
@@ -278,5 +447,14 @@
   }
 
   global.COMU_AFRO = global.COMU_AFRO || {};
-  global.COMU_AFRO.FormService = { s, isEnabled, field, consentField, honeypot, statusBox, attach };
+  global.COMU_AFRO.FormService = {
+    s,
+    getAvailability,
+    alternativePanel,
+    field,
+    consentField,
+    honeypot,
+    statusBox,
+    attach
+  };
 })(window);

@@ -9,15 +9,19 @@
       advisorHeading: 'Academic Advisor',
       boardHeading: 'Executive Board',
       organsHeading: 'Club Bodies',
-      announcementsEmptyBody: 'No verified announcements are available yet. Unapproved activities cannot be published as official club events.',
+      announcementsEmptyBody: 'Official announcements and updates will appear here once published.',
+      membershipCardTitle: 'Membership Overview',
+      membershipCardBody: 'Applications are reviewed by the Executive Board. Review our privacy policy to understand how personal data is handled.'
     },
     fr: {
       foundedTitle: 'Fondation',
-      foundedBody: 'Le Club étudiant ÇOMÜ AFRO a été fondé le {date} à l’Université Çanakkale Onsekiz Mart. Son encadrement académique est assuré par {advisor}.',
+      foundedBody: 'Le Club étudiant ÇOMÜ AFRO a été fondé le {date} à l’Université Çanakkale Onsekiz Mart. Son conseiller académique est {advisor}.',
       advisorHeading: 'Conseiller académique',
-      boardHeading: 'Conseil exécutif',
+      boardHeading: 'Bureau exécutif',
       organsHeading: 'Organes du club',
-      announcementsEmptyBody: 'Aucune annonce vérifiée n’est disponible pour le moment. Les activités non approuvées ne peuvent pas être publiées comme événements officiels.',
+      announcementsEmptyBody: 'Les annonces officielles et actualités du club apparaîtront ici dès leur publication.',
+      membershipCardTitle: 'Informations d’adhésion',
+      membershipCardBody: 'Les candidatures sont examinées par le Bureau exécutif. Consultez notre notice d’information pour connaître la gestion des données personnelles.'
     },
     tr: {
       foundedTitle: 'Kuruluş',
@@ -25,30 +29,36 @@
       advisorHeading: 'Akademik Danışman',
       boardHeading: 'Yönetim Kurulu',
       organsHeading: 'Kulüp Organları',
-      announcementsEmptyBody: 'Henüz doğrulanmış duyuru bulunmamaktadır. Üniversite tarafından onaylanmamış etkinlikler resmî kulüp etkinliği olarak duyurulamaz.',
+      announcementsEmptyBody: 'Kulübün resmî duyuru ve bilgilendirmeleri yayımlandıkça burada paylaşılacaktır.',
+      membershipCardTitle: 'Üyelik Bilgileri',
+      membershipCardBody: 'Başvurular Yönetim Kurulu tarafından değerlendirilir. Kişisel verilerin işlenme esasları için aydınlatma metnini inceleyebilirsiniz.'
     },
     ar: {
       foundedTitle: 'التأسيس',
-      foundedBody: 'تأسس النادي الطلابي للأفارقة (ÇOMÜ AFRO) في {date} بجامعة تشاناكالي 18 مارس، ويتولى الإشراف الأكاديمي عليه {advisor}.',
+      foundedBody: 'تأسس نادي طلاب ÇOMÜ AFRO في {date} بجامعة تشاناكالي 18 مارس، ويتولى الإشراف الأكاديمي عليه {advisor}.',
       advisorHeading: 'المستشار الأكاديمي',
-      boardHeading: 'مجلس الإدارة',
+      boardHeading: 'المجلس التنفيذي',
       organsHeading: 'أجهزة النادي',
-      announcementsEmptyBody: 'لا توجد إعلانات موثقة متاحة حالياً. لا يجوز نشر الأنشطة غير المعتمدة كفعاليات رسمية للنادي.',
+      announcementsEmptyBody: 'ستُنشر الإعلانات والتحديثات الرسمية للنادي هنا فور اعتمادها.',
+      membershipCardTitle: 'معلومات العضوية',
+      membershipCardBody: 'يراجع المجلس التنفيذي طلبات العضوية. يمكنك الاطلاع على إشعار الخصوصية لمعرفة كيفية معالجة البيانات الشخصية.'
     },
     pt: {
       foundedTitle: 'Fundação',
-      foundedBody: 'O Clube Estudantil ÇOMÜ AFRO foi fundado a {date} na Universidade Çanakkale Onsekiz Mart. A orientação académica está a cargo de {advisor}.',
+      foundedBody: 'O Clube Estudantil ÇOMÜ AFRO foi fundado a {date} na Universidade Çanakkale Onsekiz Mart. O orientador académico é {advisor}.',
       advisorHeading: 'Orientador Académico',
       boardHeading: 'Direção Executiva',
       organsHeading: 'Órgãos do Clube',
-      announcementsEmptyBody: 'Ainda não existem avisos verificados disponíveis. As atividades não aprovadas não podem ser divulgadas como eventos oficiais do clube.',
+      announcementsEmptyBody: 'Os avisos oficiais e atualizações do clube serão publicados aqui assim que estiverem disponíveis.',
+      membershipCardTitle: 'Informações de Adesão',
+      membershipCardBody: 'As candidaturas são analisadas pela Direção Executiva. Consulte a política de privacidade para saber como os dados pessoais são tratados.'
     }
   };
 
   function header(eyebrow, title, lead) {
     return D.el('section', { className: 'page-header' }, [
       D.el('div', { className: 'container' }, [
-        D.el('span', { className: 'eyebrow eyebrow--signal', text: eyebrow }),
+        D.el('span', { className: 'eyebrow', text: eyebrow }),
         D.el('h1', { className: 'page-header__title', text: title }),
         D.el('p', { className: 'page-header__lead', text: lead })
       ])
@@ -72,19 +82,17 @@
     return (title ? title + ' ' : '') + D.pickLocalized(adv.name, lang);
   }
 
-  function foundedBox(settings, lang, c) {
+  async function foundedBox(settings, lang, c) {
     if (!settings.foundedDate) return null;
-    const box = D.el('div', { className: 'panel founded-card' }, [
+    const adv = await advisorLine(lang);
+    return D.el('div', { className: 'panel founded-card' }, [
       D.el('span', { className: 'eyebrow', text: c.foundedTitle }),
       D.el('p', { className: 'founded-card__date', text: longDate(settings.foundedDate, lang) }),
-      D.el('p', { className: 'founded-card__body', text: '' })
+      D.el('p', {
+        className: 'founded-card__body',
+        text: c.foundedBody.replace('{date}', longDate(settings.foundedDate, lang)).replace('{advisor}', adv || '—')
+      })
     ]);
-    advisorLine(lang).then((adv) => {
-      box.querySelector('.founded-card__body').textContent = c.foundedBody
-        .replace('{date}', longDate(settings.foundedDate, lang))
-        .replace('{advisor}', adv || '—');
-    });
-    return box;
   }
 
   async function renderAbout(settings) {
@@ -95,23 +103,24 @@
     const content = await Data.getPageContent();
     const about = content.about || {};
     const c = extra[lang] || extra.en;
+    const founded = await foundedBox(settings, lang, c);
 
-    host.appendChild(header(I.t('demoBannerBadge', lang), pick(settings.communityName), pick(about.intro)));
+    host.appendChild(header(I.t('clubBadge', lang), pick(settings.communityName), pick(about.intro)));
     host.appendChild(
       D.el('section', { className: 'page-body' }, [
         D.el('div', { className: 'container' }, [
           D.el(
             'div',
-            { className: 'grid-3', style: 'margin-block-end:var(--space-6);' },
+            { className: 'grid-3 section-mb' },
             (about.pillars || []).map((p, i) =>
               D.el('article', { className: 'panel' }, [
-                D.el('span', { className: 'eyebrow', style: 'color:var(--color-cobalt);margin-block-end:0.5rem;', text: '0' + (i + 1) }),
-                D.el('h2', { style: 'font-family:var(--font-display);font-size:1.25rem;margin-block-end:0.45rem;', text: pick(p.title) }),
-                D.el('p', { style: 'color:var(--color-ink-muted);', text: pick(p.text) })
+                D.el('span', { className: 'eyebrow eyebrow-mb', text: String(i + 1).padStart(2, '0') }),
+                D.el('h2', { className: 'card-title-md', text: pick(p.title) }),
+                D.el('p', { className: 'muted-text', text: pick(p.text) })
               ])
             )
           ),
-          foundedBox(settings, lang, c)
+          founded
         ])
       ])
     );
@@ -130,23 +139,26 @@
     const c = extra[lang] || extra.en;
     const list = await Data.getAnnouncements({ includeExpired: false });
 
-    host.appendChild(header(I.t('demoBannerBadge', lang), I.t('announcements.title', lang), I.t('announcements.lead', lang)));
+    host.appendChild(header(I.t('clubBadge', lang), I.t('announcements.title', lang), I.t('announcements.lead', lang)));
     host.appendChild(
       D.el('section', { className: 'page-body' }, [
-        D.el('div', { className: 'container--narrow', style: 'display:flex;flex-direction:column;gap:1rem;' },
+        D.el('div', { className: 'container--narrow stack-md' },
           list.length
             ? list.map((a) =>
                 D.el('article', { className: 'panel' }, [
                   D.el('div', { style: 'display:flex;gap:0.5rem;align-items:center;margin-block-end:0.6rem;' }, [
                     a.pinned ? D.el('span', { className: 'tag tag--citrus', text: I.t('announcements.pinned', lang) }) : null,
-                    D.el('span', { className: 'tag tag--forest', text: a.category }),
-                    D.el('span', { style: 'font-family:var(--font-mono);font-size:0.78rem;color:var(--color-ink-muted);', text: D.formatDate(a.publishedAt, lang) })
+                    D.el('span', { className: 'tag', text: a.category }),
+                    D.el('span', { className: 'muted-text', style: 'font-family:var(--font-mono);font-size:0.78rem;', text: D.formatDate(a.publishedAt, lang) })
                   ]),
-                  D.el('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block-end:0.45rem;' }, [
+                  D.el('h2', { className: 'card-title-lg' }, [
                     D.el('a', { href: 'announcement.html?slug=' + encodeURIComponent(a.slug), text: pick(a.title) })
                   ]),
-                  D.el('p', { style: 'color:var(--color-ink-muted);margin-block-end:0.8rem;', text: pick(a.summary) }),
-                  D.el('a', { href: 'announcement.html?slug=' + encodeURIComponent(a.slug), className: 'action-link', text: I.t('announcements.readMore', lang) + ' →' })
+                  D.el('p', { className: 'muted-text', style: 'margin-block-end:0.8rem;', text: pick(a.summary) }),
+                  D.el('a', { href: 'announcement.html?slug=' + encodeURIComponent(a.slug), className: 'action-link' }, [
+                    I.t('announcements.readMore', lang) + ' ',
+                    D.arrow('→')
+                  ])
                 ])
               )
             : [
@@ -160,7 +172,7 @@
     );
   }
 
-  async function renderAnnouncementDetail() {
+  async function renderAnnouncementDetail(_settings, helpers) {
     const host = document.getElementById('main-content');
     D.clear(host);
     const lang = D.getLang();
@@ -171,6 +183,7 @@
 
     if (!a) {
       const c = extra[lang] || extra.en;
+      if (helpers) helpers.setPageTitle(I.t('announcements.title', lang));
       host.appendChild(
         D.el('section', { className: 'page-body' }, [
           D.el('div', { className: 'container--narrow' }, [
@@ -185,6 +198,11 @@
       return;
     }
 
+    if (helpers) {
+      helpers.setPageTitle(pick(a.title));
+      helpers.setMetaDescription(pick(a.summary));
+    }
+
     host.appendChild(header(a.category, pick(a.title), D.formatDate(a.publishedAt, lang)));
     host.appendChild(
       D.el('section', { className: 'page-body' }, [
@@ -192,7 +210,10 @@
           D.el('article', { className: 'panel prose' }, [
             D.el('p', { style: 'font-weight:600;', text: pick(a.summary) }),
             D.el('p', { text: pick(a.body) }),
-            D.el('a', { href: 'announcements.html', className: 'action-link', text: '← ' + I.t('announcements.title', lang) })
+            D.el('a', { href: 'announcements.html', className: 'action-link' }, [
+              D.arrow('←'),
+              ' ' + I.t('announcements.title', lang)
+            ])
           ])
         ])
       ])
@@ -213,14 +234,14 @@
 
     const personCard = (m, extraClass) =>
       D.el('article', { className: 'panel person-card' + (extraClass ? ' ' + extraClass : '') }, [
-        extraClass === 'person-card--advisor' ? null : D.el('span', { className: 'eyebrow person-card__role', text: pick(m.role) }),
+        extraClass === 'person-card--advisor' ? null : D.el('span', { className: 'eyebrow', text: pick(m.role) }),
         D.el('h3', { className: 'person-card__name', text: pick(m.name) }),
         m.department ? D.el('p', { className: 'person-card__meta', text: pick(m.department) }) : null
       ]);
 
     const sectionTitle = (text) => D.el('h2', { className: 'leadership-heading', text });
 
-    host.appendChild(header(I.t('demoBannerBadge', lang), I.t('leadership.title', lang), I.t('leadership.lead', lang)));
+    host.appendChild(header(I.t('clubBadge', lang), I.t('leadership.title', lang), I.t('leadership.lead', lang)));
     host.appendChild(
       D.el('section', { className: 'page-body' }, [
         D.el('div', { className: 'container' }, [
@@ -232,13 +253,13 @@
           organs.length
             ? D.el(
                 'div',
-                { className: 'grid-3', style: 'margin-block-end:var(--space-6);' },
+                { className: 'grid-3 section-mb' },
                 organs.map((m) =>
                   D.el('article', { className: 'panel' }, [
                     D.el('span', { className: 'eyebrow', text: pick(m.role) }),
                     D.el('h3', { style: 'font-family:var(--font-display);font-size:1.15rem;margin-block:0.2rem 0.25rem;', text: pick(m.name) }),
                     D.el('p', { style: 'font-size:0.85rem;color:var(--color-purple);font-weight:600;margin-block-end:0.45rem;', text: pick(m.department) }),
-                    D.el('p', { style: 'font-size:0.92rem;color:var(--color-ink-muted);', text: pick(m.bio) })
+                    D.el('p', { className: 'muted-text', style: 'font-size:0.92rem;', text: pick(m.bio) })
                   ])
                 )
               )
@@ -256,93 +277,93 @@
     const pick = (o) => D.pickLocalized(o, lang);
     const guides = await Data.getGuides();
 
-    host.appendChild(header(I.t('demoBannerBadge', lang), I.t('guide.title', lang), I.t('guide.lead', lang)));
+    host.appendChild(header(I.t('clubBadge', lang), I.t('guide.title', lang), I.t('guide.lead', lang)));
     host.appendChild(
       D.el('section', { className: 'page-body' }, [
-        eGuideLayout(guides, lang, pick)
+        D.el('div', { className: 'container guide-layout' }, [
+          D.el('nav', { className: 'panel guide-toc', 'aria-label': I.t('guide.title', lang) }, [
+            D.el('span', { className: 'eyebrow eyebrow-mb', text: I.t('guide.title', lang) }),
+            D.el(
+              'div',
+              { className: 'guide-toc-links' },
+              guides.map((g, i) =>
+                D.el('a', { href: '#' + encodeURIComponent(g.id) }, [
+                  D.el('span', { text: pick(g.title) }),
+                  D.el('span', { style: 'font-family:var(--font-mono);color:var(--color-purple);', text: String(i + 1).padStart(2, '0') })
+                ])
+              )
+            )
+          ]),
+          D.el('div', { className: 'stack-md' }, [
+            D.el('div', { className: 'callout callout--warning', text: I.t('guide.authoritiesNotice', lang) }),
+            ...guides.map((g, i) =>
+              D.el('article', { id: g.id, className: 'panel' }, [
+                D.el('div', { style: 'display:flex;gap:0.5rem;align-items:center;' }, [
+                  D.el('span', { className: 'tag', text: String(i + 1).padStart(2, '0') }),
+                  D.el('span', { className: 'tag', text: pick(g.category) })
+                ]),
+                D.el('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block:0.65rem 0.45rem;', text: pick(g.title) }),
+                D.el('p', { className: 'muted-text', text: pick(g.body) })
+              ])
+            )
+          ])
+        ])
       ])
     );
   }
 
-  function eGuideLayout(guides, lang, pick) {
-    return D.el('div', { className: 'container guide-layout' }, [
-      D.el('nav', { className: 'panel guide-toc', 'aria-label': I.t('guide.title', lang) }, [
-        D.el('span', { className: 'eyebrow', style: 'margin-block-end:0.5rem;', text: I.t('guide.title', lang) }),
-        D.el(
-          'div',
-          { className: 'guide-toc-links' },
-          guides.map((g, i) =>
-            D.el('a', { href: '#' + g.id }, [
-              D.el('span', { text: pick(g.title) }),
-              D.el('span', { style: 'font-family:var(--font-mono);color:var(--color-cobalt);', text: '0' + (i + 1) })
-            ])
-          )
-        )
-      ]),
-      D.el('div', { style: 'display:flex;flex-direction:column;gap:1rem;' }, [
-        D.el('div', { className: 'callout callout--warning', text: I.t('guide.placeholderNotice', lang) }),
-        ...guides.map((g, i) =>
-          D.el('article', { id: g.id, className: 'panel' }, [
-            D.el('div', { style: 'display:flex;gap:0.5rem;align-items:center;' }, [
-              D.el('span', { className: 'tag tag--cobalt', text: '0' + (i + 1) }),
-              D.el('span', { className: 'tag', text: pick(g.category) })
-            ]),
-            D.el('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block:0.65rem 0.45rem;', text: pick(g.title) }),
-            D.el('p', { style: 'color:var(--color-ink-muted);', text: pick(g.body) })
-          ])
-        )
-      ])
-    ]);
-  }
-
-  async function renderMembership() {
+  async function renderMembership(settings) {
     const host = document.getElementById('main-content');
     D.clear(host);
     const lang = D.getLang();
-    const live = F.isEnabled();
+    const c = extra[lang] || extra.en;
+    const avail = F.getAvailability();
     const statusBox = F.statusBox();
 
-    host.appendChild(
-      live
-        ? header(F.s('membershipTitle', lang), F.s('membershipTitle', lang), F.s('membershipLead', lang))
-        : header(I.t('demoBannerBadge', lang), I.t('membership.title', lang), I.t('membership.lead', lang))
-    );
+    host.appendChild(header(I.t('clubBadge', lang), I.t('membership.title', lang), I.t('membership.lead', lang)));
 
-    const form = D.el('form', { className: 'panel', style: 'display:flex;flex-direction:column;gap:1rem;' }, [
-      live ? null : D.el('p', { className: 'callout callout--warning', text: F.s('demoNote', lang) }),
-      F.field({ id: 'mem-name', name: 'name', label: F.s('fullName', lang), required: true, autocomplete: 'name', lang }),
-      F.field({ id: 'mem-email', name: 'email', type: 'email', label: F.s('email', lang), required: true, autocomplete: 'email', lang }),
-      F.field({ id: 'mem-dept', name: 'department', label: F.s('department', lang), required: true, lang }),
-      F.field({ id: 'mem-studentno', name: 'student_number', label: F.s('studentNo', lang), lang }),
-      F.field({ id: 'mem-country', name: 'country', label: F.s('country', lang), autocomplete: 'country-name', lang }),
-      F.field({ id: 'mem-motivation', name: 'message', label: F.s('motivation', lang), multiline: true, lang }),
-      F.consentField('mem-consent', lang),
-      F.honeypot(),
-      D.el('div', { style: 'display:flex;flex-wrap:wrap;gap:0.6rem;' }, [
-        D.el('button', { type: 'submit', className: 'btn btn--primary', text: F.s('membershipSubmit', lang) }),
-        D.el('button', {
-          type: 'reset',
-          className: 'btn btn--outline',
-          text: F.s('clear', lang),
-          onClick: () => { statusBox.hidden = true; }
-        })
-      ]),
-      statusBox
-    ]);
-    F.attach(form, { formName: 'membership', subject: 'ÇOMÜ AFRO — New membership application', successKey: 'membershipSuccess', status: statusBox });
+    let rightPanel;
+    if (avail.enabled) {
+      rightPanel = D.el('form', { className: 'panel stack-md' }, [
+        F.field({ id: 'mem-name', name: 'name', label: F.s('fullName', lang), required: true, autocomplete: 'name', lang }),
+        F.field({ id: 'mem-email', name: 'email', type: 'email', label: F.s('email', lang), required: true, autocomplete: 'email', lang }),
+        F.field({ id: 'mem-dept', name: 'department', label: F.s('department', lang), required: true, lang }),
+        F.field({ id: 'mem-studentno', name: 'student_number', label: F.s('studentNo', lang), lang }),
+        F.field({ id: 'mem-country', name: 'country', label: F.s('country', lang), autocomplete: 'country-name', lang }),
+        F.field({ id: 'mem-motivation', name: 'message', label: F.s('motivation', lang), multiline: true, lang }),
+        F.consentField('mem-consent', lang),
+        F.honeypot(),
+        D.el('div', { style: 'display:flex;flex-wrap:wrap;gap:0.6rem;' }, [
+          D.el('button', { type: 'submit', className: 'btn btn--primary', text: F.s('membershipSubmit', lang) }),
+          D.el('button', {
+            type: 'reset',
+            className: 'btn btn--outline',
+            text: F.s('clear', lang),
+            onClick: () => { statusBox.hidden = true; }
+          })
+        ]),
+        statusBox
+      ]);
+      F.attach(rightPanel, { formName: 'membership', subject: 'ÇOMÜ AFRO — New membership application', successKey: 'membershipSuccess', status: statusBox });
+    } else {
+      rightPanel = F.alternativePanel({ kind: 'membership', contact: settings.contact, lang });
+    }
 
     host.appendChild(
       D.el('section', { className: 'page-body' }, [
         D.el('div', { className: 'container split-6-6' }, [
           D.el('div', { className: 'panel panel--cobalt', style: 'display:flex;flex-direction:column;justify-content:space-between;gap:1rem;' }, [
             D.el('div', {}, [
-              live ? null : eBadgeCitrus(I.t('demoBannerBadge', lang)),
-              D.el('h2', { style: 'font-family:var(--font-display);font-size:1.6rem;margin-block:0.85rem 0.5rem;', text: F.s('membershipTitle', lang) }),
-              D.el('p', { style: 'color:rgba(255,255,255,0.88);', text: F.s('membershipLead', lang) })
+              D.el('span', { className: 'tag tag--citrus', text: I.t('clubBadge', lang) }),
+              D.el('h2', { style: 'font-family:var(--font-display);font-size:1.6rem;margin-block:0.85rem 0.5rem;', text: c.membershipCardTitle }),
+              D.el('p', { style: 'color:rgba(255,255,255,0.92);', text: c.membershipCardBody })
             ]),
-            D.el('a', { href: 'privacy.html', className: 'action-link action-link--on-dark', text: I.t('membership.privacyLink', lang) + ' →' })
+            D.el('a', { href: 'privacy.html', className: 'action-link action-link--on-dark' }, [
+              I.t('membership.privacyLink', lang) + ' ',
+              D.arrow('→')
+            ])
           ]),
-          form
+          rightPanel
         ])
       ])
     );
@@ -350,42 +371,41 @@
     if (club) host.appendChild(CB.membershipInfo(club, lang));
   }
 
-  function eBadgeCitrus(text) {
-    return D.el('span', { className: 'tag tag--citrus', text });
-  }
-
   async function renderContact(settings) {
     const host = document.getElementById('main-content');
     D.clear(host);
     const lang = D.getLang();
     const pick = (o) => D.pickLocalized(o, lang);
-    const c = extra[lang] || extra.en;
-    const live = F.isEnabled();
+    const avail = F.getAvailability();
     const statusBox = F.statusBox();
 
-    const form = D.el('form', { className: 'panel', style: 'display:flex;flex-direction:column;gap:0.9rem;' }, [
-      D.el('h2', { style: 'font-family:var(--font-display);font-size:1.25rem;', text: F.s('contactHeading', lang) }),
-      live ? null : D.el('p', { className: 'callout callout--warning', text: F.s('demoNote', lang) }),
-      F.field({ id: 'cnt-name', name: 'name', label: F.s('fullName', lang), required: true, autocomplete: 'name', lang }),
-      F.field({ id: 'cnt-email', name: 'email', type: 'email', label: F.s('email', lang), required: true, autocomplete: 'email', lang }),
-      F.field({ id: 'cnt-msg', name: 'message', label: F.s('message', lang), required: true, multiline: true, lang }),
-      F.consentField('cnt-consent', lang),
-      F.honeypot(),
-      D.el('button', { type: 'submit', className: 'btn btn--primary', text: F.s('contactSubmit', lang) }),
-      statusBox
-    ]);
-    F.attach(form, { formName: 'contact', subject: 'ÇOMÜ AFRO — New contact message', successKey: 'contactSuccess', status: statusBox });
+    let rightPanel;
+    if (avail.enabled) {
+      rightPanel = D.el('form', { className: 'panel stack-sm' }, [
+        D.el('h2', { style: 'font-family:var(--font-display);font-size:1.25rem;', text: F.s('contactHeading', lang) }),
+        F.field({ id: 'cnt-name', name: 'name', label: F.s('fullName', lang), required: true, autocomplete: 'name', lang }),
+        F.field({ id: 'cnt-email', name: 'email', type: 'email', label: F.s('email', lang), required: true, autocomplete: 'email', lang }),
+        F.field({ id: 'cnt-msg', name: 'message', label: F.s('message', lang), required: true, multiline: true, lang }),
+        F.consentField('cnt-consent', lang),
+        F.honeypot(),
+        D.el('button', { type: 'submit', className: 'btn btn--primary', text: F.s('contactSubmit', lang) }),
+        statusBox
+      ]);
+      F.attach(rightPanel, { formName: 'contact', subject: 'ÇOMÜ AFRO — New contact message', successKey: 'contactSuccess', status: statusBox });
+    } else {
+      rightPanel = F.alternativePanel({ kind: 'contact', contact: settings.contact, lang });
+    }
 
-    host.appendChild(header(live ? I.t('contact.title', lang) : I.t('demoBannerBadge', lang), I.t('contact.title', lang), I.t('contact.lead', lang)));
+    host.appendChild(header(I.t('clubBadge', lang), I.t('contact.title', lang), I.t('contact.lead', lang)));
     host.appendChild(
       D.el('section', { className: 'page-body' }, [
         D.el('div', { className: 'container split-6-6' }, [
-          D.el('div', { className: 'panel', style: 'display:flex;flex-direction:column;gap:0.9rem;' }, [
+          D.el('div', { className: 'panel stack-sm' }, [
             D.el('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;', text: pick(settings.communityName) }),
-            D.el('p', { style: 'color:var(--color-ink-muted);', text: pick(settings.contact?.location) }),
+            D.el('p', { className: 'muted-text', text: pick(settings.contact?.location) }),
             global.COMU_AFRO.ContactIcons.iconRow(settings.contact, lang, 'labeled')
           ]),
-          form
+          rightPanel
         ])
       ])
     );
@@ -402,7 +422,7 @@
       ? e('ul', { className: 'policy__list' }, b.map((item) => e('li', { text: item })))
       : e('p', { text: b });
 
-    host.appendChild(header(I.t('demoBannerBadge', lang), doc.title, doc.lead));
+    host.appendChild(header(I.t('clubBadge', lang), doc.title, doc.lead));
     host.appendChild(
       e('section', { className: 'page-body' }, [
         e('div', { className: 'container--narrow policy' }, [
@@ -427,15 +447,16 @@
     );
   }
 
-  async function renderNotFound() {
+  async function renderNotFound(_settings, helpers) {
     const host = document.getElementById('main-content');
     D.clear(host);
     const lang = D.getLang();
+    if (helpers) helpers.setPageTitle(I.t('notFound.title', lang));
     host.appendChild(
       D.el('section', { className: 'page-body' }, [
         D.el('div', { className: 'container--narrow' }, [
           D.el('div', { className: 'empty-state' }, [
-            D.el('span', { className: 'tag tag--cobalt', text: '404' }),
+            D.el('span', { className: 'tag', text: '404' }),
             D.el('h1', { style: 'font-family:var(--font-display);font-size:2rem;margin-block:0.75rem 0.5rem;', text: I.t('notFound.title', lang) }),
             D.el('p', { style: 'margin-block-end:1.25rem;', text: I.t('notFound.lead', lang) }),
             D.el('a', { href: 'index.html', className: 'btn btn--primary', text: I.t('notFound.backHome', lang) })
@@ -454,7 +475,7 @@
     membership: ['membership', renderMembership],
     contact: ['contact', renderContact],
     privacy: ['privacy', renderPrivacy],
-    'not-found': ['home', renderNotFound]
+    'not-found': [null, renderNotFound]
   };
 
   document.addEventListener('DOMContentLoaded', () => {

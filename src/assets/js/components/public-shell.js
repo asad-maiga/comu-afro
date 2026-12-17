@@ -1,73 +1,54 @@
-﻿(function (global) {
+(function (global) {
   'use strict';
   const { DOM: D, I18n: I, DataService: Data } = global.COMU_AFRO;
   let listeners;
 
   const extra = {
     en: {
-      community: 'Community',
       quickLinks: 'Quick Links',
-      resources: 'Resources',
-      bannerTitle: 'Wanna Know What We’re All About?',
-      bannerBody: 'Explore our objectives, proposed activities, and student resources.',
+      bannerTitle: 'Get to Know Our Club',
+      bannerBody: 'Explore our objectives, activities, and student resources.',
       bannerBtn: 'Contact Us',
-      social: 'Official channels pending confirmation',
       privacy: 'Privacy',
-      description: 'ÇOMÜ AFRO Student Club · Cultural diversity, friendship, solidarity, and student development at ÇOMÜ.',
+      description: 'ÇOMÜ AFRO Student Club · Çanakkale Onsekiz Mart University.'
     },
     fr: {
-      community: 'Communauté',
       quickLinks: 'Liens Rapides',
-      resources: 'Ressources',
-      bannerTitle: 'Envie de découvrir comu-afro ?',
-      bannerBody: 'Découvrez nos objectifs, activités proposées et ressources étudiantes.',
+      bannerTitle: 'Découvrir notre club',
+      bannerBody: 'Explorez nos objectifs, activités et ressources étudiantes.',
       bannerBtn: 'Nous contacter',
-      social: 'Canaux officiels en attente de confirmation',
       privacy: 'Confidentialité',
-      description: 'Club étudiant ÇOMÜ AFRO · Diversité culturelle, amitié, solidarité et développement étudiant à ÇOMÜ.',
+      description: 'Club étudiant ÇOMÜ AFRO · Université Çanakkale Onsekiz Mart.'
     },
     tr: {
-      community: 'Topluluk',
       quickLinks: 'Hızlı Bağlantılar',
-      resources: 'Kaynaklar',
-      bannerTitle: 'comu-afro Hakkında Daha Fazlası',
-      bannerBody: 'Kulüp amaçlarını, önerilen faaliyetleri ve öğrenci kaynaklarını inceleyin.',
+      bannerTitle: 'Kulübümüzü Tanıyın',
+      bannerBody: 'Amaçlarımızı, faaliyetlerimizi ve öğrenci kaynaklarını inceleyin.',
       bannerBtn: 'İletişime Geç',
-      social: 'Resmî kanallar onay bekliyor',
       privacy: 'Gizlilik',
-      description: 'ÇOMÜ AFRO Öğrenci Kulübü · ÇOMÜ’de kültürel çeşitlilik, dostluk, dayanışma ve öğrenci gelişimi.',
+      description: 'ÇOMÜ AFRO Öğrenci Kulübü · Çanakkale Onsekiz Mart Üniversitesi.'
     },
     ar: {
-      community: 'المجتمع',
       quickLinks: 'روابط سريعة',
-      resources: 'المصادر',
-      bannerTitle: 'هل تود التعرف علينا أكثر؟',
-      bannerBody: 'استكشف أهداف النادي والأنشطة المقترحة ومصادر الطلاب.',
+      bannerTitle: 'تعرّف على نادينا',
+      bannerBody: 'استكشف أهداف النادي وأنشطته ومصادر الطلاب.',
       bannerBtn: 'تواصل معنا',
-      social: 'القنوات الرسمية بانتظار التأكيد',
       privacy: 'الخصوصية',
-      description: 'النادي الطلابي للأفارقة بجامعة تشاناكالي 18 مارس (ÇOMÜ AFRO) · التنوع الثقافي والصداقة والتضامن لجميع طلاب الجامعة المؤهلين.',
+      description: 'نادي طلاب ÇOMÜ AFRO · جامعة تشاناكالي 18 مارس.'
     },
     pt: {
-      community: 'Comunidade',
       quickLinks: 'Ligações Rápidas',
-      resources: 'Recursos',
-      bannerTitle: 'Quer Saber Mais Sobre Nós?',
-      bannerBody: 'Explore os nossos objetivos, atividades propostas e recursos estudantis.',
+      bannerTitle: 'Conheça o Nosso Clube',
+      bannerBody: 'Explore os nossos objetivos, atividades e recursos estudantis.',
       bannerBtn: 'Contactar-nos',
-      social: 'Canais oficiais aguardam confirmação',
       privacy: 'Privacidade',
-      description: 'Clube Estudantil ÇOMÜ AFRO · Diversidade cultural, amizade, solidariedade e desenvolvimento estudantil na ÇOMÜ.',
+      description: 'Clube Estudantil ÇOMÜ AFRO · Universidade Çanakkale Onsekiz Mart.'
     }
   };
 
-  async function resolveMediaUrl(id, prefix = '') {
+  async function resolveMediaUrl(id) {
     const media = await Data.getMediaById(id);
-    return prefix + (media?.src || 'assets/images/photos/tanitim-gunleri-01.webp');
-  }
-
-  function observeReveals() {
-    document.querySelectorAll('[data-reveal]').forEach((n) => n.classList.add('is-visible'));
+    return media?.src || 'assets/images/photos/tanitim-gunleri-01.webp';
   }
 
   /**
@@ -84,7 +65,15 @@
         const media = await Data.getMedia();
         const src = img.dataset.full || img.getAttribute('src');
         const idx = media.findIndex((m) => m.src === src);
-        if (idx >= 0) openLightbox(media, idx, lang);
+        if (idx >= 0) {
+          openLightbox(media, idx, lang);
+        } else {
+          openLightbox(
+            [{ id: null, src, caption: { [lang]: label }, alt: { [lang]: img.getAttribute('alt') || label } }],
+            0,
+            lang
+          );
+        }
       }
     }, [img]);
   }
@@ -92,6 +81,7 @@
   async function openLightbox(items, startIndex, lang) {
     if (!items || !items.length) return;
     let idx = startIndex || 0;
+    const triggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const dialog = D.el('dialog', {
       className: 'lightbox-dialog',
       closedby: 'any',
@@ -99,14 +89,14 @@
     });
 
     const imgEl = D.el('img', { alt: '' });
-    const titleEl = D.el('h1', { id: 'lightbox-caption-title', className: 'lightbox__title' });
+    const titleEl = D.el('h2', { id: 'lightbox-caption-title', className: 'lightbox__title' });
     const dateEl = D.el('span');
     const counterEl = D.el('span');
 
     async function showAt(nextIdx) {
       idx = (nextIdx + items.length) % items.length;
       const item = items[idx];
-      imgEl.src = await resolveMediaUrl(item.id);
+      imgEl.src = item.id ? await resolveMediaUrl(item.id) : item.src;
       imgEl.alt = D.pickLocalized(item.alt, lang);
       titleEl.textContent = D.pickLocalized(item.caption, lang);
       dateEl.textContent = item.date ? D.formatDate(item.date, lang) : '';
@@ -166,6 +156,7 @@
     dialog.addEventListener('close', () => {
       dialog.returnValue = '';
       dialog.remove();
+      if (triggerEl && triggerEl.isConnected) triggerEl.focus();
     });
 
     D.enableDialogLightDismiss(dialog);
@@ -175,12 +166,18 @@
   }
 
   async function initPublicPage(a, b) {
-    const opts = typeof a === 'object' ? a : { activePage: a, onRender: b };
+    const opts = a && typeof a === 'object' ? a : { activePage: a, onRender: b };
     const settings = await Data.getSettings();
 
-    async function render() {
+    async function render(renderOpts = {}) {
       listeners?.abort();
       listeners = new AbortController();
+
+      const headerHost = document.getElementById('site-header-host');
+      const existingDrawer = headerHost ? headerHost.querySelector('.mobile-drawer[open]') : null;
+      if (existingDrawer) existingDrawer.close();
+      document.documentElement.style.overflow = '';
+
       const lang = D.getLang();
       const c = extra[lang] || extra.en;
       const t = (k) => I.t('nav.' + k, lang);
@@ -189,10 +186,21 @@
 
       const clubTitle = D.pickLocalized(settings.communityName, lang);
       const pageKey = opts.activePage;
-      const navLabel = pageKey && pageKey !== 'home' ? t(pageKey) : '';
-      document.title = navLabel ? `${navLabel} — comu-afro · ${clubTitle}` : `comu-afro — ${clubTitle}`;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) metaDesc.setAttribute('content', c.description);
+      const setPageTitle = (customTitle) => {
+        if (customTitle) {
+          document.title = `${customTitle} — comu-afro · ${clubTitle}`;
+          return;
+        }
+        const navLabel = pageKey && pageKey !== 'home' ? t(pageKey) : '';
+        document.title = navLabel ? `${navLabel} — comu-afro · ${clubTitle}` : `comu-afro — ${clubTitle}`;
+      };
+      setPageTitle(opts.customTitle || '');
+
+      const setMetaDescription = (desc) => {
+        if (!desc) return;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', desc);
+      };
 
       const brand = () =>
         e('a', { href: 'index.html', className: 'brand-mark', 'aria-label': 'comu-afro' }, [
@@ -216,7 +224,7 @@
         pt: 'Idioma'
       };
 
-      const langSwitch = () =>
+      const langSwitch = (fromDrawer = false) =>
         e(
           'div',
           {
@@ -235,7 +243,7 @@
               text: (langMeta[code] && langMeta[code].name) || code.toUpperCase(),
               onClick: () => {
                 D.setLang(code);
-                render();
+                render({ focusMenu: fromDrawer });
               }
             })
           )
@@ -275,7 +283,7 @@
 
       const communityDropdown = () =>
         e('details', { className: 'nav-group' }, [
-          e('summary', { text: c.community + ' ▾' }),
+          e('summary', { text: t('community') + ' ▾' }),
           e('div', { className: 'nav-dropdown' }, communityItems.map(([k, f]) => navlink(k, f)))
         ]);
 
@@ -312,11 +320,11 @@
           navlink('gallery', 'gallery'),
           navlink('guide', 'student-guide'),
           navlink('contact', 'contact'),
-          e('span', { className: 'mobile-drawer__section-label', text: c.community }),
+          e('span', { className: 'mobile-drawer__section-label', text: t('community') }),
           ...communityItems.map(([k, f]) => navlink(k, f))
         ]),
         e('div', { className: 'mobile-drawer__foot' }, [
-          langSwitch(),
+          langSwitch(true),
           e('a', { href: 'membership.html', className: 'btn btn--primary', text: t('membership') })
         ])
       );
@@ -341,10 +349,9 @@
         document.documentElement.style.overflow = '';
         menuBtn.setAttribute('aria-expanded', 'false');
         drawer.returnValue = '';
-        menuBtn.focus();
+        if (menuBtn.isConnected) menuBtn.focus();
       });
 
-      const headerHost = document.getElementById('site-header-host');
       D.clear(headerHost);
       headerHost.append(
         e('header', { className: 'site-header' }, [
@@ -352,7 +359,7 @@
             brand(),
             nav,
             e('div', { className: 'site-header__actions' }, [
-              langSwitch(),
+              langSwitch(false),
               mobileHeaderLang(),
               e('a', { href: 'membership.html', className: 'btn btn--white btn--sm header-join', text: t('joinUs') }),
               menuBtn
@@ -361,6 +368,7 @@
         ]),
         drawer
       );
+      if (renderOpts.focusMenu && menuBtn.isConnected) menuBtn.focus();
 
       document.addEventListener(
         'keydown',
@@ -427,7 +435,7 @@
                   navlink('leadership', 'leadership')
                 ]),
                 e('div', {}, [
-                  e('h3', { className: 'site-footer__heading', text: c.resources }),
+                  e('h3', { className: 'site-footer__heading', text: t('resources') }),
                   navlink('guide', 'student-guide'),
                   navlink('announcements', 'announcements'),
                   navlink('membership', 'membership')
@@ -435,7 +443,8 @@
                 e('div', { className: 'site-footer__contact-col' }, [
                   e('h3', { className: 'site-footer__heading', text: t('contact') }),
                   navlink('contact', 'contact'),
-                  global.COMU_AFRO.ContactIcons.iconRow(settings.contact, lang, 'compact') || e('p', { text: c.social }),
+                  global.COMU_AFRO.ContactIcons.iconRow(settings.contact, lang, 'compact') ||
+                    e('p', { text: settings.contact?.email || 'afrocomu17@gmail.com' }),
                   e('p', { text: D.pickLocalized(settings.contact?.location, lang) }),
                   e('div', { style: 'margin-block-start:0.45rem;' }, [footerLangSelect()])
                 ])
@@ -452,9 +461,7 @@
       const skip = document.querySelector('.skip-link');
       if (skip) skip.textContent = I.t('skipToContent', lang);
 
-      if (opts.onRender) await opts.onRender(settings);
-
-      observeReveals();
+      if (opts.onRender) await opts.onRender(settings, { setPageTitle, setMetaDescription });
 
       // Content is rendered after load, so jump to a #fragment ourselves.
       if (location.hash.length > 1) {
@@ -468,7 +475,6 @@
 
   global.COMU_AFRO.PublicShell = {
     initPublicPage,
-    resolveMediaUrl,
     openLightbox,
     zoomable
   };

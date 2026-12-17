@@ -6,42 +6,42 @@
 (function (global) {
   'use strict';
 
-  function getDemoData() {
+  function getContent() {
     return global.COMU_AFRO && global.COMU_AFRO.CONTENT ? global.COMU_AFRO.CONTENT : {};
   }
 
   function readSettings() {
-    const data = getDemoData();
+    const data = getContent();
     return typeof data.settings === 'function' ? data.settings() : {};
   }
 
   function readPageContent() {
-    const data = getDemoData();
+    const data = getContent();
     return typeof data.pageContent === 'function' ? data.pageContent() : {};
   }
 
   function readEvents() {
-    const data = getDemoData();
+    const data = getContent();
     return typeof data.events === 'function' ? data.events() : [];
   }
 
   function readAlbums() {
-    const data = getDemoData();
+    const data = getContent();
     return typeof data.albums === 'function' ? data.albums() : [];
   }
 
   function readMedia() {
-    const data = getDemoData();
+    const data = getContent();
     return typeof data.media === 'function' ? data.media() : [];
   }
 
   function readAnnouncements() {
-    const data = getDemoData();
+    const data = getContent();
     return typeof data.announcements === 'function' ? data.announcements() : [];
   }
 
   function readLeadership() {
-    const data = getDemoData();
+    const data = getContent();
     return {
       terms: typeof data.leadershipTerms === 'function' ? data.leadershipTerms() : [],
       members: typeof data.leadershipMembers === 'function' ? data.leadershipMembers() : []
@@ -49,7 +49,7 @@
   }
 
   function readGuides() {
-    const data = getDemoData();
+    const data = getContent();
     return typeof data.studentGuides === 'function' ? data.studentGuides() : [];
   }
 
@@ -115,10 +115,9 @@
     return list.find((a) => a.slug === key || a.id === key) || null;
   }
 
-  async function getMedia({ albumId = '', type = '' } = {}) {
+  async function getMedia({ albumId = '' } = {}) {
     let list = readMedia();
     if (albumId) list = list.filter((m) => m.albumId === albumId);
-    if (type) list = list.filter((m) => m.mediaType === type);
     return [...list].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   }
 
@@ -135,7 +134,7 @@
     });
     return [...list].sort((a, b) => {
       if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
-      return new Date(b.publishedAt || b.createdAt) - new Date(a.publishedAt || a.createdAt);
+      return new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0);
     });
   }
 
@@ -154,7 +153,7 @@
   }
 
   async function getClub() {
-    const data = getDemoData();
+    const data = getContent();
     return typeof data.club === 'function' ? data.club() : null;
   }
 

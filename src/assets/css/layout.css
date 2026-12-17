@@ -1,4 +1,4 @@
-﻿/* ISANSW-Inspired Bold Brand Header */
+/* Brand Header & Sticky Navigation Bar */
 .site-header {
   position: sticky;
   inset-block-start: 0;
@@ -255,7 +255,7 @@
   color: #FFFFFF;
 }
 
-/* ISANSW-Inspired Violet Footer with Soft Top Transition */
+/* Club Footer with Violet Gradient */
 .site-footer {
   margin-block-start: var(--space-6);
   background: linear-gradient(180deg, var(--color-purple) 0%, var(--color-violet) 42%, var(--color-violet-deep) 100%);
@@ -295,7 +295,7 @@
 .footer-banner p {
   max-inline-size: 56ch;
   margin-block-end: 0;
-  color: var(--color-lilac);
+  color: #FFFFFF;
   font-size: 0.9rem;
 }
 

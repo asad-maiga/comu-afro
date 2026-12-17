@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src/assets/images/comu-afro-logo.png" alt="ÇOMÜ AFRO logo" width="112">
+<img src="docs/assets/comu-afro-logo.png" alt="ÇOMÜ AFRO logo" width="112">
 
 # ÇOMÜ AFRO Student Club — Website
 

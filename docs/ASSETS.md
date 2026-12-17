@@ -4,7 +4,7 @@ Where every file in `src/assets/images/` and `src/assets/icons/` comes from and 
 
 | File | Type | Source | Used on |
 | --- | --- | --- | --- |
-| `images/comu-afro-logo.png` | PNG, 520×520 | The club's official logo (contains the ÇOMÜ emblem; use approved by the club) | Source for the smaller copies; README |
+| `docs/assets/comu-afro-logo.png` | PNG, 520×520 | The club's official logo (contains the ÇOMÜ emblem; use approved by the club). Kept outside `src/`, so it is not published | Source for the smaller copies; README |
 | `images/comu-afro-logo-128.webp` | WebP, 128×128, 7 KB | Made from the logo | Header, mobile menu, footer, membership card (the site uses this small copy) |
 | `images/og-image.jpg` | JPG, 1200×630 | Made from the logo | Link previews (WhatsApp, Instagram, X …) |
 | `icons/favicon-64.png` | PNG, 64×64 | Made from the logo | Browser tab icon |

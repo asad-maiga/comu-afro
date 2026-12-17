@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Cropped photos in cards and thumbnails keep the important part in view: each photo, and each activity card, can set its own focus point.
+- Pages load only the content files they use; page titles and descriptions are clearer.
+- Forms trim empty input and do not send the same message twice; with no form service configured, pages show the club email and Instagram instead.
+- `npm run check` also verifies script order and that the five language files have the same keys.
+- The 520 px logo moved to `docs/assets/`, so it is no longer published; the social preview image is lighter (195 KB → 79 KB).
 - Project structure: every published file moved under `src/`; content flattened into `src/data/` (`data/demo/*` → `data/*`, `data/club/charter.js` → `data/club.js`).
 - Simpler names in the code: `DEMO_DATA` → `CONTENT`, `CharterBlocks` → `ClubBlocks`.
 - Documentation rewritten, now in English: README, architecture, content guide, development, deployment and assets.

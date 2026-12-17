@@ -20,7 +20,7 @@
   color: var(--color-violet);
 }
 
-/* Pill Buttons (ISANSW-inspired friendly rounded pills) */
+/* Pill Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -33,8 +33,11 @@
   font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.2;
+  max-inline-size: 100%;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: break-word;
   transition: transform 0.2s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -187,15 +190,16 @@
 }
 
 .field--check input {
-  margin-block-start: 0.2rem;
-  inline-size: 1.05rem;
-  block-size: 1.05rem;
+  margin-block-start: 0.1rem;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
   accent-color: var(--color-purple);
   flex-shrink: 0;
 }
 
 .field--check label {
   font-weight: 400;
+  cursor: pointer;
 }
 
 .field__optional {
@@ -290,7 +294,7 @@ dialog::backdrop {
   color: var(--color-lilac);
 }
 
-/* Contact channel icon buttons (email, WhatsApp, phone, Instagram) */
+/* Contact channel icon buttons (email, Instagram) */
 .contact-icons {
   display: flex;
   flex-wrap: wrap;
@@ -336,11 +340,6 @@ dialog::backdrop {
   transform: translateY(-2px);
   background: var(--color-violet);
   color: #FFFFFF;
-}
-
-.contact-icon--whatsapp:hover .contact-icon__circle,
-.contact-icon--whatsapp:focus-visible .contact-icon__circle {
-  background: #1FA855;
 }
 
 .contact-icon:focus-visible {

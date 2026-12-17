@@ -15,7 +15,8 @@
       eligibilityTitle: 'Who can join', rightsTitle: 'Your rights as a member', dutiesTitle: 'Your responsibilities',
       leavingTitle: 'Leaving the club', governanceTitle: 'Good to know',
       noEventsTitle: 'No upcoming events yet',
-      noEventsBody: 'Events are announced here once the Club Advisor and the university have approved them. Meanwhile, see the activity areas below.'
+      noEventsBody: 'Events are announced here once the Club Advisor and the university have approved them. Meanwhile, see the activity areas below.',
+      openPhotoSuffix: 'view photo'
     },
     fr: {
       aimsEyebrow: 'Notre raison d’être', aimsTitle: 'Nos objectifs', aimsLead: 'Ce pour quoi le club agit.',
@@ -26,7 +27,8 @@
       eligibilityTitle: 'Qui peut adhérer', rightsTitle: 'Vos droits de membre', dutiesTitle: 'Vos engagements',
       leavingTitle: 'Quitter le club', governanceTitle: 'Bon à savoir',
       noEventsTitle: 'Aucun événement à venir pour le moment',
-      noEventsBody: 'Les événements sont annoncés ici après l’accord du conseiller du club et de l’université. En attendant, découvrez les domaines d’activité ci-dessous.'
+      noEventsBody: 'Les événements sont annoncés ici après l’accord du conseiller du club et de l’université. En attendant, découvrez les domaines d’activité ci-dessous.',
+      openPhotoSuffix: 'voir la photo'
     },
     tr: {
       aimsEyebrow: 'Hedefimiz', aimsTitle: 'Amaçlarımız', aimsLead: 'Kulübün çalıştığı hedefler.',
@@ -37,7 +39,8 @@
       eligibilityTitle: 'Kimler üye olabilir', rightsTitle: 'Üye olarak haklarınız', dutiesTitle: 'Sorumluluklarınız',
       leavingTitle: 'Üyelikten ayrılma', governanceTitle: 'Bilmeniz gerekenler',
       noEventsTitle: 'Henüz yaklaşan etkinlik yok',
-      noEventsBody: 'Etkinlikler, Kulüp Danışmanı ve üniversite tarafından onaylandıktan sonra burada duyurulur. O zamana kadar aşağıdaki faaliyet alanlarını inceleyebilirsiniz.'
+      noEventsBody: 'Etkinlikler, Kulüp Danışmanı ve üniversite tarafından onaylandıktan sonra burada duyurulur. O zamana kadar aşağıdaki faaliyet alanlarını inceleyebilirsiniz.',
+      openPhotoSuffix: 'fotoğrafı aç'
     },
     ar: {
       aimsEyebrow: 'غايتنا', aimsTitle: 'أهدافنا', aimsLead: 'ما يعمل النادي من أجله.',
@@ -48,7 +51,8 @@
       eligibilityTitle: 'من يحق له الانضمام', rightsTitle: 'حقوقك كعضو', dutiesTitle: 'مسؤولياتك',
       leavingTitle: 'الانسحاب من النادي', governanceTitle: 'معلومات مهمة',
       noEventsTitle: 'لا توجد فعاليات قادمة بعد',
-      noEventsBody: 'تُعلَن الفعاليات هنا بعد موافقة مستشار النادي والجامعة. وحتى ذلك الحين يمكنك الاطلاع على مجالات النشاط أدناه.'
+      noEventsBody: 'تُعلَن الفعاليات هنا بعد موافقة مستشار النادي والجامعة. وحتى ذلك الحين يمكنك الاطلاع على مجالات النشاط أدناه.',
+      openPhotoSuffix: 'عرض الصورة'
     },
     pt: {
       aimsEyebrow: 'O nosso propósito', aimsTitle: 'Os nossos objetivos', aimsLead: 'Aquilo por que o clube trabalha.',
@@ -59,7 +63,8 @@
       eligibilityTitle: 'Quem pode aderir', rightsTitle: 'Os seus direitos como membro', dutiesTitle: 'As suas responsabilidades',
       leavingTitle: 'Sair do clube', governanceTitle: 'Bom saber',
       noEventsTitle: 'Ainda não há eventos agendados',
-      noEventsBody: 'Os eventos são anunciados aqui depois de aprovados pelo orientador do clube e pela universidade. Até lá, veja as áreas de atividade abaixo.'
+      noEventsBody: 'Os eventos são anunciados aqui depois de aprovados pelo orientador do clube e pela universidade. Até lá, veja as áreas de atividade abaixo.',
+      openPhotoSuffix: 'ver fotografia'
     }
   };
 
@@ -91,14 +96,15 @@
     const u = ui(lang);
     const groups = club.activityGroups.map((g) => {
       const items = club.activities.filter((a) => a.group === g.id);
+      const groupTitle = D.pickLocalized(g.title, lang);
       return e('article', { className: 'activity-card' }, [
         global.COMU_AFRO.PublicShell.zoomable(
-          D.thumbImg(g.img, { className: 'activity-card__media', alt: '', loading: 'lazy' }),
-          D.pickLocalized(g.title, lang),
+          D.thumbImg(g.img, { className: 'activity-card__media', alt: '', loading: 'lazy', focus: g.pos }),
+          `${groupTitle} — ${u.openPhotoSuffix}`,
           lang
         ),
         e('div', { className: 'activity-card__body' }, [
-          e('h3', { className: 'activity-card__title', text: D.pickLocalized(g.title, lang) }),
+          e('h3', { className: 'activity-card__title', text: groupTitle }),
           compact
             ? e('p', { className: 'activity-card__summary', text: items.slice(0, 2).map((a) => D.pickLocalized(a.text, lang)).join(' · ') })
             : e('ul', { className: 'activity-card__list' }, items.map((a) => e('li', { text: D.pickLocalized(a.text, lang) })))
@@ -158,7 +164,7 @@
   /** Extra governance rules for the leadership page. */
   function governanceNotes(club, lang) {
     const u = ui(lang);
-    return e('div', { className: 'panel', style: 'margin-block-start:var(--space-5);' }, [
+    return e('div', { className: 'panel section-mt' }, [
       e('h2', { style: 'font-family:var(--font-display);font-size:1.25rem;margin-block-end:0.75rem;', text: u.governanceTitle }),
       e('ul', { className: 'check-list' }, club.governanceNotes.map((n) => e('li', { text: D.pickLocalized(n, lang) })))
     ]);
@@ -170,7 +176,7 @@
     return e('div', { className: 'empty-state' }, [
       e('h3', { text: u.noEventsTitle }),
       e('p', { text: u.noEventsBody }),
-      e('a', { href: '#faaliyet-alanlari', className: 'action-link', style: 'display:inline-block;margin-block-start:0.75rem;', text: ui(lang).activitiesTitle + ' ↓' })
+      e('a', { href: '#faaliyet-alanlari', className: 'action-link', style: 'display:inline-block;margin-block-start:0.75rem;', text: u.activitiesTitle + ' ↓' })
     ]);
   }
 

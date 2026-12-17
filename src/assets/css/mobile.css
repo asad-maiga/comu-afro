@@ -94,7 +94,7 @@
   .mobile-header-lang {
     display: inline-block;
     appearance: auto;
-    min-block-size: 40px;
+    min-block-size: 44px;
     max-inline-size: 112px;
     padding: 0.35rem 0.55rem;
     border-radius: var(--radius-pill);
@@ -102,7 +102,7 @@
     background: rgba(255, 255, 255, 0.16);
     color: #FFFFFF;
     font-family: inherit;
-    font-size: 0.85rem;
+    font-size: 16px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -134,15 +134,8 @@
     font-size: 0.98rem;
   }
 
-  .mobile-drawer__foot .lang-switch {
-    width: 100%;
-    padding: 0.3rem;
-    gap: 0.25rem;
-    border-radius: var(--radius-md);
-  }
-
   .mobile-drawer__foot .lang-switch__btn {
-    min-block-size: 38px;
+    min-block-size: 42px;
     padding: 0.35rem 0.6rem;
     font-size: 0.8rem;
   }
@@ -402,7 +395,6 @@ html {
 
 /* iOS Safari zooms the page when a control under 16px gets focus. */
 @media (max-width: 979px), (pointer: coarse) {
-  .mobile-header-lang,
   .footer-lang-select {
     font-size: 16px;
   }
@@ -441,7 +433,9 @@ html {
   }
 
   .site-footer__cols .contact-icons--compact a {
-    min-block-size: 0;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    justify-content: center;
   }
 
   .site-footer__bottom a {
@@ -455,6 +449,13 @@ html {
     display: flex;
     justify-content: flex-start;
   }
+
+  .event-item-card h2 a,
+  .policy__toc a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
 }
 
 /* Phones held sideways: a slimmer sticky header leaves room for content. */
@@ -466,6 +467,13 @@ html {
 
   html {
     scroll-padding-block-start: 4.25rem;
+  }
+}
+
+@media (max-width: 679px) {
+  .event-item-card img {
+    aspect-ratio: 16 / 10;
+    block-size: auto;
   }
 }
 

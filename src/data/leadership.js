@@ -14,13 +14,12 @@
     ];
   };
 
-  // Real club officers, as provided by the club president (no photos, by request).
+  // Club officers, as provided by the club president (names only, no photos).
   global.COMU_AFRO.CONTENT.leadershipMembers = function () {
-    const now = new Date().toISOString();
     const person = (id, order, group, name, role, title) => ({
-      id, termId: 'term-current', order, status: 'published', group,
+      id, order, status: 'published', group,
       name: { en: name, fr: name, tr: name, ar: name, pt: name },
-      role, department: title || null, bio: null, socialUrl: '', createdAt: now, updatedAt: now
+      role, department: title || null, bio: null
     });
     return [
       person('ldr-advisor', 1, 'advisor', 'Belma ENGİN GÜDER',
@@ -37,7 +36,6 @@
       person('ldr-board-9', 18, 'board', 'Mousabou ABOUBAKARY', { en: 'TÖMER Students Officer', fr: 'Responsable des étudiants du TÖMER', tr: 'TÖMER Öğrencileri Sorumlusu', ar: 'مسؤول طلاب مركز اللغة التركية (TÖMER)', pt: 'Responsável pelos Estudantes do TÖMER' }),
       {
         id: 'ldr-assembly',
-        termId: 'term-current',
         order: 30,
         status: 'published',
         group: 'organ',
@@ -68,14 +66,10 @@
           tr: 'Kulübe kayıtlı tüm üyelerden oluşur. Yılda en az iki olağan toplantı yaparak kurulları seçer, faaliyet planlarını ve raporları değerlendirir.',
           ar: 'تتكون من جميع الأعضاء المسجلين في النادي، وتعقد اجتماعين عاديين على الأقل في كل عام دراسي لانتخاب المجالس ومراجعة الخطط والتقارير السنوية.',
           pt: 'Composta por todos os membros inscritos no clube. Reúne-se ordinariamente pelo menos duas vezes por ano letivo para eleger os órgãos e apreciar planos e relatórios.'
-        },
-        socialUrl: '',
-        createdAt: now,
-        updatedAt: now
+        }
       },
       {
         id: 'ldr-exec',
-        termId: 'term-current',
         order: 31,
         status: 'published',
         group: 'organ',
@@ -88,9 +82,9 @@
         },
         role: {
           en: 'Executive Board',
-          fr: 'Conseil exécutif',
+          fr: 'Bureau exécutif',
           tr: 'Yönetim Kurulu',
-          ar: 'مجلس الإدارة',
+          ar: 'المجلس التنفيذي',
           pt: 'Direção Executiva'
         },
         department: {
@@ -104,16 +98,12 @@
           en: 'Elected by the General Assembly via secret voting. Selects the President and Secretary, plans activities, evaluates membership applications, manages records, and meets at least monthly.',
           fr: 'Élu par l’Assemblée générale à bulletin secret. Désigne le président et le secrétaire, planifie les activités, examine les adhésions et se réunit au moins une fois par mois.',
           tr: 'Genel Kurul tarafından gizli oyla seçilir. Başkan ve yazmanı belirler, faaliyetleri planlar, üyelik başvurularını değerlendirir, kayıtları tutar ve ayda en az bir kez toplanır.',
-          ar: 'ينتخبه الجمعية العمومية بالاقتراع السري، ويختار الرئيس والأمين، ويخطط للأنشطة، ويدرس طلبات العضوية، ويدير السجلات، ويجتمع مرة واحدة على الأقل كل شهر.',
+          ar: 'تنتخبه الجمعية العمومية بالاقتراع السري، ويختار الرئيس وأمين السر، ويخطط للأنشطة، ويدرس طلبات العضوية، ويدير السجلات، ويجتمع مرة واحدة على الأقل كل شهر.',
           pt: 'Eleita pela Assembleia Geral por voto secreto. Escolhe o Presidente e o Secretário, planeia atividades, avalia pedidos de adesão, gere registos e reúne-se pelo menos mensalmente.'
-        },
-        socialUrl: '',
-        createdAt: now,
-        updatedAt: now
+        }
       },
       {
         id: 'ldr-supervisory',
-        termId: 'term-current',
         order: 32,
         status: 'published',
         group: 'organ',
@@ -144,10 +134,7 @@
           tr: 'Genel Kurul tarafından gizli oyla seçilir. Kulüp faaliyetlerini, gelir-gider kayıtlarını, defterleri ve yılsonu faaliyet raporunu denetler.',
           ar: 'تنتخبها الجمعية العمومية بالاقتراع السري، وتراجع أنشطة النادي وسجلاته المالية والدفاتر المطلوبة وتقارير النشاط السنوية.',
           pt: 'Eleito pela Assembleia Geral por voto secreto. Verifica as atividades do clube, os registos financeiros, os livros obrigatórios e os relatórios anuais.'
-        },
-        socialUrl: '',
-        createdAt: now,
-        updatedAt: now
+        }
       }
     ];
   };

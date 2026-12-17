@@ -1,4 +1,4 @@
-﻿(function (global) {
+(function (global) {
   'use strict';
   const { DOM: D, I18n: I, DataService: Data, PublicShell: S, ClubBlocks: CB } = global.COMU_AFRO;
 
@@ -7,25 +7,25 @@
       heroTag: 'ÇOMÜ AFRO Student Club · Çanakkale',
       heroTitlePre: 'Welcome to ',
       heroTitleAccent: 'comu-afro',
-      heroLead: 'Different cultures, a shared future — celebrating Africa’s cultural diversity, strengthening friendship and solidarity, and supporting student development at Çanakkale Onsekiz Mart University.',
+      heroLead: 'Different cultures, a shared future. Cultural exchange, weekly language classes, and campus community at Çanakkale Onsekiz Mart University.',
       heroPrimary: 'Our Activities',
       heroSecondary: 'Who We Are',
       heroChip: 'Çanakkale · Student Life',
       whoHeading: 'Who Are We?',
       whoHighlight: 'Çanakkale Onsekiz Mart University',
-      whoBtn: 'Want to Find More About Us?',
+      whoBtn: 'Learn More About Our Club',
       carouselTitle: 'Community Moments',
       prevPhoto: 'Previous photo',
       nextPhoto: 'Next photo',
       resourcesEyebrow: 'Student Support',
       resourcesTitle: 'Student Guide & Notices',
-      resourcesLead: 'Guidance on joining the club, cultural exchange, and university integration support.',
+      resourcesLead: 'Guidance on joining the club, our language programme, and university integration.',
       openGuide: 'Open Student Guide',
       readNotice: 'Read Notice',
       passEyebrow: 'comu-afro · Çanakkale',
       passTitle: 'ÇOMÜ AFRO Student Club',
-      joinHeading: 'Ready to feel at home in Çanakkale?',
-      joinBody: 'Open to eligible ÇOMÜ students who share our objectives — explore membership or organizational roles.',
+      joinHeading: 'Join our student community',
+      joinBody: 'Open to eligible ÇOMÜ students who share our objectives. Explore membership rules and club bodies.',
       joinBtn: 'Apply for Membership',
       leadershipBtn: 'Club Bodies'
     },
@@ -33,51 +33,51 @@
       heroTag: 'Club étudiant ÇOMÜ AFRO · Çanakkale',
       heroTitlePre: 'Bienvenue sur ',
       heroTitleAccent: 'comu-afro',
-      heroLead: 'Des cultures différentes, un avenir commun — promouvoir la diversité culturelle africaine, renforcer l’amitié et la solidarité et soutenir le développement étudiant à ÇOMÜ.',
+      heroLead: 'Des cultures différentes, un avenir commun. Échanges culturels, cours de langues hebdomadaires et vie étudiante à l’Université Çanakkale Onsekiz Mart.',
       heroPrimary: 'Nos activités',
       heroSecondary: 'Qui sommes-nous',
       heroChip: 'Çanakkale · Vie Étudiante',
       whoHeading: 'Qui sommes-nous ?',
       whoHighlight: 'Université Çanakkale Onsekiz Mart',
-      whoBtn: 'En savoir plus sur nous',
+      whoBtn: 'En savoir plus sur le club',
       carouselTitle: 'Instants de la Communauté',
       prevPhoto: 'Photo précédente',
       nextPhoto: 'Photo suivante',
       resourcesEyebrow: 'Orientation Étudiante',
       resourcesTitle: 'Guide Étudiant & Avis',
-      resourcesLead: 'Repères pour adhérer au club, échanger entre cultures et faciliter l’intégration universitaire.',
+      resourcesLead: 'Repères pour adhérer au club, suivre les cours de langues et s’intégrer à l’université.',
       openGuide: 'Ouvrir le Guide',
       readNotice: 'Lire l’avis',
       passEyebrow: 'comu-afro · Çanakkale',
       passTitle: 'Club étudiant ÇOMÜ AFRO',
-      joinHeading: 'Prêt à trouver votre place à Çanakkale ?',
-      joinBody: 'Ouvert aux étudiants éligibles de ÇOMÜ qui partagent nos objectifs — découvrez l’adhésion ou l’organisation du club.',
+      joinHeading: 'Rejoignez notre communauté étudiante',
+      joinBody: 'Ouvert aux étudiants éligibles de ÇOMÜ qui partagent nos objectifs. Consultez l’adhésion et l’organisation du club.',
       joinBtn: 'Demander l’adhésion',
-      leadershipBtn: 'Voir la structure'
+      leadershipBtn: 'Organes du club'
     },
     tr: {
       heroTag: 'ÇOMÜ AFRO Öğrenci Kulübü · Çanakkale',
       heroTitlePre: 'Hoş geldiniz: ',
       heroTitleAccent: 'comu-afro',
-      heroLead: 'Farklı kültürler, ortak bir gelecek — Afrika’nın kültürel çeşitliliğini tanıtan, öğrenciler arasında dostluk ve dayanışmayı güçlendiren ÇOMÜ öğrenci kulübü.',
+      heroLead: 'Farklı kültürler, ortak bir gelecek. Çanakkale Onsekiz Mart Üniversitesinde kültür paylaşımı, haftalık dil dersleri ve öğrenci dayanışması.',
       heroPrimary: 'Faaliyetlerimiz',
       heroSecondary: 'Biz Kimiz?',
       heroChip: 'Çanakkale · Öğrenci Yaşamı',
       whoHeading: 'Biz Kimiz?',
       whoHighlight: 'Çanakkale Onsekiz Mart Üniversitesi',
-      whoBtn: 'Hakkımızda Daha Fazlası',
+      whoBtn: 'Kulübümüzü Yakından Tanıyın',
       carouselTitle: 'Topluluktan Kareler',
       prevPhoto: 'Önceki fotoğraf',
       nextPhoto: 'Sonraki fotoğraf',
       resourcesEyebrow: 'Öğrenci Desteği',
       resourcesTitle: 'Öğrenci Rehberi ve Duyurular',
-      resourcesLead: 'Kulübe katılım, kültürlerarası etkileşim ve üniversite yaşamına uyum hakkında temel bilgiler.',
+      resourcesLead: 'Kulübe katılım, dil programımız ve üniversite yaşamına uyum hakkında temel bilgiler.',
       openGuide: 'Rehberi Aç',
       readNotice: 'Duyuruyu Oku',
       passEyebrow: 'comu-afro · Çanakkale',
       passTitle: 'ÇOMÜ AFRO Öğrenci Kulübü',
-      joinHeading: 'Çanakkale’de topluluğa katılmaya hazır mısınız?',
-      joinBody: 'Kulübün amaçlarını benimseyen ÇOMÜ öğrencilerine açıktır — üyelik sürecini ve kulüp organlarını inceleyin.',
+      joinHeading: 'Öğrenci topluluğumuza katılın',
+      joinBody: 'Kulübün amaçlarını benimseyen tüm ÇOMÜ öğrencilerine açıktır. Üyelik koşullarını ve kulüp organlarını inceleyin.',
       joinBtn: 'Üyelik Başvurusu',
       leadershipBtn: 'Kulüp Organları'
     },
@@ -85,25 +85,25 @@
       heroTag: 'النادي الطلابي للأفارقة بجامعة تشاناكالي 18 مارس (ÇOMÜ AFRO)',
       heroTitlePre: 'مرحباً بكم في ',
       heroTitleAccent: 'comu-afro',
-      heroLead: 'ثقافات متنوعة، ومستقبل مشترك — نحتفي بالتنوع الثقافي الإفريقي، ونعزز الصداقة والتضامن بين الطلاب، وندعم تطورهم في جامعة تشاناكالي 18 مارس، وأبوابنا مفتوحة لجميع طلاب الجامعة المؤهلين.',
+      heroLead: 'ثقافات متنوعة ومستقبل مشترك. تبادل ثقافي ودروس لغات أسبوعية وتواصل طلابي في جامعة تشاناكالي 18 مارس.',
       heroPrimary: 'أنشطتنا',
       heroSecondary: 'من نحن',
       heroChip: 'تشاناكالي · الحياة الطلابية',
       whoHeading: 'من نحن؟',
       whoHighlight: 'جامعة تشاناكالي 18 مارس',
-      whoBtn: 'اكتشف المزيد عنا',
+      whoBtn: 'تعرّف أكثر على نادينا',
       carouselTitle: 'لقطات طلابية',
       prevPhoto: 'الصورة السابقة',
       nextPhoto: 'الصورة التالية',
       resourcesEyebrow: 'دعم الطلاب',
       resourcesTitle: 'دليل الطالب والإعلانات',
-      resourcesLead: 'إرشادات حول الانضمام إلى النادي والتبادل الثقافي ودعم الاندماج الجامعي.',
+      resourcesLead: 'إرشادات حول الانضمام إلى النادي وبرنامج اللغات والاندماج الجامعي.',
       openGuide: 'فتح دليل الطالب',
       readNotice: 'قراءة الإعلان',
       passEyebrow: 'comu-afro · تشاناكالي',
       passTitle: 'النادي الطلابي ÇOMÜ AFRO',
-      joinHeading: 'هل أنت مستعد للانضمام إلينا في تشاناكالي؟',
-      joinBody: 'مفتوح لجميع طلاب جامعة تشاناكالي 18 مارس المؤهلين ممن يشاركوننا أهدافنا — استكشف العضوية وهيكل النادي.',
+      joinHeading: 'انضم إلى مجتمعنا الطلابي',
+      joinBody: 'العضوية مفتوحة لجميع طلاب جامعة تشاناكالي 18 مارس المؤهلين ممن يشاركوننا أهدافنا. تعرّف على العضوية وهيكل النادي.',
       joinBtn: 'قدّم طلب العضوية',
       leadershipBtn: 'هيكل النادي'
     },
@@ -111,27 +111,27 @@
       heroTag: 'Clube Estudantil ÇOMÜ AFRO · Çanakkale',
       heroTitlePre: 'Bem-vindo ao ',
       heroTitleAccent: 'comu-afro',
-      heroLead: 'Culturas diferentes, um futuro partilhado — celebrar a diversidade cultural de África, fortalecer a amizade e a solidariedade e apoiar o desenvolvimento estudantil na Universidade Çanakkale Onsekiz Mart.',
+      heroLead: 'Culturas diferentes, um futuro partilhado. Intercâmbio cultural, aulas semanais de línguas e vida académica na Universidade Çanakkale Onsekiz Mart.',
       heroPrimary: 'As nossas atividades',
       heroSecondary: 'Quem Somos',
       heroChip: 'Çanakkale · Vida Estudantil',
       whoHeading: 'Quem Somos?',
       whoHighlight: 'Universidade Çanakkale Onsekiz Mart',
-      whoBtn: 'Saber Mais Sobre Nós',
+      whoBtn: 'Saber Mais Sobre o Clube',
       carouselTitle: 'Momentos da Comunidade',
       prevPhoto: 'Fotografia anterior',
       nextPhoto: 'Fotografia seguinte',
       resourcesEyebrow: 'Apoio ao Estudante',
       resourcesTitle: 'Guia do Estudante e Avisos',
-      resourcesLead: 'Orientações sobre adesão ao clube, intercâmbio cultural e apoio à integração universitária.',
+      resourcesLead: 'Orientações sobre adesão ao clube, programa de línguas e integração universitária.',
       openGuide: 'Abrir Guia do Estudante',
       readNotice: 'Ler Aviso',
       passEyebrow: 'comu-afro · Çanakkale',
       passTitle: 'Clube Estudantil ÇOMÜ AFRO',
-      joinHeading: 'Pronto para se juntar a nós em Çanakkale?',
-      joinBody: 'Aberto a estudantes elegíveis da ÇOMÜ que partilhem os nossos objetivos — explore a adesão ou a estrutura do clube.',
+      joinHeading: 'Junte-se à nossa comunidade estudantil',
+      joinBody: 'Aberto a estudantes elegíveis da ÇOMÜ que partilhem os nossos objetivos. Consulte a adesão e os órgãos do clube.',
       joinBtn: 'Candidatar-me',
-      leadershipBtn: 'Estrutura do Clube'
+      leadershipBtn: 'Órgãos do Clube'
     }
   };
 
@@ -165,7 +165,7 @@
     ]);
 
     const heroPhoto = media.find((m) => m.id === settings.heroMediaId) || media[0];
-    const whoPhoto = media.find((m) => m.id === 'med-tanitim-03') || media[1] || media[0];
+    const whoPhoto = media.find((m) => m.id === 'med-futbol-01') || media.find((m) => m.id === 'med-tanitim-03') || media[0];
 
     // 1. Welcoming Hero Section
     host.append(
@@ -190,8 +190,9 @@
                 e('img', {
                   src: heroPhoto ? heroPhoto.src : 'assets/images/photos/tanitim-gunleri-01.webp',
                   alt: heroPhoto ? pick(heroPhoto.alt) : '',
-                  width: 1264,
-                  height: 848,
+                  width: 1600,
+                  height: 1066,
+                  style: heroPhoto?.pos ? 'object-position:' + heroPhoto.pos : null,
                   fetchpriority: 'high'
                 }),
                 heroPhoto ? pick(heroPhoto.caption) : c.heroChip,
@@ -210,8 +211,9 @@
         e('div', { className: 'container isa-who__grid' }, [
           e('figure', { className: 'double-frame' }, [
             S.zoomable(
-              D.thumbImg(whoPhoto ? whoPhoto.src : 'assets/images/photos/tanitim-gunleri-03.webp', {
+              D.thumbImg(whoPhoto ? whoPhoto.src : 'assets/images/photos/futbol-01.webp', {
                 alt: whoPhoto ? pick(whoPhoto.alt) : '',
+                focus: whoPhoto?.pos,
                 loading: 'lazy'
               }),
               whoPhoto ? pick(whoPhoto.caption) : c.whoHeading,
@@ -221,7 +223,7 @@
           e('div', {}, [
             e('h2', { className: 'isa-who__heading', text: c.whoHeading }),
             e('p', { className: 'isa-who__body' }, [
-              e('strong', { text: c.whoHighlight + ' — ' }),
+              e('strong', { text: c.whoHighlight + ' · ' }),
               pick(settings.shortDescription)
             ]),
             e('a', { href: 'about.html', className: 'btn btn--primary', text: c.whoBtn })
@@ -230,7 +232,7 @@
       ])
     );
 
-    // 3. Community Photography Horizontal Carousel (photos marked `featured` in data/albums.js)
+    // 3. Community Photography Horizontal Carousel
     const featured = media.filter((m) => m.featured);
     const carouselPhotos = featured.length ? featured : media.slice(0, 6);
     const track = e(
@@ -246,12 +248,17 @@
             onClick: () => S.openLightbox(carouselPhotos, idx, lang)
           },
           [
-            D.thumbImg(item.src, { alt: pick(item.alt), loading: 'lazy' }),
+            D.thumbImg(item.src, { alt: pick(item.alt), focus: item.pos, loading: 'lazy' }),
             e('div', { className: 'carousel-card__cap', text: pick(item.caption) })
           ]
         )
       )
     );
+
+    const scrollStep = (forward) => {
+      const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
+      track.scrollBy({ left: (forward ? 300 : -300) * dir, behavior: 'smooth' });
+    };
 
     host.append(
       e('section', { className: 'isa-carousel-sec' }, [
@@ -264,16 +271,19 @@
                 className: 'carousel-btn',
                 'aria-label': c.prevPhoto,
                 text: '←',
-                onClick: () => track.scrollBy({ left: -300, behavior: 'smooth' })
+                onClick: () => scrollStep(false)
               }),
               e('button', {
                 type: 'button',
                 className: 'carousel-btn',
                 'aria-label': c.nextPhoto,
                 text: '→',
-                onClick: () => track.scrollBy({ left: 300, behavior: 'smooth' })
+                onClick: () => scrollStep(true)
               }),
-              e('a', { href: 'gallery.html', className: 'action-link', style: 'margin-inline-start:0.5rem;', text: I.t('home.viewGallery', lang) + ' →' })
+              e('a', { href: 'gallery.html', className: 'action-link', style: 'margin-inline-start:0.5rem;' }, [
+                I.t('home.viewGallery', lang) + ' ',
+                D.arrow('→')
+              ])
             ])
           ]),
           track
@@ -281,12 +291,15 @@
       ])
     );
 
-    // 4. Activity areas and aims. Approved events appear on events.html.
+    // 4. Activity areas and aims.
     const club = await Data.getClub();
     if (club) {
       const sec = CB.activities(club, lang, { compact: true });
       const allLink = e('p', { className: 'club-more' }, [
-        e('a', { href: 'events.html#faaliyet-alanlari', className: 'btn btn--outline', text: c.heroPrimary + ' →' })
+        e('a', { href: 'events.html#faaliyet-alanlari', className: 'btn btn--outline' }, [
+          c.heroPrimary + ' ',
+          D.arrow('→')
+        ])
       ]);
       sec.querySelector('.container').appendChild(allLink);
       host.append(sec);
@@ -303,7 +316,7 @@
               e('div', {}, [
                 e('span', { className: 'eyebrow', text: c.resourcesEyebrow }),
                 e('h2', { style: 'font-family:var(--font-display);font-size:clamp(1.5rem,2.6vw,2rem);color:var(--color-violet);margin-block-start:0.25rem;', text: c.resourcesTitle }),
-                e('p', { style: 'color:var(--color-ink-muted);margin-block-start:0.25rem;', text: c.resourcesLead })
+                e('p', { className: 'muted-text', style: 'margin-block-start:0.25rem;', text: c.resourcesLead })
               ]),
               e('a', { href: 'student-guide.html', className: 'btn btn--outline btn--sm', text: c.openGuide })
             ]),
@@ -315,9 +328,9 @@
                   e('div', {}, [
                     e('span', { className: 'tag', style: 'margin-block-end:0.55rem;', text: pick(g.category) }),
                     e('h3', { text: pick(g.title) }),
-                    e('p', { style: 'margin-block-start:0.35rem;', text: pick(g.body).slice(0, 96) + '…' })
+                    e('p', { style: 'margin-block-start:0.35rem;', text: pick(g.summary) || D.truncateWords(pick(g.body), 100) })
                   ]),
-                  e('span', { className: 'action-link', text: c.openGuide + ' →' })
+                  e('span', { className: 'action-link' }, [c.openGuide + ' ', D.arrow('→')])
                 ])
               )
             ),
@@ -325,9 +338,12 @@
               ? e('div', { className: 'notice-strip' }, [
                   e('div', {}, [
                     e('strong', { style: 'color:var(--color-violet);margin-inline-end:0.5rem;', text: pick(notice.title) }),
-                    e('span', { style: 'font-size:0.9rem;color:var(--color-ink-muted);', text: pick(notice.summary) })
+                    e('span', { className: 'muted-text', style: 'font-size:0.9rem;', text: pick(notice.summary) })
                   ]),
-                  e('a', { href: 'announcement.html?slug=' + encodeURIComponent(notice.slug), className: 'action-link', text: c.readNotice + ' →' })
+                  e('a', { href: 'announcement.html?slug=' + encodeURIComponent(notice.slug), className: 'action-link' }, [
+                    c.readNotice + ' ',
+                    D.arrow('→')
+                  ])
                 ])
               : null
           ])
@@ -350,7 +366,7 @@
               passSvg,
               e('div', { style: 'display:flex;align-items:center;gap:0.65rem;' }, [
                 e('img', { src: 'assets/images/comu-afro-logo-128.webp', alt: '', width: 34, height: 34, style: 'object-fit:contain;border-radius:8px;' }),
-                e('span', { style: 'font-weight:700;font-size:1.1rem;', text: 'comu-afro' })
+                e('span', { dir: 'ltr', style: 'font-weight:700;font-size:1.1rem;', text: 'comu-afro' })
               ]),
               e('div', {}, [
                 e('div', { style: 'font-size:0.8rem;color:var(--color-lilac);', text: c.passEyebrow }),
@@ -359,8 +375,8 @@
             ]),
             e('div', {}, [
               e('h2', { style: 'font-family:var(--font-display);font-size:clamp(1.6rem,2.8vw,2.2rem);color:var(--color-violet);margin-block-end:0.65rem;', text: c.joinHeading }),
-              e('p', { style: 'color:var(--color-ink-muted);margin-block-end:1.35rem;max-inline-size:44ch;', text: c.joinBody }),
-              e('div', { style: 'display:flex;flex-wrap:wrap;gap:0.75rem;' }, [
+              e('p', { className: 'muted-text', style: 'margin-block-end:1.35rem;max-inline-size:44ch;', text: c.joinBody }),
+              e('div', { className: 'btn-row' }, [
                 e('a', { href: 'membership.html', className: 'btn btn--primary', text: c.joinBtn }),
                 e('a', { href: 'leadership.html', className: 'btn btn--outline', text: c.leadershipBtn })
               ])

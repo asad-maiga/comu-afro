@@ -46,15 +46,31 @@
    * photo if that copy does not exist. `data-full` keeps the full path.
    */
   function thumbImg(src, attrs = {}) {
+    const { focus, ...rest } = attrs;
     const isPhoto = /\/photos\/[^/]+$/.test(src || '');
+    const style = focus
+      ? `object-position:${focus};${rest.style ? ' ' + rest.style : ''}`
+      : rest.style;
     return el('img', {
-      ...attrs,
+      ...rest,
+      style,
       src: isPhoto ? src.replace('/photos/', '/photos/thumbs/') : src,
       'data-full': src,
       onError: isPhoto
         ? (ev) => { if (ev.target.getAttribute('src') !== src) ev.target.setAttribute('src', src); }
         : null
     });
+  }
+
+  function truncateWords(text, maxLen = 110) {
+    const str = String(text || '').trim();
+    if (str.length <= maxLen) return str;
+    const cut = str.slice(0, maxLen).replace(/\s+\S*$/, '').replace(/[,;:\-—]+$/, '');
+    return (cut || str.slice(0, maxLen)) + '…';
+  }
+
+  function arrow(glyph = '→') {
+    return el('span', { className: 'dir-arrow', 'aria-hidden': 'true', text: glyph });
   }
 
   function clear(node) {
@@ -150,6 +166,8 @@
   global.COMU_AFRO.DOM = {
     el,
     thumbImg,
+    truncateWords,
+    arrow,
     clear,
     getLang,
     setLang,

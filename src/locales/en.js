@@ -4,7 +4,7 @@
   global.COMU_AFRO.LOCALES = global.COMU_AFRO.LOCALES || {};
 
   global.COMU_AFRO.LOCALES.en = {
-    demoBannerBadge: 'ÇOMÜ AFRO STUDENT CLUB',
+    clubBadge: 'ÇOMÜ AFRO STUDENT CLUB',
     skipToContent: 'Skip to main content',
     nav: {
       privacy: 'Privacy',
@@ -32,17 +32,19 @@
       all: 'All',
       upcoming: 'Upcoming',
       past: 'Past',
-      searchPlaceholder: 'Search events by title or location...',
+      searchLabel: 'Search events',
+      searchPlaceholder: 'Search by title or place...',
       noResults: 'No published events match your current filter.',
-      registerHeading: 'Simulated Event Registration (Demo)',
+      registerHeading: 'Event Registration',
       albumLink: 'View related photo album',
       statusPast: 'Past Event',
       statusUpcoming: 'Upcoming'
     },
     gallery: {
-      title: 'Photo & Video Archive',
-      lead: 'Photos from our events: promotion days, language classes, trips, sports and more.',
+      title: 'Photo Gallery',
+      lead: 'Photos from our activities: promotion days, language classes, trips, sports and country presentations.',
       albumsHeading: 'Event Albums',
+      allPhotosHeading: 'All Photos',
       photosCount: 'photos',
       backToGallery: 'Back to Gallery',
       close: 'Close',
@@ -51,7 +53,7 @@
     },
     announcements: {
       title: 'News & Announcements',
-      lead: 'Official notices will appear here once approved. Unapproved events cannot be published as official club activities.',
+      lead: 'Official club notices and updates will be published here once approved.',
       pinned: 'Pinned',
       readMore: 'Read full notice'
     },
@@ -61,8 +63,8 @@
     },
     guide: {
       title: 'Student Guide',
-      lead: 'Key information on joining the club, meeting other students and settling into university life.',
-      placeholderNotice: 'Note: residence permit, health insurance and university registration procedures should be confirmed with the competent Turkish authorities and Çanakkale Onsekiz Mart University.'
+      lead: 'Key information on joining the club, our language programme and settling into university life.',
+      authoritiesNotice: 'Note: residence permit, health insurance and university registration procedures should be confirmed with the competent Turkish authorities and Çanakkale Onsekiz Mart University.'
     },
     membership: {
       title: 'Membership Application',
@@ -71,7 +73,7 @@
     },
     contact: {
       title: 'Contact & Institutional Info',
-      lead: 'The club operates within Çanakkale Onsekiz Mart University’s Department of Health, Culture and Sports. You can reach us by email or with the form below.'
+      lead: 'The club operates within Çanakkale Onsekiz Mart University’s Department of Health, Culture and Sports. You can reach us by email or through our official channels below.'
     },
     common: {
       date: 'Date',
@@ -83,6 +85,6 @@
       lead: 'We couldn’t find that page. The link may be out of date or the page may have moved.',
       backHome: 'Back to Home'
     },
-    announcementsEmpty: 'No verified announcements available.'
+    announcementsEmpty: 'No announcements have been published yet.'
   };
 })(window);

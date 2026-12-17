@@ -4,7 +4,7 @@
   global.COMU_AFRO.LOCALES = global.COMU_AFRO.LOCALES || {};
 
   global.COMU_AFRO.LOCALES.fr = {
-    demoBannerBadge: 'CLUB ÉTUDIANT ÇOMÜ AFRO',
+    clubBadge: 'CLUB ÉTUDIANT ÇOMÜ AFRO',
     skipToContent: 'Aller au contenu principal',
     nav: {
       privacy: 'Confidentialité',
@@ -32,17 +32,19 @@
       all: 'Tous',
       upcoming: 'À venir',
       past: 'Passés',
-      searchPlaceholder: 'Rechercher par titre ou lieu...',
+      searchLabel: 'Rechercher un événement',
+      searchPlaceholder: 'Titre ou lieu...',
       noResults: 'Aucun événement publié ne correspond à votre recherche.',
-      registerHeading: 'Inscription simulée à l’événement (Démo)',
+      registerHeading: 'Inscription à l’événement',
       albumLink: 'Voir l’album photo associé',
       statusPast: 'Passé',
       statusUpcoming: 'À venir'
     },
     gallery: {
-      title: 'Archives Photo et Vidéo',
-      lead: 'Photos de nos activités : journées de présentation, cours de langues, sorties, sport et plus encore.',
+      title: 'Galerie Photo',
+      lead: 'Photos de nos activités : journées de présentation, cours de langues, sorties, sport et présentations de pays.',
       albumsHeading: 'Albums d’événements',
+      allPhotosHeading: 'Toutes les photos',
       photosCount: 'photos',
       backToGallery: 'Retour à la galerie',
       close: 'Fermer',
@@ -51,18 +53,18 @@
     },
     announcements: {
       title: 'Actualités et Annonces',
-      lead: 'Les avis officiels apparaîtront ici après validation. Les activités non approuvées ne peuvent pas être publiées comme événements officiels.',
+      lead: 'Les avis officiels et actualités du club sont publiés ici après validation.',
       pinned: 'Épinglé',
       readMore: 'Lire l’annonce'
     },
     leadership: {
       title: 'Gouvernance et Organes du Club',
-      lead: 'L’organisation du club : son encadrement académique, son conseil exécutif et ses organes.'
+      lead: 'L’organisation du club : son conseiller académique, son Bureau exécutif et ses organes.'
     },
     guide: {
       title: 'Guide Étudiant',
-      lead: 'L’essentiel pour adhérer au club, rencontrer d’autres étudiants et s’intégrer à la vie universitaire.',
-      placeholderNotice: 'À noter : les démarches de titre de séjour, d’assurance santé et d’inscription universitaire doivent être confirmées auprès des autorités turques compétentes et de l’Université Çanakkale Onsekiz Mart.'
+      lead: 'L’essentiel pour adhérer au club, suivre notre programme linguistique et s’intégrer à la vie universitaire.',
+      authoritiesNotice: 'À noter : les démarches de titre de séjour, d’assurance santé et d’inscription universitaire doivent être confirmées auprès des autorités turques compétentes et de l’Université Çanakkale Onsekiz Mart.'
     },
     membership: {
       title: 'Demande d’adhésion',
@@ -71,7 +73,7 @@
     },
     contact: {
       title: 'Contact et Informations Institutionnelles',
-      lead: 'Le club relève de la Direction de la santé, de la culture et des sports de l’Université Çanakkale Onsekiz Mart. Vous pouvez nous écrire par e-mail ou via le formulaire ci-dessous.'
+      lead: 'Le club relève de la Direction de la santé, de la culture et des sports de l’Université Çanakkale Onsekiz Mart. Vous pouvez nous joindre par e-mail ou via nos canaux ci-dessous.'
     },
     common: {
       date: 'Date',
@@ -83,6 +85,6 @@
       lead: 'Cette page est introuvable. Le lien est peut-être ancien ou la page a été déplacée.',
       backHome: 'Retour à l’accueil'
     },
-    announcementsEmpty: 'Aucune annonce vérifiée.'
+    announcementsEmpty: 'Aucune annonce publiée pour le moment.'
   };
 })(window);

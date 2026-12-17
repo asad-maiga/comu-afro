@@ -15,7 +15,7 @@
     host.appendChild(
       e('section', { className: 'page-header' }, [
         e('div', { className: 'container' }, [
-          e('span', { className: 'eyebrow eyebrow--signal', text: I.t('demoBannerBadge', lang) }),
+          e('span', { className: 'eyebrow', text: I.t('clubBadge', lang) }),
           e('h1', { className: 'page-header__title', text: I.t('gallery.title', lang) }),
           e('p', { className: 'page-header__lead', text: I.t('gallery.lead', lang) })
         ])
@@ -25,18 +25,22 @@
     const albumCards = await Promise.all(
       albums.map(async (alb) => {
         const count = media.filter((m) => m.albumId === alb.id).length;
-        const cover = await S.resolveMediaUrl(alb.coverMediaId);
+        const coverMedia = await Data.getMediaById(alb.coverMediaId);
+        const cover = coverMedia?.src || 'assets/images/photos/tanitim-gunleri-01.webp';
         return e('article', { className: 'event-item-card', style: 'margin-block-end:var(--space-6);' }, [
-          D.thumbImg(cover, { alt: pick(alb.title), loading: 'lazy', width: 1200, height: 800 }),
+          D.thumbImg(cover, { alt: coverMedia ? pick(coverMedia.alt) : pick(alb.title), focus: coverMedia?.pos, loading: 'lazy' }),
           e('div', { className: 'event-item-card__body' }, [
             e('div', {}, [
-              e('span', { className: 'tag tag--forest', text: `${count} ${I.t('gallery.photosCount', lang)}` }),
+              e('span', { className: 'tag', text: `${count} ${I.t('gallery.photosCount', lang)}` }),
               e('h2', { style: 'font-family:var(--font-display);font-size:1.5rem;margin-block:0.65rem 0.4rem;' }, [
                 e('a', { href: 'album.html?id=' + encodeURIComponent(alb.id), text: pick(alb.title) })
               ]),
-              e('p', { style: 'color:var(--color-ink-muted);', text: pick(alb.description) })
+              e('p', { className: 'muted-text', text: pick(alb.description) })
             ]),
-            e('a', { href: 'album.html?id=' + encodeURIComponent(alb.id), className: 'action-link', text: I.t('common.readMore', lang) + ' →' })
+            e('a', { href: 'album.html?id=' + encodeURIComponent(alb.id), className: 'action-link' }, [
+              I.t('common.readMore', lang) + ' ',
+              D.arrow('→')
+            ])
           ])
         ]);
       })
@@ -45,8 +49,9 @@
     host.appendChild(
       e('section', { className: 'page-body' }, [
         e('div', { className: 'container' }, [
-          ...albumCards,
           e('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block:0 var(--space-4);', text: I.t('gallery.albumsHeading', lang) }),
+          ...albumCards,
+          e('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block:0 var(--space-4);', text: I.t('gallery.allPhotosHeading', lang) }),
           e(
             'div',
             { className: 'contact-sheet' },
@@ -59,7 +64,7 @@
                   onClick: () => S.openLightbox(media, idx, lang)
                 },
                 [
-                  D.thumbImg(item.src, { alt: pick(item.alt), loading: 'lazy' }),
+                  D.thumbImg(item.src, { alt: pick(item.alt), focus: item.pos, loading: 'lazy' }),
                   e('div', { className: 'contact-sheet__meta', text: pick(item.caption) })
                 ]
               )
@@ -70,7 +75,7 @@
     );
   }
 
-  async function renderAlbumDetail() {
+  async function renderAlbumDetail(_settings, helpers) {
     const host = document.getElementById('main-content');
     if (!host) return;
     D.clear(host);
@@ -83,6 +88,7 @@
     const album = (key ? await Data.getAlbumBySlugOrId(key) : null) || albums[0];
 
     if (!album) {
+      if (helpers) helpers.setPageTitle(I.t('gallery.title', lang));
       host.appendChild(
         e('section', { className: 'page-body' }, [
           e('div', { className: 'container--narrow' }, [
@@ -96,12 +102,20 @@
       return;
     }
 
+    if (helpers) {
+      helpers.setPageTitle(pick(album.title));
+      helpers.setMetaDescription(pick(album.description));
+    }
+
     const items = await Data.getMedia({ albumId: album.id });
 
     host.appendChild(
       e('section', { className: 'page-header' }, [
         e('div', { className: 'container' }, [
-          e('a', { href: 'gallery.html', className: 'action-link', style: 'margin-block-end:0.8rem;', text: '← ' + I.t('gallery.backToGallery', lang) }),
+          e('a', { href: 'gallery.html', className: 'action-link', style: 'margin-block-end:0.8rem;' }, [
+            D.arrow('←'),
+            ' ' + I.t('gallery.backToGallery', lang)
+          ]),
           e('h1', { className: 'page-header__title', text: pick(album.title) }),
           e('p', { className: 'page-header__lead', text: pick(album.description) })
         ])
@@ -123,7 +137,7 @@
                   onClick: () => S.openLightbox(items, idx, lang)
                 },
                 [
-                  D.thumbImg(item.src, { alt: pick(item.alt), loading: 'lazy' }),
+                  D.thumbImg(item.src, { alt: pick(item.alt), focus: item.pos, loading: 'lazy' }),
                   e('div', { className: 'contact-sheet__meta', text: pick(item.caption) })
                 ]
               )

@@ -4,7 +4,6 @@
 
   const state = { timeframe: 'all', category: 'all', query: '' };
 
-  // Event categories match the activity groups in data/club.js.
   const CATEGORY_LABELS = {
     culture: { en: 'Culture & Arts', fr: 'Culture & arts', tr: 'Kültür ve Sanat', ar: 'الثقافة والفنون', pt: 'Cultura e Artes' },
     academic: { en: 'Academic', fr: 'Académique', tr: 'Akademik', ar: 'أكاديمي', pt: 'Académico' },
@@ -21,7 +20,7 @@
     fr: (day) => 'Chaque ' + day,
     tr: (day) => 'Her ' + day,
     ar: (day) => 'كل يوم ' + day.replace(/^ال/, ''),
-    pt: (day) => 'Todas as semanas, ' + day
+    pt: (day) => (/^(sábado|domingo)$/i.test(day) ? 'Todos os ' + day + 's' : 'Todas as semanas, à ' + day)
   };
 
   /** Weekday name in the page language (0 = Sunday). 4 Jan 1970 was a Sunday. */
@@ -58,7 +57,7 @@
     host.appendChild(
       e('section', { className: 'page-header' }, [
         e('div', { className: 'container' }, [
-          e('span', { className: 'eyebrow eyebrow--signal', text: I.t('demoBannerBadge', lang) }),
+          e('span', { className: 'eyebrow', text: I.t('clubBadge', lang) }),
           e('h1', { className: 'page-header__title', text: I.t('events.title', lang) }),
           e('p', { className: 'page-header__lead', text: I.t('events.lead', lang) })
         ])
@@ -93,26 +92,30 @@
       }
 
       for (const ev of filtered) {
-        const cover = await S.resolveMediaUrl(ev.coverMediaId);
+        const media = await Data.getMediaById(ev.coverMediaId);
+        const cover = media?.src || 'assets/images/photos/tanitim-gunleri-01.webp';
         const statusText = statusLabel(ev, now, lang);
 
         resultsWrap.appendChild(
           e('article', { className: 'event-item-card' }, [
-            D.thumbImg(cover, { alt: pick(ev.title), loading: 'lazy' }),
+            D.thumbImg(cover, { alt: media ? pick(media.alt) : pick(ev.title), focus: media?.pos, loading: 'lazy' }),
             e('div', { className: 'event-item-card__body' }, [
               e('div', {}, [
-                e('div', { style: 'display:flex;flex-wrap:wrap;gap:0.4rem;margin-block-end:0.65rem;' }, [
-                  e('span', { className: 'tag tag--cobalt', text: categoryLabel(ev.category, lang) }),
+                e('div', { className: 'tag-row' }, [
+                  e('span', { className: 'tag', text: categoryLabel(ev.category, lang) }),
                   e('span', { className: 'tag', text: statusText })
                 ]),
-                e('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block-end:0.4rem;' }, [
+                e('h2', { className: 'card-title-lg' }, [
                   e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), text: pick(ev.title) })
                 ]),
-                e('p', { style: 'font-size:0.92rem;color:var(--color-ink-muted);', text: pick(ev.summary) })
+                e('p', { className: 'muted-text', style: 'font-size:0.92rem;', text: pick(ev.summary) })
               ]),
               e('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding-block-start:0.65rem;border-block-start:1px solid var(--color-border);' }, [
-                e('span', { style: 'font-family:var(--font-mono);font-size:0.78rem;color:var(--color-ink-muted);', text: [whenText(ev, lang), pick(ev.location)].filter(Boolean).join(' · ') }),
-                e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), className: 'action-link', text: I.t('common.readMore', lang) + ' →' })
+                e('span', { className: 'muted-text', style: 'font-family:var(--font-mono);font-size:0.78rem;', text: [whenText(ev, lang), pick(ev.location)].filter(Boolean).join(' · ') }),
+                e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), className: 'action-link' }, [
+                  I.t('common.readMore', lang) + ' ',
+                  D.arrow('→')
+                ])
               ])
             ])
           ])
@@ -157,11 +160,11 @@
     );
 
     const searchInput = e('input', {
+      id: 'events-search',
       type: 'search',
       className: 'input',
       placeholder: I.t('events.searchPlaceholder', lang),
       value: state.query,
-      'aria-label': I.t('events.searchPlaceholder', lang),
       onInput: (ev) => {
         state.query = ev.target.value;
         updateGrid();
@@ -195,15 +198,15 @@
             e('summary', { className: 'events-filter-toggle', text: filterLabelMap[lang] || filterLabelMap.en }),
             e('div', { className: 'events-filter-body' }, [
               e('div', { className: 'field' }, [
-                e('label', { text: I.t('events.searchPlaceholder', lang) }),
+                e('label', { for: 'events-search', text: I.t('events.searchLabel', lang) }),
                 searchInput
               ]),
               e('div', {}, [
-                e('span', { className: 'eyebrow', style: 'margin-block-end:0.45rem;', text: I.t('common.date', lang) }),
+                e('span', { className: 'eyebrow eyebrow-mb', text: I.t('common.date', lang) }),
                 timeframeBar
               ]),
               e('div', {}, [
-                e('span', { className: 'eyebrow', style: 'margin-block-end:0.45rem;', text: I.t('common.category', lang) }),
+                e('span', { className: 'eyebrow eyebrow-mb', text: I.t('common.category', lang) }),
                 catBar
               ])
             ])
@@ -217,7 +220,7 @@
     if (club) host.appendChild(CB.activities(club, lang));
   }
 
-  async function renderEventDetail(settings) {
+  async function renderEventDetail(settings, helpers) {
     const host = document.getElementById('main-content');
     if (!host) return;
     D.clear(host);
@@ -229,6 +232,7 @@
     const ev = await Data.getEventBySlugOrId(key);
 
     if (!ev) {
+      if (helpers) helpers.setPageTitle(I.t('events.title', lang));
       host.appendChild(
         e('section', { className: 'page-body' }, [
           e('div', { className: 'container--narrow' }, [
@@ -242,35 +246,55 @@
       return;
     }
 
-    const cover = await S.resolveMediaUrl(ev.coverMediaId);
-    const live = F.isEnabled();
+    if (helpers) {
+      helpers.setPageTitle(pick(ev.title));
+      helpers.setMetaDescription(pick(ev.summary));
+    }
+
+    const media = await Data.getMediaById(ev.coverMediaId);
+    const cover = media?.src || 'assets/images/photos/tanitim-gunleri-01.webp';
+    const avail = F.getAvailability();
     const statusBox = F.statusBox();
 
-    const regForm = e('form', { className: 'panel', style: 'display:flex;flex-direction:column;gap:0.9rem;' }, [
-      live ? null : e('span', { className: 'tag tag--cobalt', text: I.t('demoBannerBadge', lang) }),
-      e('h2', { style: 'font-family:var(--font-display);font-size:1.25rem;', text: I.t('events.registerHeading', lang) }),
-      e('p', { style: 'font-size:0.86rem;color:var(--color-ink-muted);', text: live ? F.s('registerNote', lang) : F.s('demoNote', lang) }),
-      F.field({ id: 'reg-name', name: 'name', label: F.s('fullName', lang), required: true, autocomplete: 'name', lang }),
-      F.field({ id: 'reg-email', name: 'email', type: 'email', label: F.s('email', lang), required: true, autocomplete: 'email', lang }),
-      F.consentField('reg-consent', lang),
-      F.honeypot(),
-      e('button', { type: 'submit', className: 'btn btn--primary', text: F.s('registerSubmit', lang) }),
-      statusBox
-    ]);
-    F.attach(regForm, {
-      formName: 'event-registration',
-      subject: 'ÇOMÜ AFRO — Event registration: ' + D.pickLocalized(ev.title, 'en'),
-      successKey: 'registerSuccess',
-      status: statusBox,
-      extra: { event_id: ev.id, event_title: D.pickLocalized(ev.title, 'en'), event_date: ev.startDate || '' }
-    });
+    let regPanel;
+    if (avail.enabled) {
+      regPanel = e('form', { className: 'panel stack-sm' }, [
+        e('h2', { style: 'font-family:var(--font-display);font-size:1.25rem;', text: I.t('events.registerHeading', lang) }),
+        e('p', { className: 'muted-text', style: 'font-size:0.86rem;', text: F.s('registerNote', lang) }),
+        F.field({ id: 'reg-name', name: 'name', label: F.s('fullName', lang), required: true, autocomplete: 'name', lang }),
+        F.field({ id: 'reg-email', name: 'email', type: 'email', label: F.s('email', lang), required: true, autocomplete: 'email', lang }),
+        F.consentField('reg-consent', lang),
+        F.honeypot(),
+        e('button', { type: 'submit', className: 'btn btn--primary', text: F.s('registerSubmit', lang) }),
+        statusBox
+      ]);
+      F.attach(regPanel, {
+        formName: 'event-registration',
+        subject: 'ÇOMÜ AFRO — Event registration: ' + D.pickLocalized(ev.title, 'en'),
+        successKey: 'registerSuccess',
+        status: statusBox,
+        extra: { event_id: ev.id, event_title: D.pickLocalized(ev.title, 'en'), event_date: ev.startDate || '' }
+      });
+    } else {
+      regPanel = F.alternativePanel({
+        kind: 'event',
+        contact: settings.contact,
+        lang,
+        customHeading: I.t('events.registerHeading', lang),
+        customSubject: 'ÇOMÜ AFRO — ' + D.pickLocalized(ev.title, lang),
+        extraNote: [whenText(ev, lang), pick(ev.location)].filter(Boolean).join(' · ')
+      });
+    }
 
     host.appendChild(
       e('section', { className: 'hero-stage' }, [
         e('div', { className: 'container hero-split' }, [
           e('div', {}, [
-            e('a', { href: 'events.html', className: 'action-link', style: 'margin-block-end:1rem;', text: '← ' + I.t('events.title', lang) }),
-            e('div', { style: 'margin-block-end:0.6rem;' }, [e('span', { className: 'tag tag--cobalt', text: categoryLabel(ev.category, lang) })]),
+            e('a', { href: 'events.html', className: 'action-link', style: 'margin-block-end:1rem;' }, [
+              D.arrow('←'),
+              ' ' + I.t('events.title', lang)
+            ]),
+            e('div', { style: 'margin-block-end:0.6rem;' }, [e('span', { className: 'tag', text: categoryLabel(ev.category, lang) })]),
             e('h1', { className: 'page-header__title', text: pick(ev.title) }),
             e('p', { className: 'page-header__lead', text: [whenText(ev, lang), pick(ev.location)].filter(Boolean).join(' · ') }),
             ev.recurrence && ev.startDate
@@ -278,7 +302,11 @@
               : null
           ]),
           e('div', { className: 'hero-media' }, [
-            e('img', { src: cover, alt: pick(ev.title) })
+            e('img', {
+              src: cover,
+              alt: media ? pick(media.alt) : pick(ev.title),
+              style: media?.pos ? 'object-position:' + media.pos : null
+            })
           ])
         ])
       ])
@@ -291,10 +319,13 @@
             e('p', { style: 'font-weight:600;', text: pick(ev.summary) }),
             e('p', { text: pick(ev.description) }),
             ev.albumId
-              ? e('a', { href: 'album.html?id=' + encodeURIComponent(ev.albumId), className: 'action-link', text: I.t('events.albumLink', lang) + ' →' })
+              ? e('a', { href: 'album.html?id=' + encodeURIComponent(ev.albumId), className: 'action-link' }, [
+                  I.t('events.albumLink', lang) + ' ',
+                  D.arrow('→')
+                ])
               : null
           ]),
-          settings.modules?.eventRegistration !== false && ev.allowRegistration ? regForm : null
+          settings.modules?.eventRegistration !== false && ev.allowRegistration ? regPanel : null
         ])
       ])
     );
