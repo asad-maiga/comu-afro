@@ -51,7 +51,7 @@
           ar: 'جامعة تشاناكالي 18 مارس · دائرة الصحة والثقافة والرياضة · تشاناكالي، تركيا',
           pt: 'Universidade Çanakkale Onsekiz Mart · Departamento de Saúde, Cultura e Desporto · Çanakkale, Turquia'
         },
-        instagram: '',
+        instagram: 'afrocomu',
         whatsapp: '',
         facebook: ''
       },
