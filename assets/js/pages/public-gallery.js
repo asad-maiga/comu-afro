@@ -27,7 +27,7 @@
         const count = media.filter((m) => m.albumId === alb.id).length;
         const cover = await S.resolveMediaUrl(alb.coverMediaId);
         return e('article', { className: 'event-item-card', style: 'margin-block-end:var(--space-6);' }, [
-          e('img', { src: cover, alt: pick(alb.title), loading: 'lazy' }),
+          e('img', { src: cover, alt: pick(alb.title), loading: 'lazy', width: 1200, height: 800 }),
           e('div', { className: 'event-item-card__body' }, [
             e('div', {}, [
               e('span', { className: 'tag tag--forest', text: `${count} ${I.t('gallery.photosCount', lang)}` }),

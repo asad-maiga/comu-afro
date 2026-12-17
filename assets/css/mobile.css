@@ -387,3 +387,102 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   CROSS-DEVICE UX PASS (applies at every width)
+   ========================================================================== */
+
+/* The header host is a plain wrapper exactly as tall as the header, which kept
+   position:sticky from ever sticking. Let the header participate in <body>. */
+#site-header-host {
+  display: contents;
+}
+
+/* In-page links (#faaliyet-alanlari, #amaclar…) land below the sticky header. */
+html {
+  scroll-padding-block-start: 5rem;
+}
+
+/* iOS Safari zooms the page when a control under 16px gets focus. */
+@media (max-width: 979px), (pointer: coarse) {
+  .mobile-header-lang,
+  .footer-lang-select {
+    font-size: 16px;
+  }
+}
+
+/* Touch screens (phones, tablets, iPad landscape with the desktop menu):
+   every control gets a ~44px hit area. */
+@media (pointer: coarse) {
+  .brand-mark,
+  .site-nav a,
+  .nav-group summary,
+  .btn,
+  .header-join,
+  .lang-switch__btn,
+  .mobile-header-lang,
+  .footer-lang-select {
+    min-block-size: 44px;
+  }
+
+  .site-header .site-nav > a,
+  .nav-group summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .action-link {
+    min-block-size: 44px;
+  }
+
+  .site-footer__cols a {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-block: 0;
+  }
+
+  .site-footer__cols .contact-icons--compact a {
+    min-block-size: 0;
+  }
+
+  .site-footer__bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: 0.5rem;
+  }
+
+  .site-nav .nav-dropdown a {
+    display: flex;
+    justify-content: flex-start;
+  }
+}
+
+/* Phones held sideways: a slimmer sticky header leaves room for content. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-header__bar {
+    min-block-size: 54px;
+    padding-block: 0.35rem;
+  }
+
+  html {
+    scroll-padding-block-start: 4.25rem;
+  }
+}
+
+/* Drawer language picker: tidy 3-column grid instead of a wrapping pill */
+.mobile-drawer__foot .lang-switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  align-self: stretch;
+  border-radius: var(--radius-md, 14px);
+  padding: 0.3rem;
+}
+
+.mobile-drawer__foot .lang-switch__btn {
+  border-radius: calc(var(--radius-md, 14px) - 4px);
+  text-align: center;
+}

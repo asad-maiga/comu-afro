@@ -104,7 +104,9 @@
     stage.addEventListener('touchstart', (ev) => { touchStartX = ev.changedTouches[0].clientX; }, { passive: true });
     stage.addEventListener('touchend', (ev) => {
       const dx = ev.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 45) showAt(dx < 0 ? idx + 1 : idx - 1);
+      if (Math.abs(dx) <= 45) return;
+      const forward = document.documentElement.dir === 'rtl' ? dx > 0 : dx < 0;
+      showAt(forward ? idx + 1 : idx - 1);
     }, { passive: true });
 
     dialog.appendChild(
@@ -143,8 +145,9 @@
     );
 
     dialog.addEventListener('keydown', (ev) => {
-      if (ev.key === 'ArrowLeft') showAt(idx - 1);
-      if (ev.key === 'ArrowRight') showAt(idx + 1);
+      const rtl = document.documentElement.dir === 'rtl';
+      if (ev.key === 'ArrowLeft') showAt(rtl ? idx + 1 : idx - 1);
+      if (ev.key === 'ArrowRight') showAt(rtl ? idx - 1 : idx + 1);
     });
     dialog.addEventListener('close', () => {
       dialog.returnValue = '';
