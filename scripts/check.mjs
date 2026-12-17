@@ -122,6 +122,16 @@ for (const [file, code] of Object.entries(srcJsMap)) {
   }
 }
 
+// Web app manifest: valid JSON and every icon it lists exists.
+try {
+  const manifest = JSON.parse(readFileSync(join(src, 'manifest.webmanifest'), 'utf8'));
+  for (const icon of manifest.icons || []) {
+    if (!existsSync(join(src, icon.src))) fail(`missing manifest icon: ${icon.src}`);
+  }
+} catch (err) {
+  fail(`manifest.webmanifest: ${err.message}`);
+}
+
 const photoDir = join(src, 'assets', 'images', 'photos');
 const dataText = readdirSync(join(src, 'data')).map((f) => readFileSync(join(src, 'data', f), 'utf8')).join('\n');
 const photos = [...new Set([...dataText.matchAll(/['"]([\w-]+\.webp)['"]/g)].map((m) => m[1]))];

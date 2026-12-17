@@ -76,7 +76,7 @@ comu-afro/
 │   │   │   ├── components/   header and footer, contact icons, club sections
 │   │   │   └── pages/        page controllers
 │   │   ├── images/           logo, photos, social preview image
-│   │   ├── icons/            favicons
+│   │   ├── icons/            favicons and home screen icons
 │   │   └── fonts/            Arabic font (self-hosted)
 │   ├── data/                 ← site content: events, announcements, leadership, gallery …
 │   └── locales/              interface text (tr, en, fr, ar, pt)

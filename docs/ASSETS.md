@@ -9,6 +9,8 @@ Where every file in `src/assets/images/` and `src/assets/icons/` comes from and 
 | `images/og-image.jpg` | JPG, 1200×630 | Made from the logo | Link previews (WhatsApp, Instagram, X …) |
 | `icons/favicon-64.png` | PNG, 64×64 | Made from the logo | Browser tab icon |
 | `icons/apple-touch-icon.png` | PNG, 180×180 | Made from the logo | iPhone/iPad home screen icon |
+| `icons/icon-192.png`, `icons/icon-512.png` | PNG, 192×192 and 512×512 | Made from the logo | Android home screen icon (listed in `manifest.webmanifest`) |
+| `icons/icon-maskable-512.png` | PNG, 512×512 | Logo at 78 % on its light background | Android icon that the phone may crop to a circle or rounded square |
 | `images/photos/tanitim-gunleri-01…05.webp` | WebP | The club's real photos — Club Promotion Days (`-05`: the ÇOMÜ Rector visiting the stand) | Home page (hero, "Who we are", carousel), Culture card, gallery |
 | `images/photos/dil-dersleri-01…06.webp` | WebP | Real — Language Classes and Speaking Club | Academic card, home carousel, gallery |
 | `images/photos/doga-gezisi-01…03.webp` | WebP | Real — Nature Trip and Picnic | Community card, gallery |
@@ -24,5 +26,5 @@ Where every file in `src/assets/images/` and `src/assets/icons/` comes from and 
 - Photos go in `images/photos/` as **WebP**, long edge at most 1600 px, preferably under 300 KB.
 - Each photo has an 800 px copy with the same name in `images/photos/thumbs/`, used wherever the photo is shown small (cards, carousel, album grid). The full photo is used for the home page hero, event pages and the photo viewer.
 - File names are lowercase, without Turkish characters, with hyphens between words: `afrika-gunleri-2027-01.webp`.
-- If the logo changes, `comu-afro-logo-128.webp`, `og-image.jpg`, `favicon-64.png` and `apple-touch-icon.png` must be regenerated.
+- If the logo changes, `comu-afro-logo-128.webp`, `og-image.jpg`, `favicon-64.png`, `apple-touch-icon.png` and the three `icon-*.png` files must be regenerated.
 - No photos are used for the executive board (club decision).

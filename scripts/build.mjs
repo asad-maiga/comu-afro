@@ -54,6 +54,8 @@ for (const dir of ['assets', 'data', 'locales']) {
     filter: (src) => !src.endsWith('.md')
   });
 }
+// Web app manifest: name and icons used when the site is added to a phone's home screen.
+cpSync(join(root, 'manifest.webmanifest'), join(out, 'manifest.webmanifest'));
 
 // Content Security Policy for the published pages. GitHub Pages cannot send
 // headers, so it goes in a <meta> tag right after <meta charset>. Scripts may
