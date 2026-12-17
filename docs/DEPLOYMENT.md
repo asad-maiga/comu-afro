@@ -67,7 +67,7 @@ To use a separate domain for the club (e.g. `comuafro.org`):
 - [x] Founding date, advisor, executive board, contact channels
 - [x] Approval to use the logo with the ÇOMÜ emblem
 - [x] Form service connected
-- [ ] Confirm that a test message sent from a form reaches the club email
+- [x] Confirm that a test message sent from a form reaches the club email (17 December 2026)
 - [x] Privacy policy and information notice (KVKK)
 - [ ] Review of the privacy text by the Department of Health, Culture and Sports / the ÇOMÜ KVKK office
 - [ ] Settle the KVKK Art. 9 basis for transferring form data abroad
