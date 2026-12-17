@@ -4,8 +4,8 @@
  *
  *   node scripts/build.mjs --base-url https://<user>.github.io/<repo>/ [--out _site]
  *
- * - copies only the public site (HTML, assets, data, locales) into the output folder,
- *   so docs, scripts and .verification never get published
+ * - copies the public site from src/ (HTML, assets, data, locales) into the output folder;
+ *   docs, scripts and repo files live outside src/ and are never published
  * - replaces the ?v= cache-busting token with a fresh version (commit SHA or timestamp)
  * - adds canonical / Open Graph URLs, sitemap.xml, robots.txt and .nojekyll
  */
@@ -18,8 +18,9 @@ const opt = (name, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 
-const root = resolve(import.meta.dirname, '..');
-const out = resolve(root, opt('--out', '_site'));
+const repo = resolve(import.meta.dirname, '..');
+const root = join(repo, 'src');
+const out = resolve(repo, opt('--out', '_site'));
 let baseUrl = opt('--base-url', process.env.SITE_URL || 'http://localhost:8080/');
 if (!baseUrl.endsWith('/')) baseUrl += '/';
 const basePath = new URL(baseUrl).pathname;

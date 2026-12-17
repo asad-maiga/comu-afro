@@ -1,0 +1,16 @@
+{
+  "name": "comu-afro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ÇOMÜ AFRO Öğrenci Kulübü web sitesi — statik, çok dilli, GitHub Pages üzerinde ücretsiz yayınlanır.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "python -m http.server 8080 --directory src",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs --base-url http://localhost:8081/ && python scripts/serve_pages.py 8081 _site",
+    "check": "node scripts/check.mjs"
+  }
+}

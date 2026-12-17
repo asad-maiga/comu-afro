@@ -1,74 +1,76 @@
-# Yayına Alma Rehberi (GitHub Pages — ücretsiz)
+# Yayına Alma (GitHub Pages — ücretsiz)
 
-Site tamamen statiktir; sunucu, veritabanı veya ücretli hosting gerekmez.
+Site tamamen statiktir; sunucu, veritabanı veya ücretli barındırma gerekmez.
 
-## 1. GitHub'a yükleme (bir kez)
+| | |
+| --- | --- |
+| **Depo** | [github.com/asad-maiga/comu-afro](https://github.com/asad-maiga/comu-afro) (herkese açık) |
+| **Canlı adres** | http://asadmaiga.me/comu-afro/ |
+| **İş akışı** | [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) |
+| **Form servisi** | Formspree, adres [`src/assets/js/core/config.js`](../src/assets/js/core/config.js) içinde |
 
-1. GitHub'da yeni bir depo oluşturun (örn. `comu-afro`). Herkese açık (public) depo, ücretsiz hesapta Pages için gereklidir.
-2. Bu klasörü depoya gönderin:
+## Nasıl çalışır?
+
+`main` dalına her gönderimde GitHub Actions şunları yapar:
+
+```text
+checkout → Node 22 → scripts/check.mjs → scripts/build.mjs → _site/ → GitHub Pages
+```
+
+Kontrol başarısız olursa yayın yapılmaz ve canlı site son başarılı hâlinde kalır. Durumu depodaki **Actions** sekmesinden izleyebilirsiniz; yayın genelde 1–2 dakika sürer.
+
+## İlk kurulum (yeni bir depoya taşınırsa)
+
+1. GitHub'da herkese açık bir depo oluşturun ve kodu gönderin:
    ```bash
-   git add .
-   git commit -m "İlk sürüm"
    git remote add origin https://github.com/<kullanici>/comu-afro.git
    git push -u origin main
    ```
-3. GitHub'da **Settings → Pages → Build and deployment → Source: GitHub Actions** seçin.
-4. **Actions** sekmesinde "Deploy to GitHub Pages" iş akışının yeşil olmasını bekleyin. Site şu adreste açılır:
-   `https://<kullanici>.github.io/comu-afro/`
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions** seçin.
+3. **Actions** sekmesinde "Deploy to GitHub Pages" iş akışının yeşil olmasını bekleyin.
+   Site `https://<kullanici>.github.io/comu-afro/` adresinde açılır.
 
-Bundan sonra `main` dalına yapılan her push siteyi otomatik günceller (1–2 dakika).
+## Formlar (Formspree)
 
-## 2. Formları çalıştırma (ücretsiz)
+Üyelik, iletişim ve etkinlik kaydı formları [Formspree](https://formspree.io) üzerinden e-postaya iletilir. Ücretsiz plan ayda sınırlı sayıda gönderim kabul eder.
 
-Formlar (üyelik, iletişim, etkinlik kaydı) bir form servisi bağlanana kadar **demo modundadır**: hiçbir veri gönderilmez ve formda bunu söyleyen bir uyarı görünür.
+1. Formspree'de hesap açın, **+ New Form** ile bir form oluşturun ve bildirimin gideceği e-postayı (kulüp adresi) seçin.
+2. Formspree'nin gönderdiği **doğrulama e-postasındaki bağlantıya tıklayın**. Doğrulanmamış adrese hiçbir gönderim iletilmez.
+3. Formun adresini (`https://formspree.io/f/xxxxxxxx`) `config.js` içine yazın:
+   ```js
+   forms: Object.freeze({
+     endpoint: 'https://formspree.io/f/xxxxxxxx',
+     accessKey: ''
+   })
+   ```
+4. Siteden bir deneme mesajı gönderin; Formspree panelindeki **Submissions** listesinde ve e-posta kutusunda (gerekirse **Spam** klasöründe) görünmelidir.
 
-İki ücretsiz seçenek var; birini seçin:
+Bu adres tasarım gereği herkese açıktır ve depoya yazılması güvenlidir. Her gönderiye formun türü (`membership`, `contact`, `event-registration`) ve ziyaretçinin dili eklenir. Görünmeyen bir tuzak alanı (`_gotcha`) basit spam botlarını engeller; gerekirse Formspree panelinden ek koruma açılabilir.
 
-| Servis | Ücretsiz limit | Ne yapılır |
-| --- | --- | --- |
-| **Web3Forms** (önerilen) | Ayda 250 gönderim, kayıt gerekmez | [web3forms.com](https://web3forms.com) adresinde kulüp e-postasını girin, gelen **Access Key**'i alın. |
-| **Formspree** | Ayda 50 gönderim | [formspree.io](https://formspree.io) hesabı açın, yeni form oluşturun, `https://formspree.io/f/xxxxxxx` adresini alın. |
+`endpoint` boş bırakılırsa formlar **gönderim yapmaz** ve ziyaretçiye bunu açıkça söyler.
 
-Ardından [assets/js/core/config.js](../assets/js/core/config.js) dosyasında:
+**Mesaj gelmiyorsa:** Formspree → form → **Submissions** (ve **Spam**) bölümüne bakın. Gönderi oradaysa sorun e-posta tarafındadır: hedef adresin doğrulandığını ve gelen kutusunun spam klasörünü kontrol edin. Orada da yoksa tarayıcı konsolundaki hatayı inceleyin.
 
-```js
-forms: Object.freeze({
-  endpoint: 'https://api.web3forms.com/submit',   // veya 'https://formspree.io/f/xxxxxxx'
-  accessKey: 'web3forms-access-key'               // yalnızca Web3Forms için
-})
-```
+## Özel alan adı
 
-Kaydedip push edin. Bu değerler herkese açık olacak şekilde tasarlanmıştır, depoya yazılması güvenlidir.
+Site şu an kullanıcı sayfasının alan adı (`asadmaiga.me`) altında yayınlanıyor; bu ayar depoda değil, kullanıcı sayfası deposundadır.
 
-Formlar bağlandığında site otomatik olarak:
-- "Demo" uyarılarını kaldırır,
-- gizlilik sayfasında form verilerinin nasıl işlendiğini (KVKK) anlatan metni gösterir,
-- her gönderide hangi formdan geldiğini (`form: membership | contact | event-registration`) ve ziyaretçinin dilini e-postaya ekler.
+Kulübe ait ayrı bir alan adı (ör. `comuafro.org`) kullanılacaksa:
 
-Spam koruması: görünmeyen bir tuzak alanı (honeypot) vardır. Formspree/Web3Forms panelinden ek olarak reCAPTCHA/hCaptcha açılabilir.
+1. `src/CNAME` dosyası oluşturup içine yalnızca alan adını yazın (derleme bunu `_site/`'a kopyalar).
+2. Alan adı sağlayıcısında GitHub Pages DNS kayıtlarını ekleyin ([GitHub belgesi](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)).
+3. **Settings → Pages** altında alan adını girin, DNS doğrulandıktan sonra **Enforce HTTPS** kutusunu işaretleyin.
 
-## 3. Özel alan adı (isteğe bağlı)
+> **HTTPS:** Canlı adres şu an `http://` ile açılıyor. Kullanıcı sayfası deposunda **Settings → Pages → Enforce HTTPS** işaretlenmelidir; formlar ve tarayıcı uyarıları açısından önemlidir.
 
-Örn. `comuafro.org`:
-1. Kök dizine `CNAME` adında bir dosya ekleyin, içine sadece alan adını yazın.
-2. Alan adı sağlayıcınızda GitHub Pages DNS kayıtlarını ekleyin ([GitHub belgesi](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)).
-3. **Settings → Pages** altında alan adını girin ve **Enforce HTTPS**'i işaretleyin.
+## Yayından önce kontrol listesi
 
-## 4. İçerik güncelleme
-
-İçerik `data/demo/*.js` dosyalarındadır (etkinlikler, duyurular, yönetim, galeri). GitHub web arayüzünde dosyayı açıp kalem simgesiyle düzenleyip "Commit" etmek yeterli; site otomatik güncellenir. Arayüz metinleri `locales/*.js` içindedir.
-
-Push etmeden önce yerelde denemek için:
-
-```bash
-node scripts/build.mjs --base-url http://localhost:8081/
-python scripts/serve_pages.py 8081 _site
-```
-
-## 5. Yayından önce kontrol listesi
-
-- [ ] Kulüp başkanından: kuruluş tarihi, yönetim kadrosu, iletişim kanalları (`data/demo/settings.js`, `leadership.js`)
-- [x] ÇOMÜ amblemli logonun herkese açık kullanımı için izin (teyit edildi)
-- [ ] Temsili (yapay zekâ ile üretilmiş) görsellerin gerçek, izinli fotoğraflarla değiştirilmesi
-- [ ] Gerçek etkinlik ve duyurular (şu an örnek/önerilen içerik)
-- [ ] Form servisinin bağlanması ve bir deneme gönderimi
+- [x] Kuruluş tarihi, danışman, yönetim kurulu, iletişim kanalları
+- [x] ÇOMÜ amblemli logonun kullanım onayı
+- [x] Form servisinin bağlanması
+- [ ] Formdan gönderilen deneme mesajının kulüp e-postasına ulaştığının doğrulanması
+- [ ] Denetleme Kurulu üyeleri
+- [ ] Onaylı etkinlik ve duyurular
+- [ ] Temsili görsellerin gerçek, izinli fotoğraflarla değiştirilmesi
+- [ ] `https://` zorunlu hâle getirilmesi
+- [ ] `npm run check` temiz ve [cihaz test listesi](DEVELOPMENT.md#yayından-önce-elle-test-listesi) tamam

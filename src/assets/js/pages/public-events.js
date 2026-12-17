@@ -1,0 +1,280 @@
+(function (global) {
+  'use strict';
+  const { DOM: D, I18n: I, DataService: Data, PublicShell: S, FormService: F, ClubBlocks: CB } = global.COMU_AFRO;
+
+  const state = { timeframe: 'all', category: 'all', query: '' };
+
+  // Event categories match the activity groups in data/club.js.
+  const CATEGORY_LABELS = {
+    culture: { en: 'Culture & Arts', fr: 'Culture & arts', tr: 'Kültür ve Sanat', ar: 'الثقافة والفنون', pt: 'Cultura e Artes' },
+    academic: { en: 'Academic', fr: 'Académique', tr: 'Akademik', ar: 'أكاديمي', pt: 'Académico' },
+    community: { en: 'Welcome & Integration', fr: 'Accueil & intégration', tr: 'Tanışma ve Uyum', ar: 'التعارف والاندماج', pt: 'Acolhimento e Integração' },
+    career: { en: 'Career & Projects', fr: 'Carrière & projets', tr: 'Kariyer ve Proje', ar: 'المسار المهني والمشاريع', pt: 'Carreira e Projetos' },
+    social: { en: 'Volunteering & Sports', fr: 'Bénévolat & sport', tr: 'Gönüllülük ve Spor', ar: 'التطوع والرياضة', pt: 'Voluntariado e Desporto' }
+  };
+  const categoryLabel = (cat, lang) => (CATEGORY_LABELS[cat] ? D.pickLocalized(CATEGORY_LABELS[cat], lang) : cat);
+
+  async function renderEventsList() {
+    const host = document.getElementById('main-content');
+    if (!host) return;
+    D.clear(host);
+
+    const lang = D.getLang();
+    const pick = (o) => D.pickLocalized(o, lang);
+    const e = D.el;
+    const allEvents = await Data.getEvents();
+    const now = new Date();
+    const categories = ['all', ...Array.from(new Set(allEvents.map((ev) => ev.category)))];
+
+    host.appendChild(
+      e('section', { className: 'page-header' }, [
+        e('div', { className: 'container' }, [
+          e('span', { className: 'eyebrow eyebrow--signal', text: I.t('demoBannerBadge', lang) }),
+          e('h1', { className: 'page-header__title', text: I.t('events.title', lang) }),
+          e('p', { className: 'page-header__lead', text: I.t('events.lead', lang) })
+        ])
+      ])
+    );
+
+    const resultsWrap = e('div', { id: 'events-results-grid' });
+
+    async function updateGrid() {
+      D.clear(resultsWrap);
+      const q = state.query.trim().toLowerCase();
+      const filtered = allEvents.filter((ev) => {
+        const isUpcoming = new Date(ev.startDate) >= now;
+        if (state.timeframe === 'upcoming' && !isUpcoming) return false;
+        if (state.timeframe === 'past' && isUpcoming) return false;
+        if (state.category !== 'all' && ev.category !== state.category) return false;
+        if (q) {
+          const hay = [pick(ev.title), pick(ev.summary), pick(ev.location), categoryLabel(ev.category, lang)].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        resultsWrap.appendChild(
+          e('div', { className: 'empty-state' }, [
+            e('h3', { text: I.t('events.noResults', lang) }),
+            e('p', { text: I.t('events.lead', lang) })
+          ])
+        );
+        return;
+      }
+
+      for (const ev of filtered) {
+        const cover = await S.resolveMediaUrl(ev.coverMediaId);
+        const isUpcoming = new Date(ev.startDate) >= now;
+        const statusText = isUpcoming ? I.t('events.statusUpcoming', lang) : I.t('events.statusPast', lang);
+
+        resultsWrap.appendChild(
+          e('article', { className: 'event-item-card' }, [
+            e('img', { src: cover, alt: pick(ev.title), loading: 'lazy' }),
+            e('div', { className: 'event-item-card__body' }, [
+              e('div', {}, [
+                e('div', { style: 'display:flex;flex-wrap:wrap;gap:0.4rem;margin-block-end:0.65rem;' }, [
+                  e('span', { className: 'tag tag--cobalt', text: categoryLabel(ev.category, lang) }),
+                  e('span', { className: 'tag', text: statusText })
+                ]),
+                e('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block-end:0.4rem;' }, [
+                  e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), text: pick(ev.title) })
+                ]),
+                e('p', { style: 'font-size:0.92rem;color:var(--color-ink-muted);', text: pick(ev.summary) })
+              ]),
+              e('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding-block-start:0.65rem;border-block-start:1px solid var(--color-border);' }, [
+                e('span', { style: 'font-family:var(--font-mono);font-size:0.78rem;color:var(--color-ink-muted);', text: `${D.formatDate(ev.startDate, lang, true)} · ${pick(ev.location)}` }),
+                e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), className: 'action-link', text: I.t('common.readMore', lang) + ' →' })
+              ])
+            ])
+          ])
+        );
+      }
+    }
+
+    const timeframeBar = e(
+      'div',
+      { className: 'filter-pills' },
+      ['all', 'upcoming', 'past'].map((tf) =>
+        e('button', {
+          type: 'button',
+          className: 'filter-pill' + (state.timeframe === tf ? ' is-active' : ''),
+          text: I.t('events.' + tf, lang),
+          onClick: (ev) => {
+            state.timeframe = tf;
+            timeframeBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-active'));
+            ev.currentTarget.classList.add('is-active');
+            updateGrid();
+          }
+        })
+      )
+    );
+
+    const catBar = e(
+      'div',
+      { className: 'filter-pills' },
+      categories.map((cat) =>
+        e('button', {
+          type: 'button',
+          className: 'filter-pill' + (state.category === cat ? ' is-active' : ''),
+          text: cat === 'all' ? I.t('events.all', lang) : categoryLabel(cat, lang),
+          onClick: (ev) => {
+            state.category = cat;
+            catBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-active'));
+            ev.currentTarget.classList.add('is-active');
+            updateGrid();
+          }
+        })
+      )
+    );
+
+    const searchInput = e('input', {
+      type: 'search',
+      className: 'input',
+      placeholder: I.t('events.searchPlaceholder', lang),
+      value: state.query,
+      'aria-label': I.t('events.searchPlaceholder', lang),
+      onInput: (ev) => {
+        state.query = ev.target.value;
+        updateGrid();
+      }
+    });
+
+    const filterLabelMap = {
+      en: 'Filter & Search ▾',
+      fr: 'Filtrer et rechercher ▾',
+      tr: 'Filtrele ve Ara ▾',
+      ar: 'تصفية وبحث ▾',
+      pt: 'Filtrar e Pesquisar ▾'
+    };
+
+    const club = await Data.getClub();
+
+    if (!allEvents.length) {
+      host.appendChild(
+        e('section', { className: 'page-body' }, [
+          e('div', { className: 'container--narrow' }, [CB.noEvents(lang)])
+        ])
+      );
+      if (club) host.appendChild(CB.activities(club, lang));
+      return;
+    }
+
+    host.appendChild(
+      e('section', { className: 'page-body' }, [
+        e('div', { className: 'container events-layout' }, [
+          e('details', { className: 'panel events-sidebar', open: global.innerWidth >= 900 }, [
+            e('summary', { className: 'events-filter-toggle', text: filterLabelMap[lang] || filterLabelMap.en }),
+            e('div', { className: 'events-filter-body' }, [
+              e('div', { className: 'field' }, [
+                e('label', { text: I.t('events.searchPlaceholder', lang) }),
+                searchInput
+              ]),
+              e('div', {}, [
+                e('span', { className: 'eyebrow', style: 'margin-block-end:0.45rem;', text: I.t('common.date', lang) }),
+                timeframeBar
+              ]),
+              e('div', {}, [
+                e('span', { className: 'eyebrow', style: 'margin-block-end:0.45rem;', text: I.t('common.category', lang) }),
+                catBar
+              ])
+            ])
+          ]),
+          resultsWrap
+        ])
+      ])
+    );
+
+    await updateGrid();
+    if (club) host.appendChild(CB.activities(club, lang));
+  }
+
+  async function renderEventDetail(settings) {
+    const host = document.getElementById('main-content');
+    if (!host) return;
+    D.clear(host);
+
+    const lang = D.getLang();
+    const pick = (o) => D.pickLocalized(o, lang);
+    const e = D.el;
+    const key = D.getQueryParam('slug') || D.getQueryParam('id');
+    const ev = await Data.getEventBySlugOrId(key);
+
+    if (!ev) {
+      host.appendChild(
+        e('section', { className: 'page-body' }, [
+          e('div', { className: 'container--narrow' }, [
+            e('div', { className: 'empty-state' }, [
+              e('h1', { text: I.t('events.noResults', lang) }),
+              e('a', { href: 'events.html', className: 'btn btn--primary', style: 'margin-block-start:1rem;', text: I.t('events.title', lang) })
+            ])
+          ])
+        ])
+      );
+      return;
+    }
+
+    const cover = await S.resolveMediaUrl(ev.coverMediaId);
+    const live = F.isEnabled();
+    const statusBox = F.statusBox();
+
+    const regForm = e('form', { className: 'panel', style: 'display:flex;flex-direction:column;gap:0.9rem;' }, [
+      live ? null : e('span', { className: 'tag tag--cobalt', text: I.t('demoBannerBadge', lang) }),
+      e('h2', { style: 'font-family:var(--font-display);font-size:1.25rem;', text: I.t('events.registerHeading', lang) }),
+      e('p', { style: 'font-size:0.86rem;color:var(--color-ink-muted);', text: live ? F.s('registerNote', lang) : F.s('demoNote', lang) }),
+      F.field({ id: 'reg-name', name: 'name', label: F.s('fullName', lang), required: true, autocomplete: 'name', lang }),
+      F.field({ id: 'reg-email', name: 'email', type: 'email', label: F.s('email', lang), required: true, autocomplete: 'email', lang }),
+      F.consentField('reg-consent', lang),
+      F.honeypot(),
+      e('button', { type: 'submit', className: 'btn btn--primary', text: F.s('registerSubmit', lang) }),
+      statusBox
+    ]);
+    F.attach(regForm, {
+      formName: 'event-registration',
+      subject: 'ÇOMÜ AFRO — Event registration: ' + D.pickLocalized(ev.title, 'en'),
+      successKey: 'registerSuccess',
+      status: statusBox,
+      extra: { event_id: ev.id, event_title: D.pickLocalized(ev.title, 'en'), event_date: ev.startDate }
+    });
+
+    host.appendChild(
+      e('section', { className: 'hero-stage' }, [
+        e('div', { className: 'container hero-split' }, [
+          e('div', {}, [
+            e('a', { href: 'events.html', className: 'action-link', style: 'margin-block-end:1rem;', text: '← ' + I.t('events.title', lang) }),
+            e('div', { style: 'margin-block-end:0.6rem;' }, [e('span', { className: 'tag tag--cobalt', text: categoryLabel(ev.category, lang) })]),
+            e('h1', { className: 'page-header__title', text: pick(ev.title) }),
+            e('p', { className: 'page-header__lead', text: `${D.formatDate(ev.startDate, lang, true)} · ${pick(ev.location)}` })
+          ]),
+          e('div', { className: 'hero-media' }, [
+            e('img', { src: cover, alt: pick(ev.title) })
+          ])
+        ])
+      ])
+    );
+
+    host.appendChild(
+      e('section', { className: 'page-body' }, [
+        e('div', { className: 'container split-8-4' }, [
+          e('div', { className: 'panel prose' }, [
+            e('p', { style: 'font-weight:600;', text: pick(ev.summary) }),
+            e('p', { text: pick(ev.description) }),
+            ev.albumId
+              ? e('a', { href: 'album.html?id=' + encodeURIComponent(ev.albumId), className: 'action-link', text: I.t('events.albumLink', lang) + ' →' })
+              : null
+          ]),
+          settings.modules?.eventRegistration !== false && ev.allowRegistration ? regForm : null
+        ])
+      ])
+    );
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const page = document.body.getAttribute('data-page');
+    if (page === 'events') {
+      S.initPublicPage('events', renderEventsList);
+    } else {
+      S.initPublicPage('events', renderEventDetail);
+    }
+  });
+})(window);
