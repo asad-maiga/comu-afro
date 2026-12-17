@@ -28,7 +28,7 @@
      * Both values are public by design and safe to commit.
      */
     forms: Object.freeze({
-      endpoint: '',
+      endpoint: 'https://formspree.io/f/xgayzbky',
       accessKey: ''
     })
   });
