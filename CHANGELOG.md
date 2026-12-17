@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `.editorconfig`, `.gitattributes`, a copy-and-fill template for announcements.
 
 ### Fixed
+- Phones: opening the menu or a photo no longer shows the logo or the Close button outlined as if selected, and closing them leaves no outline on the Menu button or the photo. Keyboard users still see the focus outline.
 - Every page downloaded the 276 KB logo to show it at 38 px; the site now uses a 7 KB copy.
 - Cards, the carousel and album grids downloaded full 1600 px photos; they now use 800 px copies (`photos/thumbs/`), and the full photo opens in the viewer. `npm run check` also verifies that every photo named in the content exists.
 - The form consent checkbox now confirms the notice was read and says the data passes through services abroad (notice ≠ consent).

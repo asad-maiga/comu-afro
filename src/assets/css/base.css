@@ -62,6 +62,18 @@ textarea {
   outline-offset: 3px;
 }
 
+/* A dialog takes focus itself when it opens; it needs no ring. */
+dialog:focus,
+dialog:focus-visible {
+  outline: none;
+}
+
+/* After a tap or click (see public-shell.js), focus moved by script shows no ring. */
+html.is-pointer :focus-visible {
+  outline: none;
+}
+
+
 .skip-link {
   position: absolute;
   inset-block-start: -120px;

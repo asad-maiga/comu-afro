@@ -3,6 +3,21 @@
   const { DOM: D, I18n: I, DataService: Data } = global.COMU_AFRO;
   let listeners;
 
+  // Focus rings are for keyboard users. After a tap or click, the page marks
+  // <html> with .is-pointer so focus moved by script (for example back to the
+  // Menu button when the menu closes) shows no ring; any key press removes it.
+  const root = document.documentElement;
+  global.addEventListener('pointerdown', () => root.classList.add('is-pointer'), true);
+  global.addEventListener('keydown', (ev) => {
+    if (!ev.metaKey && !ev.ctrlKey && !ev.altKey) root.classList.remove('is-pointer');
+  }, true);
+
+  /** Opens a modal dialog with focus on the dialog itself, so nothing inside looks selected. */
+  function openDialog(dialog) {
+    dialog.showModal();
+    dialog.focus({ preventScroll: true });
+  }
+
   const extra = {
     en: {
       quickLinks: 'Quick Links',
@@ -84,6 +99,7 @@
     const triggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const dialog = D.el('dialog', {
       className: 'lightbox-dialog',
+      tabindex: '-1',
       closedby: 'any',
       'aria-labelledby': 'lightbox-caption-title'
     });
@@ -120,8 +136,7 @@
           D.el('button', {
             type: 'submit',
             className: 'btn btn--sm btn--ghost-dark',
-            text: I.t('gallery.close', lang),
-            autofocus: true
+            text: I.t('gallery.close', lang)
           })
         ])
       ])
@@ -162,7 +177,7 @@
     D.enableDialogLightDismiss(dialog);
     document.body.appendChild(dialog);
     await showAt(idx);
-    dialog.showModal();
+    openDialog(dialog);
   }
 
   async function initPublicPage(a, b) {
@@ -299,6 +314,7 @@
 
       const drawer = e('dialog', {
         className: 'mobile-drawer',
+        tabindex: '-1',
         closedby: 'any',
         'aria-label': t('menu')
       });
@@ -341,7 +357,7 @@
         'aria-expanded': 'false',
         onClick: () => {
           document.documentElement.style.overflow = 'hidden';
-          drawer.showModal();
+          openDialog(drawer);
           menuBtn.setAttribute('aria-expanded', 'true');
         }
       });
