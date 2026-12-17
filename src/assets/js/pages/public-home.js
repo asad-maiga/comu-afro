@@ -18,8 +18,8 @@
       prevPhoto: 'Previous photo',
       nextPhoto: 'Next photo',
       eventsEyebrow: 'Activity Areas',
-      eventsTitle: 'Proposed Activities',
-      eventsLead: 'Illustrative examples of cultural, academic, and welcome activities planned within university approval.',
+      eventsTitle: 'Our Activities',
+      eventsLead: 'Culture, language, sports, trips and student support: a look at what we do together.',
       learnMore: 'Learn More',
       resourcesEyebrow: 'Student Support',
       resourcesTitle: 'Student Guide & Notices',
@@ -48,8 +48,8 @@
       prevPhoto: 'Photo précédente',
       nextPhoto: 'Photo suivante',
       eventsEyebrow: 'Domaines d’activité',
-      eventsTitle: 'Activités Proposées',
-      eventsLead: 'Exemples illustratifs d’activités culturelles, académiques et d’accueil soumises à l’approbation universitaire.',
+      eventsTitle: 'Nos activités',
+      eventsLead: 'Culture, langues, sport, sorties et entraide étudiante : un aperçu de ce que nous faisons ensemble.',
       learnMore: 'En savoir plus',
       resourcesEyebrow: 'Orientation Étudiante',
       resourcesTitle: 'Guide Étudiant & Avis',
@@ -78,8 +78,8 @@
       prevPhoto: 'Önceki fotoğraf',
       nextPhoto: 'Sonraki fotoğraf',
       eventsEyebrow: 'Faaliyet Alanları',
-      eventsTitle: 'Önerilen Etkinlikler',
-      eventsLead: 'Üniversite izniyle gerçekleştirilmesi planlanan kültürel, akademik ve tanışma etkinliklerinden temsili örnekler.',
+      eventsTitle: 'Faaliyetlerimiz',
+      eventsLead: 'Kültür, dil, spor, geziler ve öğrenci dayanışması: birlikte yaptıklarımızdan bir bakış.',
       learnMore: 'Detayları Gör',
       resourcesEyebrow: 'Öğrenci Desteği',
       resourcesTitle: 'Öğrenci Rehberi ve Duyurular',
@@ -108,8 +108,8 @@
       prevPhoto: 'الصورة السابقة',
       nextPhoto: 'الصورة التالية',
       eventsEyebrow: 'مجالات الأنشطة',
-      eventsTitle: 'الأنشطة المقترحة',
-      eventsLead: 'أمثلة توضيحية للأنشطة الثقافية والأكاديمية والترحيبية المخطط لها وفق موافقة الجامعة.',
+      eventsTitle: 'أنشطتنا',
+      eventsLead: 'الثقافة واللغات والرياضة والرحلات ودعم الطلاب: لمحة عمّا نقوم به معاً.',
       learnMore: 'اعرف المزيد',
       resourcesEyebrow: 'دعم الطلاب',
       resourcesTitle: 'دليل الطالب والإعلانات',
@@ -138,8 +138,8 @@
       prevPhoto: 'Fotografia anterior',
       nextPhoto: 'Fotografia seguinte',
       eventsEyebrow: 'Áreas de Atividade',
-      eventsTitle: 'Atividades Propostas',
-      eventsLead: 'Exemplos ilustrativos de atividades culturais, académicas e de acolhimento previstas mediante aprovação universitária.',
+      eventsTitle: 'As nossas atividades',
+      eventsLead: 'Cultura, línguas, desporto, passeios e apoio estudantil: um olhar sobre o que fazemos juntos.',
       learnMore: 'Saber Mais',
       resourcesEyebrow: 'Apoio ao Estudante',
       resourcesTitle: 'Guia do Estudante e Avisos',
@@ -184,8 +184,8 @@
       Data.getGuides()
     ]);
 
-    const heroPhoto = media.find((m) => m.id === 'med-cultural') || media[0];
-    const whoPhoto = media.find((m) => m.id === 'med-networking') || media[1] || media[0];
+    const heroPhoto = media.find((m) => m.id === settings.heroMediaId) || media[0];
+    const whoPhoto = media.find((m) => m.id === 'med-tanitim-03') || media[1] || media[0];
 
     // 1. Welcoming Hero Section
     host.append(
@@ -207,7 +207,7 @@
             createSvgMotif(),
             e('figure', { className: 'isa-hero__frame' }, [
               e('img', {
-                src: heroPhoto ? heroPhoto.src : 'assets/images/event-cultural-night.webp',
+                src: heroPhoto ? heroPhoto.src : 'assets/images/photos/tanitim-gunleri-01.webp',
                 alt: heroPhoto ? pick(heroPhoto.alt) : '',
                 width: 1264,
                 height: 848,
@@ -226,7 +226,7 @@
         e('div', { className: 'container isa-who__grid' }, [
           e('figure', { className: 'double-frame' }, [
             e('img', {
-              src: whoPhoto ? whoPhoto.src : 'assets/images/event-networking.webp',
+              src: whoPhoto ? whoPhoto.src : 'assets/images/photos/tanitim-gunleri-03.webp',
               alt: whoPhoto ? pick(whoPhoto.alt) : '',
               loading: 'lazy'
             })
@@ -243,8 +243,9 @@
       ])
     );
 
-    // 3. Community Photography Horizontal Carousel (4 representative photos)
-    const carouselPhotos = media.slice(0, 4);
+    // 3. Community Photography Horizontal Carousel (photos marked `featured` in data/albums.js)
+    const featured = media.filter((m) => m.featured);
+    const carouselPhotos = featured.length ? featured : media.slice(0, 6);
     const track = e(
       'div',
       { className: 'isa-carousel-track', role: 'region', 'aria-label': c.carouselTitle },

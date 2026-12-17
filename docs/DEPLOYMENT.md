@@ -74,6 +74,7 @@ Kulübe ait ayrı bir alan adı (ör. `comuafro.org`) kullanılacaksa:
 - [ ] Form verilerinin yurt dışına aktarımı için KVKK m. 9 dayanağının netleştirilmesi
 - [ ] Denetleme Kurulu üyeleri
 - [ ] Onaylı etkinlik ve duyurular
-- [ ] Temsili görsellerin gerçek, izinli fotoğraflarla değiştirilmesi
+- [x] Temsili görsellerin gerçek fotoğraflarla değiştirilmesi
+- [ ] Fotoğraflardaki kişilerin yayın izninin teyidi
 - [ ] `https://` zorunlu hâle getirilmesi
 - [ ] `npm run check` temiz ve [cihaz test listesi](DEVELOPMENT.md#yayından-önce-elle-test-listesi) tamam

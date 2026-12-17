@@ -154,7 +154,7 @@
           h: `10. Fotoğraf ve görüntüler`,
           blocks: [
             `Kulüp etkinliklerinde çekilen fotoğraflar sitede ve kulübün sosyal medya hesaplarında, yalnızca yüzü seçilebilen kişilerin izni alınarak yayınlanır. Yer aldığınız bir fotoğrafın kaldırılmasını isterseniz ${EMAIL} adresine yazmanız yeterlidir; fotoğraf gecikmeksizin yayından kaldırılır.`,
-            `Sitede şu an yer alan görseller temsilidir ve gerçek kişileri veya etkinlikleri göstermez. Yönetim kurulu üyelerinin fotoğrafları yayınlanmaz.`
+            `Galerideki fotoğraflar kulübün gerçek etkinliklerinden alınmıştır. Yönetim kurulu üyelerinin bireysel fotoğrafları yayınlanmaz.`
           ]
         },
         {
@@ -332,7 +332,7 @@
           h: `10. Photos and images`,
           blocks: [
             `Photos taken at club events are published on the site and the club’s social media only with the permission of the people whose faces can be recognised. If you want a photo of you removed, simply write to ${EMAIL} and it will be taken down without delay.`,
-            `The images currently on the site are illustrative and do not show real people or events. Photos of Executive Board members are not published.`
+            `The photos in the gallery are from the club’s real events. Individual photos of Executive Board members are not published.`
           ]
         },
         {
@@ -510,7 +510,7 @@
           h: `10. Photos et images`,
           blocks: [
             `Les photos prises lors des événements du club ne sont publiées sur le site et les réseaux sociaux du club qu’avec l’accord des personnes reconnaissables. Pour faire retirer une photo sur laquelle vous figurez, écrivez simplement à ${EMAIL} : elle sera retirée sans délai.`,
-            `Les images actuellement présentes sur le site sont illustratives et ne représentent pas de personnes ni d’événements réels. Les photos des membres du Bureau ne sont pas publiées.`
+            `Les photos de la galerie proviennent d’événements réels du club. Aucune photo individuelle des membres du Bureau n’est publiée.`
           ]
         },
         {
@@ -688,7 +688,7 @@
           h: `10. الصور`,
           blocks: [
             `لا تُنشر الصور الملتقطة في فعاليات النادي على الموقع وحسابات النادي في وسائل التواصل إلا بإذن الأشخاص الذين يمكن التعرف على وجوههم. إذا أردت إزالة صورة تظهر فيها، يكفي أن تراسلنا على ${EMAIL} وستُزال دون تأخير.`,
-            `الصور الموجودة حالياً على الموقع توضيحية ولا تمثل أشخاصاً أو فعاليات حقيقية. ولا تُنشر صور أعضاء الهيئة الإدارية.`
+            `الصور في المعرض مأخوذة من فعاليات حقيقية للنادي. ولا تُنشر صور فردية لأعضاء الهيئة الإدارية.`
           ]
         },
         {
@@ -866,7 +866,7 @@
           h: `10. Fotografias e imagens`,
           blocks: [
             `As fotografias tiradas em eventos do clube só são publicadas no site e nas redes sociais do clube com autorização das pessoas cujo rosto seja reconhecível. Se quiser que uma fotografia sua seja retirada, basta escrever para ${EMAIL} e será removida sem demora.`,
-            `As imagens atualmente no site são ilustrativas e não mostram pessoas nem eventos reais. Não são publicadas fotografias dos membros da Direção.`
+            `As fotografias da galeria são de eventos reais do clube. Não são publicadas fotografias individuais dos membros da Direção.`
           ]
         },
         {

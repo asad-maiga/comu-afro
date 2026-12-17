@@ -73,7 +73,7 @@
 
   async function getAlbums() {
     const list = readAlbums().filter((a) => a.status === 'published');
-    return [...list].sort((a, b) => new Date(b.date || b.createdAt) - new Date(a.date || a.createdAt));
+    return [...list].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   }
 
   async function getAlbumBySlugOrId(key) {
@@ -85,7 +85,7 @@
     let list = readMedia();
     if (albumId) list = list.filter((m) => m.albumId === albumId);
     if (type) list = list.filter((m) => m.mediaType === type);
-    return [...list].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    return [...list].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   }
 
   async function getMediaById(id) {

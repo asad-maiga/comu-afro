@@ -95,28 +95,24 @@ Boş bırakılan (`''`) kanalın ikonu sitede görünmez.
 ## Fotoğraf eklemek
 
 1. Fotoğrafı **WebP** biçiminde, uzun kenarı en fazla **1600 px** ve tercihen **300 KB'den küçük** olacak şekilde hazırlayın ([squoosh.app](https://squoosh.app) ücretsizdir).
-2. `src/assets/images/` klasörüne yükleyin (GitHub'da **Add file → Upload files**). Dosya adında Türkçe karakter ve boşluk kullanmayın: `afrika-gunleri-2027-01.webp`.
-3. [`src/data/albums.js`](../src/data/albums.js) içinde `media` listesine ekleyin:
+2. `src/assets/images/photos/` klasörüne yükleyin (GitHub'da **Add file → Upload files**). Dosya adında Türkçe karakter ve boşluk kullanmayın: `afrika-gunleri-2027-01.webp`.
+3. [`src/data/albums.js`](../src/data/albums.js) içindeki `PHOTOS` listesine bir satır ekleyin:
 
 ```js
-{
-  id: 'med-afrika-gunleri-01',
-  albumId: 'alb-afrika-gunleri-2027',
-  mediaType: 'image',
-  src: 'assets/images/afrika-gunleri-2027-01.webp',
-  date: '2027-04-15',
-  caption: { tr: 'Açılış konuşması', en: 'Opening speech' },
-  alt:     { tr: 'Sahnede konuşma yapan kulüp başkanı', en: 'Club president speaking on stage' }
-}
+['med-afrika-gunleri-01', 'alb-afrika-gunleri', 'afrika-gunleri-2027-01.webp', false,
+  L('Opening speech', 'Discours d’ouverture', 'Açılış konuşması', 'كلمة الافتتاح', 'Discurso de abertura'),
+  L('Club president speaking on stage', '…', 'Sahnede konuşma yapan kulüp başkanı', '…', '…')],
 ```
 
-4. Yeni bir albüm için `albums` listesine de bir kayıt ekleyin (`id`, `slug`, `title`, `description`, `coverMediaId`).
+   Sıra: kimlik, albüm kimliği, dosya adı, ana sayfa kaydırıcısında gösterilsin mi (`true`/`false`), başlık, `alt` metni. `L(...)` içindeki dil sırası: İngilizce, Fransızca, Türkçe, Arapça, Portekizce.
+
+4. Yeni bir albüm için `ALBUMS` listesine bir kayıt ekleyin (`id`, `slug`, `order`, `coverMediaId`, `title`, `description`). `order` küçük olan önce gösterilir.
 
 > **İzin:** Fotoğraflarda yüzü seçilebilen herkesin paylaşıma izin vermiş olması gerekir.
 >
 > **`alt` metni:** Görme engelli ziyaretçiler için fotoğrafta ne olduğunu bir cümleyle anlatın.
 
-Temsili görseller gerçek fotoğraflarla değiştirildiğinde [ASSETS.md](ASSETS.md) tablosunu da güncelleyin.
+Yeni fotoğraf eklediğinizde [ASSETS.md](ASSETS.md) tablosunu da güncelleyin.
 
 ## Kulüp tanıtımı (amaçlar, faaliyetler, üyelik)
 

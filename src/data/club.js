@@ -71,11 +71,11 @@
 
     /* ---------- Activity areas ---------- */
     activityGroups: [
-      { id: 'culture', img: 'assets/images/event-cultural-night.webp', title: L('Culture & Arts', 'Culture & arts', 'Kültür ve Sanat', 'الثقافة والفنون', 'Cultura e Artes') },
-      { id: 'academic', img: 'assets/images/event-academic.webp', title: L('Academic & Knowledge', 'Académique & savoirs', 'Akademik ve Bilgilendirme', 'الأكاديمي والمعرفي', 'Académico e Conhecimento') },
-      { id: 'community', img: 'assets/images/event-networking.webp', title: L('Community & Integration', 'Communauté & intégration', 'Tanışma ve Uyum', 'التعارف والاندماج', 'Comunidade e Integração') },
-      { id: 'career', img: 'assets/images/event-graduation.webp', title: L('Career & Projects', 'Carrière & projets', 'Kariyer ve Proje', 'المسار المهني والمشاريع', 'Carreira e Projetos') },
-      { id: 'social', img: 'assets/images/event-canakkale-tour.webp', title: L('Volunteering, Sports & Partnerships', 'Bénévolat, sport & partenariats', 'Gönüllülük, Spor ve Ortak Programlar', 'التطوع والرياضة والشراكات', 'Voluntariado, Desporto e Parcerias') }
+      { id: 'culture', img: 'assets/images/photos/tanitim-gunleri-04.webp', title: L('Culture & Arts', 'Culture & arts', 'Kültür ve Sanat', 'الثقافة والفنون', 'Cultura e Artes') },
+      { id: 'academic', img: 'assets/images/photos/dil-dersleri-02.webp', title: L('Academic & Knowledge', 'Académique & savoirs', 'Akademik ve Bilgilendirme', 'الأكاديمي والمعرفي', 'Académico e Conhecimento') },
+      { id: 'community', img: 'assets/images/photos/doga-gezisi-03.webp', title: L('Community & Integration', 'Communauté & intégration', 'Tanışma ve Uyum', 'التعارف والاندماج', 'Comunidade e Integração') },
+      { id: 'career', img: 'assets/images/photos/sertifika-01.webp', title: L('Career & Projects', 'Carrière & projets', 'Kariyer ve Proje', 'المسار المهني والمشاريع', 'Carreira e Projetos') },
+      { id: 'social', img: 'assets/images/photos/futbol-01.webp', title: L('Volunteering, Sports & Partnerships', 'Bénévolat, sport & partenariats', 'Gönüllülük, Spor ve Ortak Programlar', 'التطوع والرياضة والشراكات', 'Voluntariado, Desporto e Parcerias') }
     ],
     activities: [
       { k: 'a', group: 'culture', text: L('Africa Cultural Days', 'Journées culturelles africaines', 'Afrika Kültür Günleri', 'أيام الثقافة الإفريقية', 'Dias da Cultura Africana') },

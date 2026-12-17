@@ -1004,3 +1004,13 @@
 .policy__list li::marker { color: var(--color-violet, #7653CF); }
 .policy__toc ol { list-style: decimal; }
 .policy__toc li::marker { color: var(--color-ink-muted, #585368); font-variant-numeric: tabular-nums; }
+
+/* Real group photos: keep faces in frame when cropped to landscape */
+.activity-card__media,
+.event-item-card img,
+.carousel-card img,
+.double-frame img,
+.isa-hero__frame img { object-position: center 30%; }
+
+/* Album thumbnails: portrait group photos have people in the lower half */
+.contact-sheet__item img { object-position: center 62%; }

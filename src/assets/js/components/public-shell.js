@@ -14,7 +14,6 @@
       social: 'Official channels pending confirmation',
       privacy: 'Privacy',
       description: 'ÇOMÜ AFRO Student Club · Cultural diversity, friendship, solidarity, and student development at ÇOMÜ.',
-      disclosure: 'Representative illustrations do not depict actual club members or events.'
     },
     fr: {
       community: 'Communauté',
@@ -26,7 +25,6 @@
       social: 'Canaux officiels en attente de confirmation',
       privacy: 'Confidentialité',
       description: 'Club étudiant ÇOMÜ AFRO · Diversité culturelle, amitié, solidarité et développement étudiant à ÇOMÜ.',
-      disclosure: 'Les visuels illustratifs ne représentent pas de vrais membres ou événements.'
     },
     tr: {
       community: 'Topluluk',
@@ -38,7 +36,6 @@
       social: 'Resmî kanallar onay bekliyor',
       privacy: 'Gizlilik',
       description: 'ÇOMÜ AFRO Öğrenci Kulübü · ÇOMÜ’de kültürel çeşitlilik, dostluk, dayanışma ve öğrenci gelişimi.',
-      disclosure: 'Temsili görseller gerçek kulüp üyelerini veya etkinlikleri göstermez.'
     },
     ar: {
       community: 'المجتمع',
@@ -50,7 +47,6 @@
       social: 'القنوات الرسمية بانتظار التأكيد',
       privacy: 'الخصوصية',
       description: 'النادي الطلابي للأفارقة بجامعة تشاناكالي 18 مارس (ÇOMÜ AFRO) · التنوع الثقافي والصداقة والتضامن لجميع طلاب الجامعة المؤهلين.',
-      disclosure: 'الصور التمثيلية لا تعبر عن أعضاء أو فعاليات حقيقية للنادي.'
     },
     pt: {
       community: 'Comunidade',
@@ -62,13 +58,12 @@
       social: 'Canais oficiais aguardam confirmação',
       privacy: 'Privacidade',
       description: 'Clube Estudantil ÇOMÜ AFRO · Diversidade cultural, amizade, solidariedade e desenvolvimento estudantil na ÇOMÜ.',
-      disclosure: 'As ilustrações representativas não retratam membros nem eventos reais do clube.'
     }
   };
 
   async function resolveMediaUrl(id, prefix = '') {
     const media = await Data.getMediaById(id);
-    return prefix + (media?.src || 'assets/images/event-cultural-night.webp');
+    return prefix + (media?.src || 'assets/images/photos/tanitim-gunleri-01.webp');
   }
 
   function observeReveals() {
@@ -445,10 +440,6 @@
 
       if (opts.onRender) await opts.onRender(settings);
 
-      const main = document.getElementById('main-content');
-      if (main && main.querySelector('img') && !main.querySelector('.photo-disclosure')) {
-        main.append(e('p', { className: 'container photo-disclosure', text: c.disclosure }));
-      }
       observeReveals();
 
       // Content is rendered after load, so jump to a #fragment ourselves.

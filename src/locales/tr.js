@@ -63,7 +63,7 @@
     },
     gallery: {
       title: 'Fotoğraf ve Video Arşivi',
-      lead: 'Etkinlik albümleri, kampüs anıları ve yerel video önizlemeleri (örnek tanıtım medyası).',
+      lead: 'Etkinliklerimizden kareler: tanıtım günleri, dil dersleri, geziler, spor ve daha fazlası.',
       albumsHeading: 'Etkinlik Albümleri',
       videosHeading: 'Yerel Video Önizlemeleri',
       videoDemoNote: 'Yerel önizleme durumu — harici video oynatıcı veya uzak yayın yüklenmez.',

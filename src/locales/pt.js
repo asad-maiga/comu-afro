@@ -63,7 +63,7 @@
     },
     gallery: {
       title: 'Arquivo de Fotografia e Vídeo',
-      lead: 'Álbuns ilustrativos, memórias académicas e pré-visualizações locais (imagens representativas até à disponibilização de fotografias reais do clube).',
+      lead: 'Fotografias das nossas atividades: dias de apresentação, aulas de línguas, passeios, desporto e mais.',
       albumsHeading: 'Álbuns de Atividades',
       videosHeading: 'Pré-visualizações de Vídeo Locais',
       videoDemoNote: 'Estado de pré-visualização local — não são carregados leitores ou transmissões externas.',

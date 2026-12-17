@@ -63,7 +63,7 @@
     },
     gallery: {
       title: 'Photo & Video Archive',
-      lead: 'Event albums, campus memories, and local video previews (illustrative demonstration media).',
+      lead: 'Photos from our events: promotion days, language classes, trips, sports and more.',
       albumsHeading: 'Event Albums',
       videosHeading: 'Local Video Previews',
       videoDemoNote: 'Local preview state — no external video players or remote streams are loaded.',

@@ -134,7 +134,7 @@ Kurulum, formlar ve alan adı: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - **Yönetim paneli yok.** İçerik GitHub üzerinden düzenlenir; her değişiklik bir commit'tir.
 - **Etkinlik kayıtları sayılmaz.** Her kayıt e-posta olarak gelir; kontenjan veya katılımcı listesi tutulmaz.
 - **İçerik JavaScript ile oluşturulur.** Arama motorları için her sayfanın sabit başlığı, açıklaması ve sitemap kaydı vardır.
-- **Temsili görseller.** Galerideki fotoğraflar yapay zekâ ile üretilmiş örneklerdir; gerçek kulüp fotoğraflarıyla değiştirilecektir.
+- **Fotoğraflar elle eklenir.** Yeni fotoğraflar küçültülüp `src/data/albums.js` dosyasına yazılmalıdır.
 - **Formspree ücretsiz planı** ayda sınırlı sayıda gönderim kabul eder.
 
 ## Kulüp

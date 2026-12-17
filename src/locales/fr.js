@@ -63,7 +63,7 @@
     },
     gallery: {
       title: 'Archives Photo et Vidéo',
-      lead: 'Albums d’événements, souvenirs du campus et aperçus vidéo locaux (médias de démonstration).',
+      lead: 'Photos de nos activités : journées de présentation, cours de langues, sorties, sport et plus encore.',
       albumsHeading: 'Albums d’événements',
       videosHeading: 'Aperçus vidéo locaux',
       videoDemoNote: 'État d’aperçu local — aucun lecteur ou flux vidéo externe n’est chargé.',

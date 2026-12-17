@@ -18,7 +18,7 @@
  *     title:    { tr: '…', en: '…', fr: '…', ar: '…', pt: '…' },
  *     summary:  { tr: '…', en: '…', fr: '…', ar: '…', pt: '…' },
  *     description: { tr: '…', en: '…', fr: '…', ar: '…', pt: '…' },
- *     coverMediaId: 'med-cultural',        // a media id from albums.js
+ *     coverMediaId: 'med-tanitim-01',      // a media id from albums.js
  *     albumId: null
  *   }
  *

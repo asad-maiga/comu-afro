@@ -28,7 +28,7 @@
         pt: 'O Clube Estudantil ÇOMÜ AFRO tem como objetivo celebrar a diversidade cultural de África, fortalecer a amizade e a solidariedade entre estudantes de diferentes nacionalidades e apoiar o seu desenvolvimento social, cultural e académico.'
       },
       logoSrc: 'assets/images/comu-afro-logo.png',
-      heroMediaId: 'med-cultural',
+      heroMediaId: 'med-tanitim-01',
       enabledLanguages: ['en', 'fr', 'tr', 'ar', 'pt'],
       defaultLanguage: 'en',
       modules: {
