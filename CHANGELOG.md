@@ -22,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The home page carousel opens with the ÇOMÜ Rector's visit to the club stand during the promotion days.
 
 ### Added
-- Home screen: adding the site to a phone's home screen shows the club logo and the name "ÇOMÜ AFRO", and the site opens full screen like an app (web app manifest with Android icons; iPhone already used the logo).
+- Home screen: adding the site to a phone's home screen shows the club logo and the name "ÇOMÜ AFRO", and the site opens full screen like an app (web app manifest with Android icons; iPhone already used the logo); 192 px and 512 px icons are also linked as page icons, so phones that ignore the manifest on a non-HTTPS address still use the logo instead of a letter).
 - Gallery and events: Dinner Together (March 2025), TÖMER Graduation 2025, Extracurricular Activity Certificates 2025 and Breakfast Gathering (1 November 2025), tagged "Before the club's founding". New photos for the certificate, language class (including two speaking practice photos) and country presentation albums.
 - Events can give just a day (`2025-11-01`) or a year (`2025`) when the exact time is unknown.
 - Events: the weekly language classes and Speaking Club at Terzioğlu Genç Ofis (Tuesday to Friday, 17:30–19:30) and the Club Promotion Days. Weekly events show their next session and have a registration form.
