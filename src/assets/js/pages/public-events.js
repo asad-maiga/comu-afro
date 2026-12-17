@@ -127,7 +127,10 @@
 
         resultsWrap.appendChild(
           e('article', { className: 'event-item-card' }, [
-            D.thumbImg(cover, { alt: media ? pick(media.alt) : pick(ev.title), focus: media?.pos, loading: 'lazy' }),
+            // The photo opens the event too; the title link is the one for keyboards and screen readers.
+            e('a', { className: 'event-item-card__media', href: 'event.html?slug=' + encodeURIComponent(ev.slug), tabindex: '-1', 'aria-hidden': 'true' }, [
+              D.thumbImg(cover, { alt: '', focus: media?.pos, loading: 'lazy' })
+            ]),
             e('div', { className: 'event-item-card__body' }, [
               e('div', {}, [
                 e('div', { className: 'tag-row' }, [
@@ -335,11 +338,24 @@
               : null
           ]),
           e('div', { className: 'hero-media' }, [
-            e('img', {
-              src: cover,
-              alt: media ? pick(media.alt) : pick(ev.title),
-              style: media?.pos ? 'object-position:' + media.pos : null
-            })
+            // Tapping the cover opens it full size; with an album, the viewer browses that album.
+            e('button', {
+              type: 'button',
+              className: 'photo-zoom',
+              'aria-label': media ? pick(media.caption) || pick(ev.title) : pick(ev.title),
+              onClick: async () => {
+                const items = ev.albumId ? await Data.getMedia({ albumId: ev.albumId }) : [];
+                const idx = items.findIndex((m) => m.src === cover);
+                if (idx >= 0) S.openLightbox(items, idx, lang);
+                else if (media) S.openLightbox([media], 0, lang);
+              }
+            }, [
+              e('img', {
+                src: cover,
+                alt: media ? pick(media.alt) : pick(ev.title),
+                style: media?.pos ? 'object-position:' + media.pos : null
+              })
+            ])
           ])
         ])
       ])

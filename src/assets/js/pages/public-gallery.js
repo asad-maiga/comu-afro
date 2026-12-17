@@ -28,7 +28,10 @@
         const coverMedia = await Data.getMediaById(alb.coverMediaId);
         const cover = coverMedia?.src || 'assets/images/photos/tanitim-gunleri-01.webp';
         return e('article', { className: 'event-item-card', style: 'margin-block-end:var(--space-6);' }, [
-          D.thumbImg(cover, { alt: coverMedia ? pick(coverMedia.alt) : pick(alb.title), focus: coverMedia?.pos, loading: 'lazy' }),
+          // The cover opens the album too; the title link is the one for keyboards and screen readers.
+          e('a', { className: 'event-item-card__media', href: 'album.html?id=' + encodeURIComponent(alb.id), tabindex: '-1', 'aria-hidden': 'true' }, [
+            D.thumbImg(cover, { alt: '', focus: coverMedia?.pos, loading: 'lazy' })
+          ]),
           e('div', { className: 'event-item-card__body' }, [
             e('div', {}, [
               e('span', { className: 'tag', text: `${count} ${I.t('gallery.photosCount', lang)}` }),
