@@ -50,7 +50,7 @@
               `İletişim formu: ad soyad, e-posta adresi ve mesajınız.`,
               `Etkinlik kayıt formu: ad soyad, e-posta adresi ve kaydolduğunuz etkinlik.`,
               `Her form gönderiminde ayrıca: formun türü, seçili site dili ve gönderim zamanı. Form hizmeti, teknik olarak IP adresinizi ve tarayıcı bilgilerinizi de işler.`,
-              `Bize e-posta, WhatsApp, telefon veya Instagram üzerinden doğrudan ulaşırsanız, o kanalda paylaştığınız bilgiler.`
+              `Bize e-posta, WhatsApp veya Instagram üzerinden doğrudan ulaşırsanız, o kanalda paylaştığınız bilgiler.`
             ],
             `Sağlık, din, etnik köken, siyasi düşünce gibi özel nitelikli kişisel verileri istemiyoruz. Lütfen bu tür bilgileri formlarda veya mesajlarınızda paylaşmayın. T.C. kimlik numarası, pasaport veya ödeme bilgisi talep etmiyoruz.`
           ]
@@ -228,7 +228,7 @@
               `Contact form: full name, email address and your message.`,
               `Event registration form: full name, email address and the event you register for.`,
               `With every form submission, also: the form type, the selected site language and the time of submission. The form service also technically processes your IP address and browser details.`,
-              `If you contact us directly by email, WhatsApp, phone or Instagram: the information you share on that channel.`
+              `If you contact us directly by email, WhatsApp or Instagram: the information you share on that channel.`
             ],
             `We do not ask for special categories of personal data such as health, religion, ethnic origin or political opinions. Please do not share such information in forms or messages. We never ask for a national ID number, passport or payment details.`
           ]
@@ -406,7 +406,7 @@
               `Formulaire de contact : nom complet, adresse e-mail et message.`,
               `Formulaire d’inscription à un événement : nom complet, adresse e-mail et événement choisi.`,
               `À chaque envoi, en outre : le type de formulaire, la langue du site et l’heure d’envoi. Le service de formulaires traite aussi techniquement votre adresse IP et les informations de votre navigateur.`,
-              `Si vous nous contactez directement par e-mail, WhatsApp, téléphone ou Instagram : les informations partagées sur ce canal.`
+              `Si vous nous contactez directement par e-mail, WhatsApp ou Instagram : les informations partagées sur ce canal.`
             ],
             `Nous ne demandons aucune donnée sensible (santé, religion, origine ethnique, opinions politiques…). Merci de ne pas en partager dans les formulaires ou les messages. Nous ne demandons jamais de numéro d’identité, de passeport ni de données de paiement.`
           ]
@@ -584,7 +584,7 @@
               `نموذج التواصل: الاسم الكامل والبريد الإلكتروني والرسالة.`,
               `نموذج التسجيل في فعالية: الاسم الكامل والبريد الإلكتروني والفعالية المختارة.`,
               `مع كل إرسال أيضاً: نوع النموذج ولغة الموقع ووقت الإرسال. كما تعالج خدمة النماذج تقنياً عنوان IP ومعلومات المتصفح.`,
-              `إذا تواصلت معنا مباشرة عبر البريد الإلكتروني أو واتساب أو الهاتف أو إنستغرام: المعلومات التي تشاركها عبر تلك القناة.`
+              `إذا تواصلت معنا مباشرة عبر البريد الإلكتروني أو واتساب أو إنستغرام: المعلومات التي تشاركها عبر تلك القناة.`
             ],
             `لا نطلب أي بيانات ذات طبيعة خاصة مثل الصحة أو الدين أو الأصل العرقي أو الآراء السياسية، فنرجو عدم مشاركتها في النماذج أو الرسائل. ولا نطلب أبداً رقم الهوية أو جواز السفر أو بيانات الدفع.`
           ]
@@ -762,7 +762,7 @@
               `Formulário de contacto: nome completo, e-mail e mensagem.`,
               `Formulário de inscrição em eventos: nome completo, e-mail e o evento escolhido.`,
               `Em cada envio, também: o tipo de formulário, o idioma do site e a hora do envio. O serviço de formulários trata ainda, por razões técnicas, o seu endereço IP e dados do navegador.`,
-              `Se nos contactar diretamente por e-mail, WhatsApp, telefone ou Instagram: a informação que partilhar nesse canal.`
+              `Se nos contactar diretamente por e-mail, WhatsApp ou Instagram: a informação que partilhar nesse canal.`
             ],
             `Não pedimos dados sensíveis, como saúde, religião, origem étnica ou opiniões políticas; por favor, não os partilhe nos formulários ou mensagens. Nunca pedimos número de identificação, passaporte nem dados de pagamento.`
           ]

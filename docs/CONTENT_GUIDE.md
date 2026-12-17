@@ -90,8 +90,8 @@ foundedDate: '2026-10-14',
 contact: {
   email: 'afrocomu17@gmail.com',
   instagram: 'afrocomu',          // without @
-  phone: '+905446624521',         // international format
-  whatsapp: '+905446624521',
+  whatsapp: '+905446624521',      // international format
+  // phone: '+90…',               // optional; adds a "Call" button (not used now)
   …
 }
 ```

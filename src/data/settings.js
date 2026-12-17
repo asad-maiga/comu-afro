@@ -42,8 +42,7 @@
           pt: 'Universidade Çanakkale Onsekiz Mart · Departamento de Saúde, Cultura e Desporto · Çanakkale, Turquia'
         },
         instagram: 'afrocomu',
-        // Club president's number, used for both phone and WhatsApp
-        phone: '+905446624521',
+        // Club president's number, shown as WhatsApp only (no call link, by request)
         whatsapp: '+905446624521'
       }
     };

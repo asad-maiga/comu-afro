@@ -37,7 +37,7 @@ A static site in five languages that works on every device and is published for 
 | 🌍 **Five languages** | Turkish, English, French, Arabic (right-to-left) and Portuguese. The browser language is used on the first visit, and the choice is remembered. |
 | 📱 **Every device** | Layouts tuned for phones (portrait and landscape), tablets and desktops; touch targets of at least 44 px and a sticky header. |
 | 📨 **Forms** | Membership, contact and event registration forms are delivered to the club email through [Formspree](https://formspree.io), with a spam trap. |
-| 💬 **One-tap contact** | Email, WhatsApp, phone and Instagram icons. |
+| 💬 **One-tap contact** | Email, WhatsApp and Instagram icons. |
 | 🖼️ **Gallery** | Albums and a photo viewer with swipe and keyboard support. |
 | 🔍 **Ready to share** | A title and description on every page, Open Graph previews, `sitemap.xml` and `robots.txt`. |
 | 🔒 **KVKK notice** | Privacy policy and information notice in five languages; no cookies or trackers. |

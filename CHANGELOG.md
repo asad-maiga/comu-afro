@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Contact: the call button was removed at the club's request; WhatsApp, email and Instagram remain.
 - Cropped photos in cards and thumbnails keep the important part in view: each photo, and each activity card, can set its own focus point.
 - Pages load only the content files they use; page titles and descriptions are clearer.
 - Forms trim empty input and do not send the same message twice; with no form service configured, pages show the club email and Instagram instead.

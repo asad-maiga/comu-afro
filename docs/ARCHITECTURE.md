@@ -55,7 +55,7 @@ When the language changes, the choice is saved to `localStorage` and the same `r
 | `services/data-service.js` | Reads the `src/data/` content, filters it (publication status, dates) and sorts it |
 | `services/form-service.js` | Form fields, consent checkbox, spam trap, submission and status messages |
 | `components/public-shell.js` | Header, mobile menu, footer, language picker, photo viewer |
-| `components/contact-icons.js` | Email / WhatsApp / phone / Instagram icon buttons |
+| `components/contact-icons.js` | Email / WhatsApp / Instagram icon buttons (a phone button appears only if `contact.phone` is set) |
 | `components/club-blocks.js` | Aims, activity areas, principles, membership and governance sections |
 | `pages/public-home.js` | Home page |
 | `pages/public-events.js` | Event list and detail |
