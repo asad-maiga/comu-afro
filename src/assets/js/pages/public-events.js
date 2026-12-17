@@ -14,6 +14,7 @@
   const categoryLabel = (cat, lang) => (CATEGORY_LABELS[cat] ? D.pickLocalized(CATEGORY_LABELS[cat], lang) : cat);
 
   const WEEKLY = { en: 'Weekly', fr: 'Chaque semaine', tr: 'Her hafta', ar: 'أسبوعياً', pt: 'Semanal' };
+  const PRE_FOUNDING = { en: 'Before the club’s founding', fr: 'Avant la fondation du club', tr: 'Kuruluş öncesi', ar: 'قبل تأسيس النادي', pt: 'Antes da fundação do clube' };
   const NEXT_SESSION = { en: 'Next session', fr: 'Prochaine séance', tr: 'Sonraki oturum', ar: 'الجلسة القادمة', pt: 'Próxima sessão' };
   const EVERY = {
     en: (day) => 'Every ' + day,
@@ -50,8 +51,20 @@
           : days.map((d) => weekdayName(d, lang)).join(', ');
       return `${dayText} · ${r.start}–${r.end}`;
     }
-    return ev.startDate ? D.formatDate(ev.startDate, lang, true) : '';
+    return dateText(ev.startDate, lang);
   }
+
+  /** A full date-time, a date without time (YYYY-MM-DD) or a year (YYYY). */
+  function dateText(value, lang) {
+    if (!value) return '';
+    if (/^\d{4}$/.test(value)) return value;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return D.formatDate(value + 'T12:00:00+03:00', lang);
+    return D.formatDate(value, lang, true);
+  }
+
+  /** True for a dated, one-off event held before the club was founded. */
+  const beforeFounding = (ev, settings) =>
+    Boolean(!ev.recurrence && ev.startDate && settings?.foundedDate && String(ev.startDate).slice(0, 10) < settings.foundedDate);
 
   const isUpcomingEvent = (ev, now) => Boolean(ev.recurrence) || (ev.startDate ? new Date(ev.startDate) >= now : false);
   const statusLabel = (ev, now, lang) =>
@@ -66,7 +79,7 @@
     const lang = D.getLang();
     const pick = (o) => D.pickLocalized(o, lang);
     const e = D.el;
-    const allEvents = await Data.getEvents();
+    const [allEvents, settings] = await Promise.all([Data.getEvents(), Data.getSettings()]);
     const now = new Date();
     const categories = ['all', ...Array.from(new Set(allEvents.map((ev) => ev.category)))];
 
@@ -119,7 +132,8 @@
               e('div', {}, [
                 e('div', { className: 'tag-row' }, [
                   e('span', { className: 'tag', text: categoryLabel(ev.category, lang) }),
-                  e('span', { className: 'tag', text: statusText })
+                  e('span', { className: 'tag', text: statusText }),
+                  beforeFounding(ev, settings) ? e('span', { className: 'tag', text: pick(PRE_FOUNDING) }) : null
                 ]),
                 e('h2', { className: 'card-title-lg' }, [
                   e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), text: pick(ev.title) })
@@ -310,7 +324,10 @@
               D.arrow('←'),
               ' ' + I.t('events.title', lang)
             ]),
-            e('div', { style: 'margin-block-end:0.6rem;' }, [e('span', { className: 'tag', text: categoryLabel(ev.category, lang) })]),
+            e('div', { className: 'tag-row', style: 'margin-block-end:0.6rem;' }, [
+              e('span', { className: 'tag', text: categoryLabel(ev.category, lang) }),
+              beforeFounding(ev, settings) ? e('span', { className: 'tag', text: pick(PRE_FOUNDING) }) : null
+            ]),
             e('h1', { className: 'page-header__title', text: pick(ev.title) }),
             e('p', { className: 'page-header__lead', text: [whenText(ev, lang), pick(ev.location)].filter(Boolean).join(' · ') }),
             ev.recurrence && ev.startDate

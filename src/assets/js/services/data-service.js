@@ -87,7 +87,8 @@
   /**
    * Published events. A weekly event (`recurrence`) gets the date of its next
    * session as `startDate`; an event without a date keeps `startDate: null` and
-   * counts as past. Sorted by date, dateless events last.
+   * counts as past. `startDate` may also be a plain date (YYYY-MM-DD) or a
+   * year (YYYY) when the exact time is unknown.
    */
   async function getEvents() {
     const list = readEvents()
@@ -97,8 +98,11 @@
         const next = nextWeekly(ev.recurrence);
         return { ...ev, startDate: next ? next.start.toISOString() : null, endDate: next ? next.end.toISOString() : null };
       });
-    const t = (ev) => (ev.startDate ? new Date(ev.startDate).getTime() : Infinity);
-    return list.sort((a, b) => t(a) - t(b));
+    // Upcoming first (soonest first), then past (most recent first), dateless last.
+    const now = Date.now();
+    const t = (ev) => (ev.startDate ? new Date(ev.startDate).getTime() : NaN);
+    const rank = (ev) => (Number.isNaN(t(ev)) ? 2 : t(ev) >= now ? 0 : 1);
+    return list.sort((a, b) => rank(a) - rank(b) || (rank(a) === 0 ? t(a) - t(b) : rank(a) === 1 ? t(b) - t(a) : 0));
   }
 
   async function getEventBySlugOrId(key) {

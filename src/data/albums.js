@@ -100,6 +100,32 @@
         'يعرّف أعضاؤنا ببلدانهم: الثقافة والتاريخ والحياة اليومية.',
         'Os nossos membros apresentam os seus países: cultura, história e vida quotidiana.'
       )
+    },
+    {
+      id: 'alb-aksam-yemegi',
+      slug: 'birlikte-aksam-yemegi',
+      order: 7,
+      date: '2025-03-09',
+      coverMediaId: 'med-aksam-02',
+      title: L('Dinner Together', 'Dîner ensemble', 'Birlikte Akşam Yemeği', 'عشاء جماعي', 'Jantar em Conjunto'),
+      description: L('Members and friends sharing a meal at a restaurant in Çanakkale, before the club was founded.', 'Des membres et des amis partagent un repas dans un restaurant de Çanakkale, avant la fondation du club.', 'Kulüp kurulmadan önce üyelerimiz ve arkadaşlarımızla Çanakkale’de bir restoranda birlikte yediğimiz akşam yemeği.', 'أعضاء وأصدقاء يتشاركون وجبة في مطعم بتشاناكالي، قبل تأسيس النادي.', 'Membros e amigos partilham uma refeição num restaurante em Çanakkale, antes da fundação do clube.')
+    },
+    {
+      id: 'alb-tomer-mezuniyeti',
+      slug: 'tomer-mezuniyeti-2025',
+      order: 8,
+      coverMediaId: 'med-tomer-02',
+      title: L('TÖMER Graduation 2025', 'Remise des diplômes du TÖMER 2025', 'TÖMER Mezuniyeti 2025', 'حفل تخرج TÖMER 2025', 'Formatura do TÖMER 2025'),
+      description: L('Friends from our community receiving their diplomas at the ÇOMÜ TÖMER graduation ceremony.', 'Des amis de notre communauté reçoivent leur diplôme lors de la cérémonie de remise des diplômes du TÖMER de l’ÇOMÜ.', 'Topluluğumuzdan arkadaşlarımızın ÇOMÜ TÖMER mezuniyet töreninde diplomalarını aldığı gün.', 'أصدقاء من مجتمعنا يتسلمون شهاداتهم في حفل تخرج TÖMER بجامعة ÇOMÜ.', 'Amigos da nossa comunidade recebem os seus diplomas na cerimónia de formatura do TÖMER da ÇOMÜ.')
+    },
+    {
+      id: 'alb-kahvalti',
+      slug: 'kahvalti-bulusmasi-2025',
+      order: 9,
+      date: '2025-11-01',
+      coverMediaId: 'med-kahvalti-01',
+      title: L('Breakfast Gathering', 'Petit-déjeuner convivial', 'Kahvaltı Buluşması', 'لقاء الفطور', 'Pequeno-almoço de Convívio'),
+      description: L('A breakfast that brought members, friends and guests together on 1 November 2025.', 'Un petit-déjeuner qui a réuni membres, amis et invités le 1er novembre 2025.', '1 Kasım 2025’te üyelerimizi, arkadaşlarımızı ve misafirlerimizi bir araya getiren kahvaltı.', 'فطور جمع الأعضاء والأصدقاء والضيوف في 1 نوفمبر 2025.', 'Um pequeno-almoço que reuniu membros, amigos e convidados a 1 de novembro de 2025.')
     }
   ];
 
@@ -151,6 +177,10 @@
       L('Speaking Club around the table', 'Speaking Club autour de la table', 'Masa etrafında Speaking Club', 'نادي المحادثة حول الطاولة', 'Speaking Club à volta da mesa'),
       L('Students seated around a U-shaped table in a meeting room during a speaking session.', 'Des étudiants assis autour d’une table en U dans une salle de réunion pendant une séance de conversation.', 'Konuşma oturumunda toplantı salonundaki U masanın etrafında oturan öğrenciler.', 'طلاب يجلسون حول طاولة على شكل U في قاعة اجتماعات خلال جلسة محادثة.', 'Estudantes sentados à volta de uma mesa em U numa sala de reuniões durante uma sessão de conversação.'),
       'center 58%'],
+    ['med-dil-07', 'alb-dil-dersleri', 'dil-dersleri-07.webp', false,
+      L('A dialogue exercise in class', 'Un exercice de dialogue en cours', 'Derste diyalog çalışması', 'تمرين حوار في الدرس', 'Um exercício de diálogo na aula'),
+      L('An instructor stands beside a projected restaurant dialogue exercise, with a flip chart in the background.', 'Un animateur se tient à côté d’un exercice de dialogue au restaurant projeté au mur, avec un tableau de papier en arrière-plan.', 'Bir eğitmen, duvara yansıtılmış restoran temalı diyalog alıştırmasının yanında duruyor; arkada bir yazı tahtası var.', 'مدرّس يقف بجانب تمرين حوار عن المطعم معروض على الحائط، وخلفه لوح ورقي.', 'Um formador junto a um exercício de diálogo num restaurante projetado na parede, com um quadro de papel ao fundo.'),
+      'center 40%'],
 
     ['med-doga-01', 'alb-doga-gezisi', 'doga-gezisi-01.webp', false,
       L('Group photo in the forest', 'Photo de groupe en forêt', 'Ormanda toplu fotoğraf', 'صورة جماعية في الغابة', 'Fotografia de grupo na floresta'),
@@ -173,6 +203,10 @@
       L('After the ceremony', 'Après la cérémonie', 'Tören sonrası', 'بعد الحفل', 'Depois da cerimónia'),
       L('Four students standing outdoors, two of them holding certificates.', 'Quatre étudiants en plein air, dont deux tiennent un certificat.', 'Açık havada duran dört öğrenci; ikisinin elinde sertifika var.', 'أربعة طلاب في الهواء الطلق، اثنان منهم يحملان شهادات.', 'Quatro estudantes ao ar livre, dois deles com certificados.'),
       'center 48%'],
+    ['med-sertifika-03', 'alb-sertifika', 'sertifika-03.webp', false,
+      L('Certificates by the sea', 'Certificats au bord de la mer', 'Deniz kenarında sertifikalarla', 'الشهادات على شاطئ البحر', 'Certificados à beira-mar'),
+      L('Six students standing on rocks by the sea at sunset, one of them holding a certificate.', 'Six étudiants debout sur des rochers au bord de la mer au coucher du soleil, l’un d’eux tenant un certificat.', 'Gün batımında deniz kenarındaki kayalarda duran altı öğrenci; biri elinde sertifika tutuyor.', 'ستة طلاب يقفون على الصخور عند البحر وقت الغروب، أحدهم يحمل شهادة.', 'Seis estudantes de pé sobre rochas à beira-mar ao pôr do sol, um deles com um certificado.'),
+      'center 62%'],
 
     ['med-futbol-01', 'alb-futbol', 'futbol-01.webp', true,
       L('Football night group photo', 'Photo de groupe de la soirée football', 'Futbol buluşmasından toplu fotoğraf', 'صورة جماعية من لقاء كرة القدم', 'Fotografia de grupo do encontro de futebol'),
@@ -181,7 +215,37 @@
 
     ['med-ulke-01', 'alb-ulke-tanitimi', 'ulke-tanitimi-01.webp', false,
       L('Members at the country presentation', 'Des membres lors de la présentation de pays', 'Ülke tanıtımı etkinliğinde üyelerimiz', 'أعضاؤنا في فعالية التعريف بالبلدان', 'Membros na apresentação de país'),
-      L('A group of members posing together in a meeting room.', 'Un groupe de membres posant ensemble dans une salle de réunion.', 'Bir toplantı salonunda birlikte poz veren bir grup üye.', 'مجموعة من الأعضاء معاً في قاعة اجتماعات.', 'Um grupo de membros a posar juntos numa sala de reuniões.')]
+      L('A group of members posing together in a meeting room.', 'Un groupe de membres posant ensemble dans une salle de réunion.', 'Bir toplantı salonunda birlikte poz veren bir grup üye.', 'مجموعة من الأعضاء معاً في قاعة اجتماعات.', 'Um grupo de membros a posar juntos numa sala de reuniões.'),
+      'center 36%'],
+    ['med-ulke-02', 'alb-ulke-tanitimi', 'ulke-tanitimi-02.webp', false,
+      L('A member presents their country', 'Un membre présente son pays', 'Bir üyemiz ülkesini tanıtıyor', 'عضو يعرّف ببلده', 'Um membro apresenta o seu país'),
+      L('Seen from behind a laptop, a member presents slides about their country’s location and flag to guests seated around the room.', 'Vu depuis l’arrière d’un ordinateur portable, un membre présente des diapositives sur la situation et le drapeau de son pays à des invités assis autour de la salle.', 'Dizüstü bilgisayarın arkasından görünen bir üye, salonda oturan misafirlere ülkesinin konumunu ve bayrağını anlatan slaytları sunuyor.', 'من خلف حاسوب محمول، يعرض عضو شرائح عن موقع بلده وعلمه على ضيوف يجلسون في أرجاء القاعة.', 'Visto de trás de um portátil, um membro apresenta diapositivos sobre a localização e a bandeira do seu país a convidados sentados à volta da sala.'),
+      'center 50%'],
+
+    ['med-aksam-01', 'alb-aksam-yemegi', 'aksam-yemegi-01.webp', false,
+      L('Around the dinner table', 'Autour de la table', 'Akşam yemeği masasında', 'حول مائدة العشاء', 'À volta da mesa de jantar'),
+      L('Four students seated side by side at a restaurant table with salads and drinks.', 'Quatre étudiants assis côte à côte à une table de restaurant, avec des salades et des boissons.', 'Salata ve içeceklerle dolu bir restoran masasında yan yana oturan dört öğrenci.', 'أربعة طلاب يجلسون جنباً إلى جنب إلى طاولة مطعم عليها سلطات ومشروبات.', 'Quatro estudantes sentados lado a lado a uma mesa de restaurante, com saladas e bebidas.'),
+      'center 50%'],
+    ['med-aksam-02', 'alb-aksam-yemegi', 'aksam-yemegi-02.webp', false,
+      L('A long table of members and friends', 'Une longue table de membres et d’amis', 'Üyeler ve arkadaşlarla uzun bir sofra', 'مائدة طويلة من الأعضاء والأصدقاء', 'Uma longa mesa de membros e amigos'),
+      L('A long restaurant table lined with students on both sides, with plates, salads and drinks.', 'Une longue table de restaurant bordée d’étudiants des deux côtés, avec assiettes, salades et boissons.', 'İki yanında öğrencilerin oturduğu, tabak, salata ve içeceklerle dolu uzun bir restoran masası.', 'طاولة مطعم طويلة يجلس الطلاب على جانبيها، وعليها أطباق وسلطات ومشروبات.', 'Uma longa mesa de restaurante com estudantes dos dois lados, pratos, saladas e bebidas.'),
+      'center 45%'],
+    ['med-tomer-01', 'alb-tomer-mezuniyeti', 'tomer-mezuniyeti-01.webp', false,
+      L('Celebrating on stage after the ceremony', 'Fête sur scène après la cérémonie', 'Tören sonrası sahnede kutlama', 'احتفال على المسرح بعد الحفل', 'Celebração no palco depois da cerimónia'),
+      L('Five smiling students in a selfie on a stage, two of them holding rolled diplomas.', 'Cinq étudiants souriants dans un selfie sur scène, deux d’entre eux tenant un diplôme roulé.', 'Sahnede özçekim yapan beş gülümseyen öğrenci; ikisinin elinde rulo diploma var.', 'خمسة طلاب مبتسمين في صورة سيلفي على المسرح، اثنان منهم يحملان شهادتين ملفوفتين.', 'Cinco estudantes sorridentes numa selfie em palco, dois deles com diplomas enrolados.'),
+      'center 40%'],
+    ['med-tomer-02', 'alb-tomer-mezuniyeti', 'tomer-mezuniyeti-02.webp', false,
+      L('Graduates with their diplomas', 'Les diplômés avec leur diplôme', 'Diplomalarıyla mezunlar', 'الخريجون مع شهاداتهم', 'Os formados com os seus diplomas'),
+      L('A group of students posing on a stage, some holding rolled diplomas.', 'Un groupe d’étudiants posant sur scène, certains tenant un diplôme roulé.', 'Sahnede poz veren bir grup öğrenci; bazılarının elinde rulo diploma var.', 'مجموعة من الطلاب على المسرح، بعضهم يحمل شهادات ملفوفة.', 'Um grupo de estudantes em palco, alguns com diplomas enrolados.'),
+      'center 38%'],
+    ['med-kahvalti-01', 'alb-kahvalti', 'kahvalti-01.webp', false,
+      L('Group photo at the breakfast', 'Photo de groupe au petit-déjeuner', 'Kahvaltıdan toplu fotoğraf', 'صورة جماعية في الفطور', 'Fotografia de grupo no pequeno-almoço'),
+      L('A large group of students and guests posing in front of a decorated banner with balloons.', 'Un grand groupe d’étudiants et d’invités posant devant une banderole décorée de ballons.', 'Balonlarla süslenmiş bir pano önünde poz veren kalabalık bir öğrenci ve misafir grubu.', 'مجموعة كبيرة من الطلاب والضيوف أمام لافتة مزينة بالبالونات.', 'Um grande grupo de estudantes e convidados diante de um painel decorado com balões.'),
+      'center 45%'],
+    ['med-kahvalti-02', 'alb-kahvalti', 'kahvalti-02.webp', false,
+      L('Around the breakfast table', 'Autour de la table du petit-déjeuner', 'Kahvaltı masasında', 'حول مائدة الفطور', 'À volta da mesa do pequeno-almoço'),
+      L('Students seated along a long breakfast table in a meeting room.', 'Des étudiants assis le long d’une grande table de petit-déjeuner dans une salle de réunion.', 'Bir toplantı salonunda uzun kahvaltı masası boyunca oturan öğrenciler.', 'طلاب يجلسون على طول مائدة فطور طويلة في قاعة اجتماعات.', 'Estudantes sentados ao longo de uma grande mesa de pequeno-almoço numa sala de reuniões.'),
+      'center 60%'],
   ];
 
   global.COMU_AFRO.CONTENT.albums = function () {

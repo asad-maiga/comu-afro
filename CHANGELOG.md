@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The published pages carry a Content Security Policy: scripts only from the site itself, form data only to Formspree, no plugins or frames; the build refuses pages with inline scripts. Pages also limit the referrer to the site address.
 
 ### Changed
+- Events: past events are listed most recent first.
 - Events: the four language classes are now one event, "Foreign Language Classes & Speaking Club" (Tuesday to Friday, 17:30–19:30), without naming which language is taught on which day. Old per-language addresses open the new event.
 - Contact: the call button was removed at the club's request; WhatsApp, email and Instagram remain.
 - Cropped photos in cards and thumbnails keep the important part in view: each photo, and each activity card, can set its own focus point.
@@ -21,6 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The home page carousel opens with the ÇOMÜ Rector's visit to the club stand during the promotion days.
 
 ### Added
+- Gallery and events: Dinner Together (March 2025), TÖMER Graduation 2025, Extracurricular Activity Certificates 2025 and Breakfast Gathering (1 November 2025), tagged "Before the club's founding". New photos for the certificate, language class and country presentation albums.
+- Events can give just a day (`2025-11-01`) or a year (`2025`) when the exact time is unknown.
 - Events: the weekly language classes and Speaking Club at Terzioğlu Genç Ofis (Tuesday to Friday, 17:30–19:30) and the Club Promotion Days. Weekly events show their next session and have a registration form.
 - Photos on the home page and activity cards open in the photo viewer.
 - The 404 page asks search engines not to index it.

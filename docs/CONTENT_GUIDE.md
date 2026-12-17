@@ -50,6 +50,8 @@ return [
   ```
   The language classes are one event, "Foreign Language Classes & Speaking Club", held Tuesday to Friday; on purpose it does not say which language is taught on which day. To change the days or time, edit its `recurrence`; to pause it (e.g. for the semester break), set its `status` to `'draft'`. Old addresses can be kept working by listing them in `aliases`.
 - **An event with no known date** can leave out `startDate`; it is listed as a past event without a date.
+- **Only the day or the year is known:** write `startDate: '2025-11-01'` or `startDate: '2025'`; the site shows just the date or the year.
+- **Events before the founding date** (`foundedDate` in `settings.js`) are tagged "Before the club's founding" automatically. Past events are listed most recent first.
 - Publish only events **approved by the Club Advisor and the university**.
 
 ## Adding an announcement
