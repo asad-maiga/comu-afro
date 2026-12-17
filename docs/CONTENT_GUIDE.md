@@ -45,9 +45,10 @@ return [
 - Past events are listed under "past" automatically.
 - **Weekly events** (such as the language classes) use `recurrence` instead of `startDate`; the site shows "Every Tuesday · 17:30–19:30" and works out the next session by itself:
   ```js
-  recurrence: { weekday: 2, start: '17:30', end: '19:30' }, // weekday: 0 Sunday, 1 Monday … 6 Saturday
+  recurrence: { weekday: 2, start: '17:30', end: '19:30' },          // one day: 0 Sunday, 1 Monday … 6 Saturday
+  recurrence: { weekdays: [2, 3, 4, 5], start: '17:30', end: '19:30' }, // several days: shown as "Tuesday to Friday"
   ```
-  The four language classes share one helper, `languageClass(...)`, at the top of the file; to change a day or time, edit that one line. To pause a class (e.g. for the semester break), put `//` at the start of its `languageClass(...)` lines; remove the `//` to bring it back.
+  The language classes are one event, "Foreign Language Classes & Speaking Club", held Tuesday to Friday; on purpose it does not say which language is taught on which day. To change the days or time, edit its `recurrence`; to pause it (e.g. for the semester break), set its `status` to `'draft'`. Old addresses can be kept working by listing them in `aliases`.
 - **An event with no known date** can leave out `startDate`; it is listed as a past event without a date.
 - Publish only events **approved by the Club Advisor and the university**.
 

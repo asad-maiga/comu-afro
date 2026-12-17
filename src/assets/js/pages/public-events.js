@@ -23,6 +23,15 @@
     pt: (day) => (/^(sábado|domingo)$/i.test(day) ? 'Todos os ' + day + 's' : 'Todas as semanas, à ' + day)
   };
 
+  // Consecutive days, e.g. Tuesday to Friday.
+  const DAY_RANGE = {
+    en: (a, b) => a + ' to ' + b,
+    fr: (a, b) => 'Du ' + a + ' au ' + b,
+    tr: (a, b) => a + '–' + b,
+    ar: (a, b) => 'من ' + a + ' إلى ' + b,
+    pt: (a, b) => 'De ' + a + ' a ' + b
+  };
+
   /** Weekday name in the page language (0 = Sunday). 4 Jan 1970 was a Sunday. */
   const weekdayName = (weekday, lang) =>
     new Intl.DateTimeFormat(global.COMU_AFRO.CONFIG.languageMeta[lang]?.intl || 'en-GB', { weekday: 'long', timeZone: 'UTC' })
@@ -32,7 +41,14 @@
   function whenText(ev, lang) {
     if (ev.recurrence) {
       const r = ev.recurrence;
-      return `${(EVERY[lang] || EVERY.en)(weekdayName(r.weekday, lang))} · ${r.start}–${r.end}`;
+      const days = Array.isArray(r.weekdays) ? r.weekdays : [r.weekday];
+      const consecutive = days.every((d, i) => i === 0 || d === days[i - 1] + 1);
+      const dayText = days.length === 1
+        ? (EVERY[lang] || EVERY.en)(weekdayName(days[0], lang))
+        : consecutive
+          ? (DAY_RANGE[lang] || DAY_RANGE.en)(weekdayName(days[0], lang), weekdayName(days[days.length - 1], lang))
+          : days.map((d) => weekdayName(d, lang)).join(', ');
+      return `${dayText} · ${r.start}–${r.end}`;
     }
     return ev.startDate ? D.formatDate(ev.startDate, lang, true) : '';
   }

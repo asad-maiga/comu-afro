@@ -67,13 +67,14 @@
    * A session counts until its end time has passed.
    */
   const TR_OFFSET_MS = 3 * 3600 * 1000;
-  function nextWeekly({ weekday, start, end }, now = new Date()) {
+  function nextWeekly({ weekday, weekdays, start, end }, now = new Date()) {
+    const days = Array.isArray(weekdays) ? weekdays : [weekday];
     const [sh, sm] = start.split(':').map(Number);
     const [eh, em] = end.split(':').map(Number);
     const local = new Date(now.getTime() + TR_OFFSET_MS);
     for (let i = 0; i < 8; i++) {
       const y = local.getUTCFullYear(), mo = local.getUTCMonth(), d = local.getUTCDate() + i;
-      if (new Date(Date.UTC(y, mo, d)).getUTCDay() !== weekday) continue;
+      if (!days.includes(new Date(Date.UTC(y, mo, d)).getUTCDay())) continue;
       if (Date.UTC(y, mo, d, eh, em) - TR_OFFSET_MS <= now.getTime()) continue;
       return {
         start: new Date(Date.UTC(y, mo, d, sh, sm) - TR_OFFSET_MS),
@@ -102,7 +103,7 @@
 
   async function getEventBySlugOrId(key) {
     const list = await getEvents();
-    return list.find((e) => e.slug === key || e.id === key) || null;
+    return list.find((e) => e.slug === key || e.id === key || (e.aliases || []).includes(key)) || null;
   }
 
   async function getAlbums() {

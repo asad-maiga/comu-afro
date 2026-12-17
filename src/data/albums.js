@@ -38,11 +38,11 @@
       coverMediaId: 'med-dil-01',
       title: L('Language Classes & Speaking Club', 'Cours de langues & Speaking Club', 'Yabancı Dil Dersleri ve Speaking Club', 'دروس اللغات ونادي المحادثة', 'Aulas de Línguas e Speaking Club'),
       description: L(
-        'English, French, Arabic and Portuguese classes and conversation practice for ÇOMÜ students, organised with Genç Ofis.',
-        'Cours d’anglais, de français, d’arabe et de portugais et pratique de la conversation pour les étudiants de ÇOMÜ, organisés avec Genç Ofis.',
-        'Genç Ofis iş birliğiyle ÇOMÜ öğrencilerine yönelik İngilizce, Fransızca, Arapça ve Portekizce dersleri ile konuşma pratiği.',
-        'دروس في الإنجليزية والفرنسية والعربية والبرتغالية وتدريب على المحادثة لطلاب ÇOMÜ، بالتعاون مع Genç Ofis.',
-        'Aulas de inglês, francês, árabe e português e prática de conversação para estudantes da ÇOMÜ, organizadas com o Genç Ofis.'
+        'Foreign language classes and conversation practice for ÇOMÜ students, organised with Genç Ofis.',
+        'Cours de langues étrangères et pratique de la conversation pour les étudiants de ÇOMÜ, organisés avec Genç Ofis.',
+        'Genç Ofis iş birliğiyle ÇOMÜ öğrencilerine yönelik yabancı dil dersleri ve konuşma pratiği.',
+        'دروس في اللغات الأجنبية وتدريب على المحادثة لطلاب ÇOMÜ، بالتعاون مع Genç Ofis.',
+        'Aulas de línguas estrangeiras e prática de conversação para estudantes da ÇOMÜ, organizadas com o Genç Ofis.'
       )
     },
     {

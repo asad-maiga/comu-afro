@@ -23,9 +23,12 @@
  *   }
  *
  * A weekly event uses `recurrence` instead of `startDate`; the site works out
- * the next session by itself (weekday: 0 Sunday, 1 Monday … 6 Saturday):
+ * the next session by itself (0 Sunday, 1 Monday … 6 Saturday):
  *
- *     recurrence: { weekday: 2, start: '17:30', end: '19:30' },
+ *     recurrence: { weekday: 2, start: '17:30', end: '19:30' },          // one day a week
+ *     recurrence: { weekdays: [2, 3, 4, 5], start: '17:30', end: '19:30' }, // several days
+ *
+ * `aliases` lists old slugs that should still open the event.
  *
  * Missing languages fall back to English, so tr + en is enough to start.
  */
@@ -42,57 +45,45 @@
     pt: 'Genç Ofis de Terzioğlu (gabinete da juventude), Çanakkale'
   };
 
-  // Weekly language class + Speaking Club, held with Genç Ofis.
-  // name: the language in each page language; day: the weekday in each language.
-  function languageClass(id, weekday, coverMediaId, name, day) {
-    return {
-      id: 'evt-' + id,
-      slug: id,
-      category: 'academic',
-      status: 'published',
-      allowRegistration: true,
-      recurrence: { weekday, start: '17:30', end: '19:30' },
-      location: GENC_OFIS,
-      title: {
-        en: name.en + ' Class & Speaking Club',
-        fr: 'Cours de ' + name.fr + ' et Speaking Club',
-        tr: name.tr + ' Dersi ve Speaking Club',
-        ar: 'درس ' + name.ar + ' ونادي المحادثة',
-        pt: 'Aula de ' + name.pt + ' e Speaking Club'
-      },
-      summary: {
-        en: `Every ${day.en}, 17:30–19:30: a lesson in ${name.en} followed by conversation practice, at Terzioğlu Genç Ofis.`,
-        fr: `Chaque ${day.fr}, de 17 h 30 à 19 h 30 : un cours de ${name.fr} suivi d’une pratique de conversation, au Genç Ofis de Terzioğlu.`,
-        tr: `Her ${day.tr} 17:30–19:30 arasında Terzioğlu Genç Ofis’te ${name.trLower} dersi ve konuşma pratiği.`,
-        ar: `كل ${day.ar} من 17:30 إلى 19:30: درس ${name.ar} يليه تدريب على المحادثة، في مكتب الشباب بترزي أوغلو.`,
-        pt: `Todas as semanas, à ${day.pt}, das 17h30 às 19h30: aula de ${name.pt} seguida de prática de conversação, no Genç Ofis de Terzioğlu.`
-      },
-      description: {
-        en: `ÇOMÜ AFRO runs these sessions together with Genç Ofis. Each session starts with a lesson in ${name.en} and continues as a Speaking Club, where participants practise speaking in small groups. For ÇOMÜ students. Register below so the club can keep you informed of any change.`,
-        fr: `ÇOMÜ AFRO organise ces séances avec le Genç Ofis. Chaque séance commence par un cours de ${name.fr} et se poursuit en Speaking Club, où les participants s’exercent à parler en petits groupes. Destiné aux étudiants de l’ÇOMÜ. Inscrivez-vous ci-dessous pour être informé de tout changement.`,
-        tr: `ÇOMÜ AFRO bu oturumları Genç Ofis ile birlikte düzenliyor. Her oturum ${name.trLower} dersiyle başlar ve Speaking Club ile devam eder; katılımcılar küçük gruplarda konuşma pratiği yapar. ÇOMÜ öğrencilerine yöneliktir. Değişikliklerden haberdar olmak için aşağıdan kayıt olabilirsiniz.`,
-        ar: `ينظّم نادي ÇOMÜ AFRO هذه الجلسات بالتعاون مع مكتب الشباب (Genç Ofis). تبدأ كل جلسة بدرس ${name.ar} ثم تستمر كنادي للمحادثة يتدرّب فيه المشاركون على التحدث في مجموعات صغيرة. موجّهة لطلاب جامعة ÇOMÜ. سجّل أدناه ليبلغك النادي بأي تغيير.`,
-        pt: `O ÇOMÜ AFRO organiza estas sessões com o Genç Ofis. Cada sessão começa com uma aula de ${name.pt} e continua como Speaking Club, onde os participantes praticam a conversação em pequenos grupos. Destinado a estudantes da ÇOMÜ. Inscreva-se abaixo para ser informado de qualquer alteração.`
-      },
-      coverMediaId,
-      albumId: 'alb-dil-dersleri'
-    };
-  }
-
   global.COMU_AFRO.CONTENT.events = function () {
     return [
-      languageClass('fransizca-dersi-speaking-club', 2, 'med-dil-05',
-        { en: 'French', fr: 'français', tr: 'Fransızca', trLower: 'Fransızca', ar: 'اللغة الفرنسية', pt: 'francês' },
-        { en: 'Tuesday', fr: 'mardi', tr: 'salı', ar: 'ثلاثاء', pt: 'terça-feira' }),
-      languageClass('ingilizce-dersi-speaking-club', 3, 'med-dil-02',
-        { en: 'English', fr: 'anglais', tr: 'İngilizce', trLower: 'İngilizce', ar: 'اللغة الإنجليزية', pt: 'inglês' },
-        { en: 'Wednesday', fr: 'mercredi', tr: 'çarşamba', ar: 'أربعاء', pt: 'quarta-feira' }),
-      languageClass('arapca-dersi-speaking-club', 4, 'med-dil-04',
-        { en: 'Arabic', fr: 'arabe', tr: 'Arapça', trLower: 'Arapça', ar: 'اللغة العربية', pt: 'árabe' },
-        { en: 'Thursday', fr: 'jeudi', tr: 'perşembe', ar: 'خميس', pt: 'quinta-feira' }),
-      languageClass('portekizce-dersi-speaking-club', 5, 'med-dil-01',
-        { en: 'Portuguese', fr: 'portugais', tr: 'Portekizce', trLower: 'Portekizce', ar: 'اللغة البرتغالية', pt: 'português' },
-        { en: 'Friday', fr: 'vendredi', tr: 'cuma', ar: 'جمعة', pt: 'sexta-feira' }),
+      // Weekly foreign-language classes + Speaking Club with Genç Ofis, Tuesday to Friday.
+      // Which language is taught on which day is not listed on purpose.
+      // To pause the classes, set status to 'draft'.
+      {
+        id: 'evt-dil-dersleri-speaking-club',
+        slug: 'dil-dersleri-speaking-club',
+        // Earlier per-language addresses still open this event.
+        aliases: ['fransizca-dersi-speaking-club', 'ingilizce-dersi-speaking-club', 'arapca-dersi-speaking-club', 'portekizce-dersi-speaking-club'],
+        category: 'academic',
+        status: 'published',
+        allowRegistration: true,
+        recurrence: { weekdays: [2, 3, 4, 5], start: '17:30', end: '19:30' },
+        location: GENC_OFIS,
+        title: {
+          en: 'Foreign Language Classes & Speaking Club',
+          fr: 'Cours de langues étrangères et Speaking Club',
+          tr: 'Yabancı Dil Dersleri ve Speaking Club',
+          ar: 'دروس اللغات الأجنبية ونادي المحادثة',
+          pt: 'Aulas de Línguas Estrangeiras e Speaking Club'
+        },
+        summary: {
+          en: 'Tuesday to Friday, 17:30–19:30: foreign language lessons followed by conversation practice, at Terzioğlu Genç Ofis.',
+          fr: 'Du mardi au vendredi, de 17 h 30 à 19 h 30 : cours de langues étrangères suivis d’une pratique de conversation, au Genç Ofis de Terzioğlu.',
+          tr: 'Salıdan cumaya her gün 17:30–19:30 arasında Terzioğlu Genç Ofis’te yabancı dil dersleri ve konuşma pratiği.',
+          ar: 'من الثلاثاء إلى الجمعة، من 17:30 إلى 19:30: دروس في اللغات الأجنبية يليها تدريب على المحادثة، في مكتب الشباب بترزي أوغلو.',
+          pt: 'De terça a sexta-feira, das 17h30 às 19h30: aulas de línguas estrangeiras seguidas de prática de conversação, no Genç Ofis de Terzioğlu.'
+        },
+        description: {
+          en: 'ÇOMÜ AFRO runs these sessions together with Genç Ofis. Each session starts with a foreign language lesson and continues as a Speaking Club for conversation practice. For ÇOMÜ students. Register below so the club can keep you informed of any change.',
+          fr: 'ÇOMÜ AFRO organise ces séances avec le Genç Ofis. Chaque séance commence par un cours de langue étrangère et se poursuit en Speaking Club pour pratiquer la conversation. Destiné aux étudiants de l’ÇOMÜ. Inscrivez-vous ci-dessous pour être informé de tout changement.',
+          tr: 'ÇOMÜ AFRO bu oturumları Genç Ofis ile birlikte düzenliyor. Her oturum bir yabancı dil dersiyle başlar ve konuşma pratiği için Speaking Club ile devam eder. ÇOMÜ öğrencilerine yöneliktir. Değişikliklerden haberdar olmak için aşağıdan kayıt olabilirsiniz.',
+          ar: 'ينظّم نادي ÇOMÜ AFRO هذه الجلسات بالتعاون مع مكتب الشباب (Genç Ofis). تبدأ كل جلسة بدرس في لغة أجنبية ثم تستمر كنادي للمحادثة للتدرّب على الكلام. مخصّصة لطلاب جامعة تشاناكالي 18 مارس. سجّل أدناه ليُبلغك النادي بأي تغيير.',
+          pt: 'O ÇOMÜ AFRO organiza estas sessões com o Genç Ofis. Cada sessão começa com uma aula de língua estrangeira e continua como Speaking Club para praticar a conversação. Destinado a estudantes da ÇOMÜ. Inscreva-se abaixo para ser informado de qualquer alteração.'
+        },
+        coverMediaId: 'med-dil-02',
+        albumId: 'alb-dil-dersleri'
+      },
       {
         id: 'evt-kulup-tanitim-gunleri',
         slug: 'kulup-tanitim-gunleri',

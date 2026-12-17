@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The published pages carry a Content Security Policy: scripts only from the site itself, form data only to Formspree, no plugins or frames; the build refuses pages with inline scripts. Pages also limit the referrer to the site address.
 
 ### Changed
+- Events: the four language classes are now one event, "Foreign Language Classes & Speaking Club" (Tuesday to Friday, 17:30–19:30), without naming which language is taught on which day. Old per-language addresses open the new event.
 - Contact: the call button was removed at the club's request; WhatsApp, email and Instagram remain.
 - Cropped photos in cards and thumbnails keep the important part in view: each photo, and each activity card, can set its own focus point.
 - Pages load only the content files they use; page titles and descriptions are clearer.
@@ -20,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The home page carousel opens with the ÇOMÜ Rector's visit to the club stand during the promotion days.
 
 ### Added
-- Events: the weekly language classes and Speaking Club at Terzioğlu Genç Ofis (French on Tuesday, English on Wednesday, Arabic on Thursday, Portuguese on Friday, 17:30–19:30) and the Club Promotion Days. Weekly events show their next session and have a registration form.
+- Events: the weekly language classes and Speaking Club at Terzioğlu Genç Ofis (Tuesday to Friday, 17:30–19:30) and the Club Promotion Days. Weekly events show their next session and have a registration form.
 - Photos on the home page and activity cards open in the photo viewer.
 - The 404 page asks search engines not to index it.
 - The club's real photos: 18 photos in 6 albums (promotion days, language classes and Speaking Club, nature trip, certificate ceremony, football, country presentation). The home page, activity cards and gallery use them.

@@ -45,18 +45,18 @@
           pt: 'Programa de Línguas e Intercâmbio'
         },
         summary: {
-          en: 'Weekly English, French, Arabic, and Portuguese classes and Speaking Club with ÇOMÜ Genç Ofis.',
-          fr: 'Cours hebdomadaires et Speaking Club en anglais, français, arabe et portugais avec Genç Ofis.',
-          tr: 'ÇOMÜ Genç Ofis iş birliğiyle haftalık İngilizce, Fransızca, Arapça ve Portekizce dersleri ile Speaking Club.',
-          ar: 'دروس أسبوعية ونادي محادثة بالإنجليزية والفرنسية والعربية والبرتغالية بالتعاون مع Genç Ofis.',
-          pt: 'Aulas semanais e Speaking Club de inglês, francês, árabe e português com o Genç Ofis da ÇOMÜ.'
+          en: 'Weekly foreign language classes and Speaking Club with ÇOMÜ Genç Ofis.',
+          fr: 'Cours de langues étrangères hebdomadaires et Speaking Club avec Genç Ofis.',
+          tr: 'ÇOMÜ Genç Ofis iş birliğiyle haftalık yabancı dil dersleri ve Speaking Club.',
+          ar: 'دروس أسبوعية في اللغات الأجنبية ونادي محادثة بالتعاون مع Genç Ofis.',
+          pt: 'Aulas semanais de línguas estrangeiras e Speaking Club com o Genç Ofis da ÇOMÜ.'
         },
         body: {
-          en: 'Through cooperation between ÇOMÜ AFRO and ÇOMÜ Genç Ofis, the club runs weekly language classes and Speaking Club conversation sessions in English, French, Arabic, and Portuguese alongside country presentations and peer exchange.',
-          fr: 'En coopération entre ÇOMÜ AFRO et ÇOMÜ Genç Ofis, le club organise des cours de langue hebdomadaires et des séances Speaking Club en anglais, français, arabe et portugais, ainsi que des présentations de pays.',
-          tr: 'ÇOMÜ AFRO ve ÇOMÜ Genç Ofis iş birliğiyle İngilizce, Fransızca, Arapça ve Portekizce alanlarında haftalık dil dersleri ve Speaking Club konuşma oturumlarının yanı sıra ülke tanıtımları ve kültür paylaşımı yürütülmektedir.',
-          ar: 'بالتعاون بين نادي ÇOMÜ AFRO ومكتب الشباب (ÇOMÜ Genç Ofis)، ينظّم النادي دروس لغات أسبوعية وجلسات نادي المحادثة باللغات الإنجليزية والفرنسية والعربية والبرتغالية إلى جانب التعريف بالبلدان والتبادل الطلابي.',
-          pt: 'Em cooperação entre o ÇOMÜ AFRO e o ÇOMÜ Genç Ofis, o clube realiza aulas semanais de línguas e sessões Speaking Club em inglês, francês, árabe e português, além de apresentações de países e partilha cultural.'
+          en: 'Through cooperation between ÇOMÜ AFRO and ÇOMÜ Genç Ofis, the club runs weekly foreign language classes and Speaking Club conversation sessions alongside country presentations and peer exchange.',
+          fr: 'En coopération entre ÇOMÜ AFRO et ÇOMÜ Genç Ofis, le club organise des cours de langues étrangères hebdomadaires et des séances Speaking Club, ainsi que des présentations de pays.',
+          tr: 'ÇOMÜ AFRO ve ÇOMÜ Genç Ofis iş birliğiyle haftalık yabancı dil dersleri ve Speaking Club konuşma oturumlarının yanı sıra ülke tanıtımları ve kültür paylaşımı yürütülmektedir.',
+          ar: 'بالتعاون بين نادي ÇOMÜ AFRO ومكتب الشباب (ÇOMÜ Genç Ofis)، ينظّم النادي دروسًا أسبوعية في اللغات الأجنبية وجلسات نادي المحادثة إلى جانب التعريف بالبلدان والتبادل الطلابي.',
+          pt: 'Em cooperação entre o ÇOMÜ AFRO e o ÇOMÜ Genç Ofis, o clube realiza aulas semanais de línguas estrangeiras e sessões Speaking Club, além de apresentações de países e partilha cultural.'
         }
       },
       {
