@@ -14,6 +14,35 @@
   };
   const categoryLabel = (cat, lang) => (CATEGORY_LABELS[cat] ? D.pickLocalized(CATEGORY_LABELS[cat], lang) : cat);
 
+  const WEEKLY = { en: 'Weekly', fr: 'Chaque semaine', tr: 'Her hafta', ar: 'أسبوعياً', pt: 'Semanal' };
+  const NEXT_SESSION = { en: 'Next session', fr: 'Prochaine séance', tr: 'Sonraki oturum', ar: 'الجلسة القادمة', pt: 'Próxima sessão' };
+  const EVERY = {
+    en: (day) => 'Every ' + day,
+    fr: (day) => 'Chaque ' + day,
+    tr: (day) => 'Her ' + day,
+    ar: (day) => 'كل يوم ' + day.replace(/^ال/, ''),
+    pt: (day) => 'Todas as semanas, ' + day
+  };
+
+  /** Weekday name in the page language (0 = Sunday). 4 Jan 1970 was a Sunday. */
+  const weekdayName = (weekday, lang) =>
+    new Intl.DateTimeFormat(global.COMU_AFRO.CONFIG.languageMeta[lang]?.intl || 'en-GB', { weekday: 'long', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(1970, 0, 4 + weekday)));
+
+  /** "Every Tuesday · 17:30–19:30", a formatted date, or '' for a dateless event. */
+  function whenText(ev, lang) {
+    if (ev.recurrence) {
+      const r = ev.recurrence;
+      return `${(EVERY[lang] || EVERY.en)(weekdayName(r.weekday, lang))} · ${r.start}–${r.end}`;
+    }
+    return ev.startDate ? D.formatDate(ev.startDate, lang, true) : '';
+  }
+
+  const isUpcomingEvent = (ev, now) => Boolean(ev.recurrence) || (ev.startDate ? new Date(ev.startDate) >= now : false);
+  const statusLabel = (ev, now, lang) =>
+    ev.recurrence ? D.pickLocalized(WEEKLY, lang)
+      : isUpcomingEvent(ev, now) ? I.t('events.statusUpcoming', lang) : I.t('events.statusPast', lang);
+
   async function renderEventsList() {
     const host = document.getElementById('main-content');
     if (!host) return;
@@ -42,7 +71,7 @@
       D.clear(resultsWrap);
       const q = state.query.trim().toLowerCase();
       const filtered = allEvents.filter((ev) => {
-        const isUpcoming = new Date(ev.startDate) >= now;
+        const isUpcoming = isUpcomingEvent(ev, now);
         if (state.timeframe === 'upcoming' && !isUpcoming) return false;
         if (state.timeframe === 'past' && isUpcoming) return false;
         if (state.category !== 'all' && ev.category !== state.category) return false;
@@ -65,8 +94,7 @@
 
       for (const ev of filtered) {
         const cover = await S.resolveMediaUrl(ev.coverMediaId);
-        const isUpcoming = new Date(ev.startDate) >= now;
-        const statusText = isUpcoming ? I.t('events.statusUpcoming', lang) : I.t('events.statusPast', lang);
+        const statusText = statusLabel(ev, now, lang);
 
         resultsWrap.appendChild(
           e('article', { className: 'event-item-card' }, [
@@ -83,7 +111,7 @@
                 e('p', { style: 'font-size:0.92rem;color:var(--color-ink-muted);', text: pick(ev.summary) })
               ]),
               e('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding-block-start:0.65rem;border-block-start:1px solid var(--color-border);' }, [
-                e('span', { style: 'font-family:var(--font-mono);font-size:0.78rem;color:var(--color-ink-muted);', text: `${D.formatDate(ev.startDate, lang, true)} · ${pick(ev.location)}` }),
+                e('span', { style: 'font-family:var(--font-mono);font-size:0.78rem;color:var(--color-ink-muted);', text: [whenText(ev, lang), pick(ev.location)].filter(Boolean).join(' · ') }),
                 e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), className: 'action-link', text: I.t('common.readMore', lang) + ' →' })
               ])
             ])
@@ -234,7 +262,7 @@
       subject: 'ÇOMÜ AFRO — Event registration: ' + D.pickLocalized(ev.title, 'en'),
       successKey: 'registerSuccess',
       status: statusBox,
-      extra: { event_id: ev.id, event_title: D.pickLocalized(ev.title, 'en'), event_date: ev.startDate }
+      extra: { event_id: ev.id, event_title: D.pickLocalized(ev.title, 'en'), event_date: ev.startDate || '' }
     });
 
     host.appendChild(
@@ -244,7 +272,10 @@
             e('a', { href: 'events.html', className: 'action-link', style: 'margin-block-end:1rem;', text: '← ' + I.t('events.title', lang) }),
             e('div', { style: 'margin-block-end:0.6rem;' }, [e('span', { className: 'tag tag--cobalt', text: categoryLabel(ev.category, lang) })]),
             e('h1', { className: 'page-header__title', text: pick(ev.title) }),
-            e('p', { className: 'page-header__lead', text: `${D.formatDate(ev.startDate, lang, true)} · ${pick(ev.location)}` })
+            e('p', { className: 'page-header__lead', text: [whenText(ev, lang), pick(ev.location)].filter(Boolean).join(' · ') }),
+            ev.recurrence && ev.startDate
+              ? e('p', { className: 'tag', text: `${D.pickLocalized(NEXT_SESSION, lang)}: ${D.formatDate(ev.startDate, lang, true)}` })
+              : null
           ]),
           e('div', { className: 'hero-media' }, [
             e('img', { src: cover, alt: pick(ev.title) })

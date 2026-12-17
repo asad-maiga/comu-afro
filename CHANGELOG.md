@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The home page carousel opens with the ÇOMÜ Rector's visit to the club stand during the promotion days.
 
 ### Added
+- Events: the weekly language classes and Speaking Club at Terzioğlu Genç Ofis (French on Tuesday, English on Wednesday, Arabic on Thursday, Portuguese on Friday, 17:30–19:30) and the Club Promotion Days. Weekly events show their next session and have a registration form.
+- Photos on the home page and activity cards open in the photo viewer.
 - The club's real photos: 18 photos in 6 albums (promotion days, language classes and Speaking Club, nature trip, certificate ceremony, football, country presentation). The home page, activity cards and gallery use them.
 - Privacy policy and KVKK information notice in five languages (KVKK Art. 10–11, Law 5651 site notice), with a table of contents and section links.
 - `npm run dev | check | build | preview` commands (no dependencies).

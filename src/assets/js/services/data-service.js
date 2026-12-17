@@ -61,9 +61,43 @@
     return readPageContent();
   }
 
+  /**
+   * Next session of a weekly event, as a Date. Türkiye has used a fixed UTC+3
+   * offset all year since 2016, so local times are converted with that offset.
+   * A session counts until its end time has passed.
+   */
+  const TR_OFFSET_MS = 3 * 3600 * 1000;
+  function nextWeekly({ weekday, start, end }, now = new Date()) {
+    const [sh, sm] = start.split(':').map(Number);
+    const [eh, em] = end.split(':').map(Number);
+    const local = new Date(now.getTime() + TR_OFFSET_MS);
+    for (let i = 0; i < 8; i++) {
+      const y = local.getUTCFullYear(), mo = local.getUTCMonth(), d = local.getUTCDate() + i;
+      if (new Date(Date.UTC(y, mo, d)).getUTCDay() !== weekday) continue;
+      if (Date.UTC(y, mo, d, eh, em) - TR_OFFSET_MS <= now.getTime()) continue;
+      return {
+        start: new Date(Date.UTC(y, mo, d, sh, sm) - TR_OFFSET_MS),
+        end: new Date(Date.UTC(y, mo, d, eh, em) - TR_OFFSET_MS)
+      };
+    }
+    return null;
+  }
+
+  /**
+   * Published events. A weekly event (`recurrence`) gets the date of its next
+   * session as `startDate`; an event without a date keeps `startDate: null` and
+   * counts as past. Sorted by date, dateless events last.
+   */
   async function getEvents() {
-    const list = readEvents().filter((ev) => ev.status === 'published');
-    return [...list].sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+    const list = readEvents()
+      .filter((ev) => ev.status === 'published')
+      .map((ev) => {
+        if (!ev.recurrence) return { ...ev, startDate: ev.startDate || null };
+        const next = nextWeekly(ev.recurrence);
+        return { ...ev, startDate: next ? next.start.toISOString() : null, endDate: next ? next.end.toISOString() : null };
+      });
+    const t = (ev) => (ev.startDate ? new Date(ev.startDate).getTime() : Infinity);
+    return list.sort((a, b) => t(a) - t(b));
   }
 
   async function getEventBySlugOrId(key) {
