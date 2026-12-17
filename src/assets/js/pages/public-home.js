@@ -210,8 +210,7 @@
         e('div', { className: 'container isa-who__grid' }, [
           e('figure', { className: 'double-frame' }, [
             S.zoomable(
-              e('img', {
-                src: whoPhoto ? whoPhoto.src : 'assets/images/photos/tanitim-gunleri-03.webp',
+              D.thumbImg(whoPhoto ? whoPhoto.src : 'assets/images/photos/tanitim-gunleri-03.webp', {
                 alt: whoPhoto ? pick(whoPhoto.alt) : '',
                 loading: 'lazy'
               }),
@@ -247,7 +246,7 @@
             onClick: () => S.openLightbox(carouselPhotos, idx, lang)
           },
           [
-            e('img', { src: item.src, alt: pick(item.alt), loading: 'lazy' }),
+            D.thumbImg(item.src, { alt: pick(item.alt), loading: 'lazy' }),
             e('div', { className: 'carousel-card__cap', text: pick(item.caption) })
           ]
         )
@@ -350,7 +349,7 @@
             e('div', { className: 'community-pass' }, [
               passSvg,
               e('div', { style: 'display:flex;align-items:center;gap:0.65rem;' }, [
-                e('img', { src: 'assets/images/comu-afro-logo.png', alt: '', width: 34, height: 34, style: 'object-fit:contain;border-radius:8px;' }),
+                e('img', { src: 'assets/images/comu-afro-logo-128.webp', alt: '', width: 34, height: 34, style: 'object-fit:contain;border-radius:8px;' }),
                 e('span', { style: 'font-weight:700;font-size:1.1rem;', text: 'comu-afro' })
               ]),
               e('div', {}, [

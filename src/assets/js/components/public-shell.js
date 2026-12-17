@@ -82,7 +82,7 @@
       'aria-label': label,
       onClick: async () => {
         const media = await Data.getMedia();
-        const src = img.getAttribute('src');
+        const src = img.dataset.full || img.getAttribute('src');
         const idx = media.findIndex((m) => m.src === src);
         if (idx >= 0) openLightbox(media, idx, lang);
       }
@@ -196,7 +196,7 @@
 
       const brand = () =>
         e('a', { href: 'index.html', className: 'brand-mark', 'aria-label': 'comu-afro' }, [
-          e('img', { src: 'assets/images/comu-afro-logo.png', alt: '', width: 38, height: 38, style: 'object-fit:contain;' }),
+          e('img', { src: 'assets/images/comu-afro-logo-128.webp', alt: '', width: 38, height: 38, style: 'object-fit:contain;' }),
           e('span', { className: 'brand-wordmark', dir: 'ltr', text: 'comu-afro' })
         ]);
 

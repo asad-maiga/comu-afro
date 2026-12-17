@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - Events: the weekly language classes and Speaking Club at Terzioğlu Genç Ofis (French on Tuesday, English on Wednesday, Arabic on Thursday, Portuguese on Friday, 17:30–19:30) and the Club Promotion Days. Weekly events show their next session and have a registration form.
 - Photos on the home page and activity cards open in the photo viewer.
+- The 404 page asks search engines not to index it.
 - The club's real photos: 18 photos in 6 albums (promotion days, language classes and Speaking Club, nature trip, certificate ceremony, football, country presentation). The home page, activity cards and gallery use them.
 - Privacy policy and KVKK information notice in five languages (KVKK Art. 10–11, Law 5651 site notice), with a table of contents and section links.
 - `npm run dev | check | build | preview` commands (no dependencies).
@@ -20,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `.editorconfig`, `.gitattributes`, a copy-and-fill template for announcements.
 
 ### Fixed
+- Every page downloaded the 276 KB logo to show it at 38 px; the site now uses a 7 KB copy.
+- Cards, the carousel and album grids downloaded full 1600 px photos; they now use 800 px copies (`photos/thumbs/`), and the full photo opens in the viewer. `npm run check` also verifies that every photo named in the content exists.
 - The form consent checkbox now confirms the notice was read and says the data passes through services abroad (notice ≠ consent).
 - Leftover "Demo" and "temporary hub" wording in the menu, tab title and 404 page.
 - The "Club Meeting" album is a country presentation, and is now named so.

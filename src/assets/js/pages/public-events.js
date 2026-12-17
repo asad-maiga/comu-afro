@@ -98,7 +98,7 @@
 
         resultsWrap.appendChild(
           e('article', { className: 'event-item-card' }, [
-            e('img', { src: cover, alt: pick(ev.title), loading: 'lazy' }),
+            D.thumbImg(cover, { alt: pick(ev.title), loading: 'lazy' }),
             e('div', { className: 'event-item-card__body' }, [
               e('div', {}, [
                 e('div', { style: 'display:flex;flex-wrap:wrap;gap:0.4rem;margin-block-end:0.65rem;' }, [

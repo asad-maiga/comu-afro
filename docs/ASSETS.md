@@ -4,7 +4,8 @@ Where every file in `src/assets/images/` and `src/assets/icons/` comes from and 
 
 | File | Type | Source | Used on |
 | --- | --- | --- | --- |
-| `images/comu-afro-logo.png` | PNG, 520×520 | The club's official logo (contains the ÇOMÜ emblem; use approved by the club) | Header, mobile menu, footer, membership card |
+| `images/comu-afro-logo.png` | PNG, 520×520 | The club's official logo (contains the ÇOMÜ emblem; use approved by the club) | Source for the smaller copies; README |
+| `images/comu-afro-logo-128.webp` | WebP, 128×128, 7 KB | Made from the logo | Header, mobile menu, footer, membership card (the site uses this small copy) |
 | `images/og-image.jpg` | JPG, 1200×630 | Made from the logo | Link previews (WhatsApp, Instagram, X …) |
 | `icons/favicon-64.png` | PNG, 64×64 | Made from the logo | Browser tab icon |
 | `icons/apple-touch-icon.png` | PNG, 180×180 | Made from the logo | iPhone/iPad home screen icon |
@@ -21,6 +22,7 @@ Where every file in `src/assets/images/` and `src/assets/icons/` comes from and 
 ## Rules
 
 - Photos go in `images/photos/` as **WebP**, long edge at most 1600 px, preferably under 300 KB.
+- Each photo has an 800 px copy with the same name in `images/photos/thumbs/`, used wherever the photo is shown small (cards, carousel, album grid). The full photo is used for the home page hero, event pages and the photo viewer.
 - File names are lowercase, without Turkish characters, with hyphens between words: `afrika-gunleri-2027-01.webp`.
-- If the logo changes, `og-image.jpg`, `favicon-64.png` and `apple-touch-icon.png` must be regenerated.
+- If the logo changes, `comu-afro-logo-128.webp`, `og-image.jpg`, `favicon-64.png` and `apple-touch-icon.png` must be regenerated.
 - No photos are used for the executive board (club decision).

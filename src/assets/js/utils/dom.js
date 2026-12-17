@@ -40,6 +40,23 @@
     return node;
   }
 
+  /**
+   * <img> for a photo shown small (cards, carousel, album grid). It loads the
+   * 800 px copy in assets/images/photos/thumbs/ and falls back to the full
+   * photo if that copy does not exist. `data-full` keeps the full path.
+   */
+  function thumbImg(src, attrs = {}) {
+    const isPhoto = /\/photos\/[^/]+$/.test(src || '');
+    return el('img', {
+      ...attrs,
+      src: isPhoto ? src.replace('/photos/', '/photos/thumbs/') : src,
+      'data-full': src,
+      onError: isPhoto
+        ? (ev) => { if (ev.target.getAttribute('src') !== src) ev.target.setAttribute('src', src); }
+        : null
+    });
+  }
+
   function clear(node) {
     if (!node) return;
     while (node.firstChild) {
@@ -132,6 +149,7 @@
   global.COMU_AFRO = global.COMU_AFRO || {};
   global.COMU_AFRO.DOM = {
     el,
+    thumbImg,
     clear,
     getLang,
     setLang,

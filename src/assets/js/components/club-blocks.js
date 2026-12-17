@@ -93,7 +93,7 @@
       const items = club.activities.filter((a) => a.group === g.id);
       return e('article', { className: 'activity-card' }, [
         global.COMU_AFRO.PublicShell.zoomable(
-          e('img', { className: 'activity-card__media', src: g.img, alt: '', loading: 'lazy' }),
+          D.thumbImg(g.img, { className: 'activity-card__media', alt: '', loading: 'lazy' }),
           D.pickLocalized(g.title, lang),
           lang
         ),

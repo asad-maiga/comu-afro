@@ -23,7 +23,7 @@ Every CSS/JS link in the HTML files carries a `?v=…` token. On deploy the buil
 ## Code conventions
 
 - **Do not add dependencies.** The site is designed to run without a build tool or packages.
-- **Build the DOM with `D.el()`**; do not use `innerHTML`.
+- **Build the DOM with `D.el()`**; do not use `innerHTML` for content (the two fixed decorative SVGs on the home page are the only exception).
 - **New text = five languages.** Interface text is added to all five `src/locales/*.js` files. Short page-specific text can live in the `extra` object of the page controller.
 - **Direction-agnostic CSS.** Use `inline-start/inline-end` instead of `left/right`, and `margin-inline-start` instead of `margin-left`; Arabic then renders correctly by itself.
 - **Touch targets.** Every clickable element must be at least 44 px tall on touch screens (`mobile.css` → `@media (pointer: coarse)`).

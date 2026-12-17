@@ -102,6 +102,7 @@ A channel left empty (`''`) has no icon on the site.
 
 1. Prepare the photo as **WebP**, with the long edge at most **1600 px** and preferably **under 300 KB** ([squoosh.app](https://squoosh.app) is free).
 2. Upload it to `src/assets/images/photos/` (on GitHub: **Add file → Upload files**). Use no Turkish characters or spaces in the file name: `afrika-gunleri-2027-01.webp`.
+   Recommended: also upload a copy with the long edge at **800 px** and the **same file name** to `src/assets/images/photos/thumbs/`. Cards, the carousel and album grids load this small copy, which makes pages much lighter on phones. If it is missing, the site shows the full photo and `npm run check` prints a reminder.
 3. Add a row to the `PHOTOS` list in [`src/data/albums.js`](../src/data/albums.js):
 
 ```js

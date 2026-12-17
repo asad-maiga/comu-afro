@@ -41,7 +41,7 @@ When the language changes, the choice is saved to `localStorage` and the same `r
 
 ### Rules
 
-- **The DOM is built only with `D.el(tag, attributes, children)`.** `innerHTML` is never used; content is always inserted as text, which rules out XSS.
+- **The DOM is built only with `D.el(tag, attributes, children)`.** Content is always inserted as text, which rules out XSS. The only `innerHTML` is in two fixed decorative SVGs on the home page that contain no content.
 - **Modules attach to a global namespace** (`window.COMU_AFRO`). With no bundler, load order is the order of the `<script>` tags in the HTML.
 - **Multilingual fields** are `{ tr, en, fr, ar, pt }` objects. `D.pickLocalized(field, lang)` returns the requested language, or English if it is missing.
 
