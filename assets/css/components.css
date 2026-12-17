@@ -302,3 +302,89 @@ dialog::backdrop {
   font-size: 0.84rem;
   color: var(--color-lilac);
 }
+
+/* Contact channel icon buttons (email, WhatsApp, phone, Instagram) */
+.contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: var(--color-violet);
+  border-radius: var(--radius-md, 12px);
+}
+
+.contact-icon__circle {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  border-radius: 50%;
+  background: var(--color-lilac);
+  color: var(--color-violet);
+  transition: transform 0.18s var(--ease-out, ease), background-color 0.18s ease, color 0.18s ease;
+}
+
+.contact-icon__circle svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.contact-icon__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.contact-icon:hover .contact-icon__circle,
+.contact-icon:focus-visible .contact-icon__circle {
+  transform: translateY(-2px);
+  background: var(--color-violet);
+  color: #FFFFFF;
+}
+
+.contact-icon--whatsapp:hover .contact-icon__circle,
+.contact-icon--whatsapp:focus-visible .contact-icon__circle {
+  background: #1FA855;
+}
+
+.contact-icon:focus-visible {
+  outline: 2px solid var(--color-purple);
+  outline-offset: 3px;
+}
+
+/* Footer: icons only, on the dark background */
+.contact-icons--compact {
+  gap: 0.55rem;
+  margin-block: 0.35rem 0.5rem;
+}
+
+.contact-icons--compact .contact-icon__circle {
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.contact-icons--compact .contact-icon__circle svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.contact-icons--compact .contact-icon:hover .contact-icon__circle,
+.contact-icons--compact .contact-icon:focus-visible .contact-icon__circle {
+  background: #FFFFFF;
+  color: var(--color-violet);
+}
+
+.site-footer__cols .contact-icons--compact a {
+  padding: 0;
+}

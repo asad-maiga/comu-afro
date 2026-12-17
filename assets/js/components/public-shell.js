@@ -423,18 +423,7 @@
                 e('div', { className: 'site-footer__contact-col' }, [
                   e('h3', { className: 'site-footer__heading', text: t('contact') }),
                   navlink('contact', 'contact'),
-                  settings.contact?.email
-                    ? e('a', { href: 'mailto:' + settings.contact.email, dir: 'ltr', text: settings.contact.email })
-                    : e('p', { text: c.social }),
-                  settings.contact?.instagram
-                    ? e('a', {
-                        href: 'https://www.instagram.com/' + encodeURIComponent(settings.contact.instagram) + '/',
-                        target: '_blank',
-                        rel: 'noopener noreferrer',
-                        dir: 'ltr',
-                        text: 'Instagram · @' + settings.contact.instagram
-                      })
-                    : null,
+                  global.COMU_AFRO.ContactIcons.iconRow(settings.contact, lang, 'compact') || e('p', { text: c.social }),
                   e('p', { text: D.pickLocalized(settings.contact?.location, lang) }),
                   e('div', { style: 'margin-block-start:0.45rem;' }, [footerLangSelect()])
                 ])

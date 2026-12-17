@@ -6,8 +6,6 @@
     en: {
       foundedTitle: 'Founded',
       foundedBody: 'ÇOMÜ AFRO Student Club was founded on {date} at Çanakkale Onsekiz Mart University. Its academic advisor is {advisor}.',
-      socialEmpty: 'Phone and WhatsApp details will be added soon.',
-      emailLabel: 'Email',
       advisorHeading: 'Academic Advisor',
       boardHeading: 'Executive Board',
       organsHeading: 'Club Bodies',
@@ -18,8 +16,6 @@
     fr: {
       foundedTitle: 'Fondation',
       foundedBody: 'Le Club étudiant ÇOMÜ AFRO a été fondé le {date} à l’Université Çanakkale Onsekiz Mart. Son encadrement académique est assuré par {advisor}.',
-      socialEmpty: 'Le téléphone et WhatsApp seront bientôt ajoutés.',
-      emailLabel: 'E-mail',
       advisorHeading: 'Conseiller académique',
       boardHeading: 'Conseil exécutif',
       organsHeading: 'Organes du club',
@@ -30,8 +26,6 @@
     tr: {
       foundedTitle: 'Kuruluş',
       foundedBody: 'ÇOMÜ AFRO Öğrenci Kulübü, {date} tarihinde Çanakkale Onsekiz Mart Üniversitesi’nde kuruldu. Kulübün akademik danışmanı {advisor}.',
-      socialEmpty: 'Telefon ve WhatsApp bilgileri yakında eklenecek.',
-      emailLabel: 'E-posta',
       advisorHeading: 'Akademik Danışman',
       boardHeading: 'Yönetim Kurulu',
       organsHeading: 'Kulüp Organları',
@@ -42,8 +36,6 @@
     ar: {
       foundedTitle: 'التأسيس',
       foundedBody: 'تأسس النادي الطلابي للأفارقة (ÇOMÜ AFRO) في {date} بجامعة تشاناكالي 18 مارس، ويتولى الإشراف الأكاديمي عليه {advisor}.',
-      socialEmpty: 'ستُضاف قريبًا بيانات الهاتف وواتساب.',
-      emailLabel: 'البريد الإلكتروني',
       advisorHeading: 'المستشار الأكاديمي',
       boardHeading: 'مجلس الإدارة',
       organsHeading: 'أجهزة النادي',
@@ -54,8 +46,6 @@
     pt: {
       foundedTitle: 'Fundação',
       foundedBody: 'O Clube Estudantil ÇOMÜ AFRO foi fundado a {date} na Universidade Çanakkale Onsekiz Mart. A orientação académica está a cargo de {advisor}.',
-      socialEmpty: 'Telefone e WhatsApp serão adicionados em breve.',
-      emailLabel: 'E-mail',
       advisorHeading: 'Orientador Académico',
       boardHeading: 'Direção Executiva',
       organsHeading: 'Órgãos do Clube',
@@ -392,26 +382,7 @@
           D.el('div', { className: 'panel', style: 'display:flex;flex-direction:column;gap:0.9rem;' }, [
             D.el('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;', text: pick(settings.communityName) }),
             D.el('p', { style: 'color:var(--color-ink-muted);', text: pick(settings.contact?.location) }),
-            settings.contact?.email
-              ? D.el('p', { className: 'contact-line' }, [
-                  D.el('strong', { text: c.emailLabel + ': ' }),
-                  D.el('a', { href: 'mailto:' + settings.contact.email, className: 'action-link', text: settings.contact.email })
-                ])
-              : null,
-            settings.contact?.instagram
-              ? D.el('p', { className: 'contact-line' }, [
-                  D.el('strong', { text: 'Instagram: ' }),
-                  D.el('a', {
-                    href: 'https://www.instagram.com/' + encodeURIComponent(settings.contact.instagram) + '/',
-                    target: '_blank',
-                    rel: 'noopener noreferrer',
-                    dir: 'ltr',
-                    className: 'action-link',
-                    text: '@' + settings.contact.instagram
-                  })
-                ])
-              : null,
-            D.el('p', { className: 'callout', text: c.socialEmpty })
+            global.COMU_AFRO.ContactIcons.iconRow(settings.contact, lang, 'labeled')
           ]),
           form
         ])
