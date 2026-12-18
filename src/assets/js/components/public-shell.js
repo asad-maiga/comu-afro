@@ -456,7 +456,7 @@
       footHost.append(
         e('footer', { className: 'site-footer' }, [
           e('div', { className: 'container' }, [
-            e('div', { className: 'footer-banner' }, [
+            pageKey === 'contact' ? null : e('div', { className: 'footer-banner' }, [
               e('div', { className: 'footer-banner__text' }, [
                 e('h2', { text: c.bannerTitle }),
                 e('p', { text: c.bannerBody })

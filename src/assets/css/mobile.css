@@ -511,3 +511,24 @@ html {
   border-radius: calc(var(--radius-md, 14px) - 4px);
   text-align: center;
 }
+
+/* Phones: less empty space between the home page sections. */
+@media (max-width: 599px) {
+  .isa-hero {
+    padding-block-end: 1.25rem;
+  }
+
+  .isa-who,
+  .isa-resources-sec,
+  .isa-join-sec {
+    padding-block: 1.75rem;
+  }
+
+  .isa-carousel-sec {
+    padding-block: 0.5rem 1.75rem;
+  }
+
+  .club-sec {
+    padding-block: 2.25rem;
+  }
+}

@@ -18,6 +18,7 @@
       nextPhoto: 'Next photo',
       resourcesEyebrow: 'Student Support',
       resourcesTitle: 'Student Guide & Notices',
+      resourcesTitleGuide: 'Student Guide',
       resourcesLead: 'Guidance on joining the club, our language programme, and university integration.',
       openGuide: 'Open Student Guide',
       readNotice: 'Read Notice',
@@ -43,6 +44,7 @@
       nextPhoto: 'Photo suivante',
       resourcesEyebrow: 'Orientation Étudiante',
       resourcesTitle: 'Guide Étudiant & Avis',
+      resourcesTitleGuide: 'Guide Étudiant',
       resourcesLead: 'Repères pour adhérer au club, suivre les cours de langues et s’intégrer à l’université.',
       openGuide: 'Ouvrir le Guide',
       readNotice: 'Lire l’avis',
@@ -68,6 +70,7 @@
       nextPhoto: 'Sonraki fotoğraf',
       resourcesEyebrow: 'Öğrenci Desteği',
       resourcesTitle: 'Öğrenci Rehberi ve Duyurular',
+      resourcesTitleGuide: 'Öğrenci Rehberi',
       resourcesLead: 'Kulübe katılım, dil programımız ve üniversite yaşamına uyum hakkında temel bilgiler.',
       openGuide: 'Rehberi Aç',
       readNotice: 'Duyuruyu Oku',
@@ -93,6 +96,7 @@
       nextPhoto: 'الصورة التالية',
       resourcesEyebrow: 'دعم الطلاب',
       resourcesTitle: 'دليل الطالب والإعلانات',
+      resourcesTitleGuide: 'دليل الطالب',
       resourcesLead: 'إرشادات حول الانضمام إلى النادي وبرنامج اللغات والاندماج الجامعي.',
       openGuide: 'فتح دليل الطالب',
       readNotice: 'قراءة الإعلان',
@@ -118,6 +122,7 @@
       nextPhoto: 'Fotografia seguinte',
       resourcesEyebrow: 'Apoio ao Estudante',
       resourcesTitle: 'Guia do Estudante e Avisos',
+      resourcesTitleGuide: 'Guia do Estudante',
       resourcesLead: 'Orientações sobre adesão ao clube, programa de línguas e integração universitária.',
       openGuide: 'Abrir Guia do Estudante',
       readNotice: 'Ler Aviso',
@@ -309,7 +314,7 @@
             e('div', { style: 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;' }, [
               e('div', {}, [
                 e('span', { className: 'eyebrow', text: c.resourcesEyebrow }),
-                e('h2', { style: 'font-family:var(--font-display);font-size:clamp(1.5rem,2.6vw,2rem);color:var(--color-violet);margin-block-start:0.25rem;', text: c.resourcesTitle }),
+                e('h2', { style: 'font-family:var(--font-display);font-size:clamp(1.5rem,2.6vw,2rem);color:var(--color-violet);margin-block-start:0.25rem;', text: anns.length ? c.resourcesTitle : c.resourcesTitleGuide }),
                 e('p', { className: 'muted-text', style: 'margin-block-start:0.25rem;', text: c.resourcesLead })
               ]),
               e('a', { href: 'student-guide.html', className: 'btn btn--outline btn--sm', text: c.openGuide })
