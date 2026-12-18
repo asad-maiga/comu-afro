@@ -189,6 +189,8 @@
               S.zoomable(
                 e('img', {
                   src: heroPhoto ? heroPhoto.src : 'assets/images/photos/tanitim-gunleri-01.webp',
+                  srcset: D.photoSrcset(heroPhoto ? heroPhoto.src : 'assets/images/photos/tanitim-gunleri-01.webp'),
+                  sizes: '(max-width: 979px) 100vw, 50vw',
                   alt: heroPhoto ? pick(heroPhoto.alt) : '',
                   width: 1600,
                   height: 1066,

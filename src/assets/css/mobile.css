@@ -75,6 +75,20 @@
 
   .brand-mark {
     gap: 0.5rem;
+    /* With a large text size set on the phone, the name shortens with "…" instead of pushing the menu button off screen. */
+    flex-shrink: 1;
+    min-inline-size: 0;
+  }
+
+  .brand-mark img {
+    flex-shrink: 0;
+  }
+
+  .site-header .brand-wordmark {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .brand-mark img {
@@ -456,6 +470,7 @@ html {
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;
+    min-inline-size: 44px;
   }
 }
 
@@ -609,5 +624,36 @@ html {
     min-block-size: 0;
     aspect-ratio: 1;
     object-fit: cover;
+  }
+}
+
+/* Touch screens: hover effects stick after a tap on phones (a card stays lifted or a button keeps its hover colour).
+   Turn them off where there is no real hover, and give a short press feedback instead. */
+@media (hover: none) {
+  .btn:hover,
+  .carousel-card:hover,
+  .guide-mini-card:hover {
+    transform: none;
+  }
+  .carousel-card:hover {
+    box-shadow: var(--shadow-soft);
+  }
+  .event-item-card__media:hover img,
+  .activity-card .photo-zoom:hover img,
+  .photo-zoom:hover img {
+    transform: none;
+    filter: none;
+  }
+  .btn--primary:hover { background: var(--color-violet); }
+  .btn--white:hover { background: #FFFFFF; }
+  .btn--outline:hover { background: #FFFFFF; border-color: var(--color-border-strong); }
+  .btn--ghost-dark:hover { background: rgba(255, 255, 255, 0.14); }
+  .carousel-btn:hover { background: #FFFFFF; border-color: var(--color-border-strong); }
+  .guide-mini-card:hover { border-color: var(--color-border); }
+  .btn:active,
+  .carousel-card:active,
+  .guide-mini-card:active,
+  .photo-zoom:active img {
+    opacity: 0.85;
   }
 }

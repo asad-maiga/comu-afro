@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - Search engines: every language has its own address (`?lang=tr`, `?lang=fr` …), and each page lists its language versions and its canonical address. Events and albums count as separate pages, page descriptions are written in all five languages, and the sitemap lists every page, event and album in every language. Empty or missing pages are kept out of search results.
 
+### Fixed
+- Phones: pinching or panning a zoomed-in photo in the photo viewer no longer jumps to another photo.
+- Phones: tapped cards and buttons no longer stay lifted or coloured after the tap; a short press shade shows instead.
+- Phones with a large text size: the header name shortens instead of pushing the menu button off screen.
+- Phones: the home page main photo and the event cover load an 800px copy; the full photo opens in the viewer.
+- Privacy page: short contents links are at least 44px wide.
+
 ### Security
 - The published pages carry a Content Security Policy: scripts only from the site itself, form data only to Formspree, no plugins or frames; the build refuses pages with inline scripts. Pages also limit the referrer to the site address.
 

@@ -45,6 +45,12 @@
    * 800 px copy in assets/images/photos/thumbs/ and falls back to the full
    * photo if that copy does not exist. `data-full` keeps the full path.
    */
+  // For a large photo: phones get the 800px copy, wide or sharp screens the full one.
+  function photoSrcset(src) {
+    if (!/\/photos\/[^/]+$/.test(src || '')) return null;
+    return `${src.replace('/photos/', '/photos/thumbs/')} 800w, ${src} 1600w`;
+  }
+
   function thumbImg(src, attrs = {}) {
     const { focus, ...rest } = attrs;
     const isPhoto = /\/photos\/[^/]+$/.test(src || '');
@@ -204,6 +210,7 @@
   global.COMU_AFRO.DOM = {
     el,
     thumbImg,
+    photoSrcset,
     truncateWords,
     arrow,
     clear,

@@ -355,6 +355,8 @@
             }, [
               e('img', {
                 src: cover,
+                srcset: D.photoSrcset(cover),
+                sizes: '(max-width: 979px) 100vw, 60vw',
                 alt: media ? pick(media.alt) : pick(ev.title),
                 style: media?.pos ? 'object-position:' + media.pos : null
               })
