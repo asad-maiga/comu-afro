@@ -194,6 +194,123 @@
     }
   }
 
+  /**
+   * Search engine descriptions of the main pages, one per language. Detail pages
+   * (an event, an album) describe themselves from their own summary.
+   */
+  const SEO_DESC = {
+    home: {
+      en: 'Official website of ÇOMÜ AFRO Student Club at Çanakkale Onsekiz Mart University: African culture, weekly language classes, Speaking Club and student solidarity in Çanakkale.',
+      fr: 'Site officiel du club étudiant ÇOMÜ AFRO de l’Université Çanakkale Onsekiz Mart : culture africaine, cours de langues hebdomadaires, Speaking Club et solidarité étudiante à Çanakkale.',
+      tr: 'Çanakkale Onsekiz Mart Üniversitesi ÇOMÜ AFRO Öğrenci Kulübü resmî sitesi: Afrika kültürü, haftalık yabancı dil dersleri, Speaking Club ve Çanakkale’de öğrenci dayanışması.',
+      ar: 'الموقع الرسمي لنادي ÇOMÜ AFRO الطلابي في جامعة تشاناكالي أونسكيز مارت: الثقافة الأفريقية، دروس لغات أسبوعية، نادي المحادثة والتضامن الطلابي في تشاناكالي.',
+      pt: 'Site oficial do clube estudantil ÇOMÜ AFRO da Universidade Çanakkale Onsekiz Mart: cultura africana, aulas semanais de línguas, Speaking Club e solidariedade estudantil em Çanakkale.'
+    },
+    about: {
+      en: 'Mission, vision, values and aims of ÇOMÜ AFRO Student Club, the African students’ club of Çanakkale Onsekiz Mart University.',
+      fr: 'Mission, vision, valeurs et objectifs du club étudiant ÇOMÜ AFRO, le club des étudiants africains de l’Université Çanakkale Onsekiz Mart.',
+      tr: 'Çanakkale Onsekiz Mart Üniversitesi Afrikalı öğrenciler kulübü ÇOMÜ AFRO Öğrenci Kulübü’nün misyonu, vizyonu, değerleri ve amaçları.',
+      ar: 'رسالة نادي ÇOMÜ AFRO الطلابي ورؤيته وقيمه وأهدافه، نادي الطلاب الأفارقة في جامعة تشاناكالي أونسكيز مارت.',
+      pt: 'Missão, visão, valores e objetivos do clube estudantil ÇOMÜ AFRO, o clube dos estudantes africanos da Universidade Çanakkale Onsekiz Mart.'
+    },
+    events: {
+      en: 'Events of ÇOMÜ AFRO Student Club in Çanakkale: weekly language classes and Speaking Club with Genç Ofis, cultural days, gatherings and trips.',
+      fr: 'Événements du club étudiant ÇOMÜ AFRO à Çanakkale : cours de langues et Speaking Club hebdomadaires avec Genç Ofis, journées culturelles, rencontres et sorties.',
+      tr: 'ÇOMÜ AFRO Öğrenci Kulübü’nün Çanakkale’deki etkinlikleri: Genç Ofis ile haftalık yabancı dil dersleri ve Speaking Club, kültür günleri, buluşmalar ve geziler.',
+      ar: 'فعاليات نادي ÇOMÜ AFRO الطلابي في تشاناكالي: دروس لغات أسبوعية ونادي المحادثة مع Genç Ofis، أيام ثقافية، لقاءات ورحلات.',
+      pt: 'Eventos do clube estudantil ÇOMÜ AFRO em Çanakkale: aulas semanais de línguas e Speaking Club com a Genç Ofis, dias culturais, encontros e passeios.'
+    },
+    gallery: {
+      en: 'Photo albums of ÇOMÜ AFRO Student Club: promotion days, language classes, graduations, trips, football and gatherings in Çanakkale.',
+      fr: 'Albums photo du club étudiant ÇOMÜ AFRO : journées de présentation, cours de langues, remises de diplômes, sorties, football et rencontres à Çanakkale.',
+      tr: 'ÇOMÜ AFRO Öğrenci Kulübü fotoğraf albümleri: tanıtım günleri, dil dersleri, mezuniyetler, geziler, futbol ve Çanakkale’deki buluşmalar.',
+      ar: 'ألبومات صور نادي ÇOMÜ AFRO الطلابي: أيام التعريف، دروس اللغات، حفلات التخرج، الرحلات، كرة القدم واللقاءات في تشاناكالي.',
+      pt: 'Álbuns de fotos do clube estudantil ÇOMÜ AFRO: dias de apresentação, aulas de línguas, formaturas, passeios, futebol e encontros em Çanakkale.'
+    },
+    leadership: {
+      en: 'Academic advisor, executive board and bodies of ÇOMÜ AFRO Student Club at Çanakkale Onsekiz Mart University.',
+      fr: 'Conseillère académique, bureau exécutif et organes du club étudiant ÇOMÜ AFRO de l’Université Çanakkale Onsekiz Mart.',
+      tr: 'Çanakkale Onsekiz Mart Üniversitesi ÇOMÜ AFRO Öğrenci Kulübü akademik danışmanı, yönetim kurulu ve kulüp organları.',
+      ar: 'المستشارة الأكاديمية والهيئة الإدارية وهيئات نادي ÇOMÜ AFRO الطلابي في جامعة تشاناكالي أونسكيز مارت.',
+      pt: 'Orientadora académica, direção e órgãos do clube estudantil ÇOMÜ AFRO da Universidade Çanakkale Onsekiz Mart.'
+    },
+    studentGuide: {
+      en: 'Student guide from ÇOMÜ AFRO Student Club: joining the club, the language programme and settling in at Çanakkale Onsekiz Mart University.',
+      fr: 'Guide étudiant du club ÇOMÜ AFRO : adhérer au club, le programme de langues et s’installer à l’Université Çanakkale Onsekiz Mart.',
+      tr: 'ÇOMÜ AFRO Öğrenci Kulübü öğrenci rehberi: kulübe katılım, dil programı ve Çanakkale Onsekiz Mart Üniversitesi’ne uyum.',
+      ar: 'دليل الطالب من نادي ÇOMÜ AFRO: الانضمام إلى النادي، برنامج اللغات والاندماج في جامعة تشاناكالي أونسكيز مارت.',
+      pt: 'Guia do estudante do clube ÇOMÜ AFRO: aderir ao clube, o programa de línguas e a integração na Universidade Çanakkale Onsekiz Mart.'
+    },
+    membership: {
+      en: 'Apply to join ÇOMÜ AFRO Student Club: open to all students of Çanakkale Onsekiz Mart University.',
+      fr: 'Demande d’adhésion au club étudiant ÇOMÜ AFRO : ouvert à tous les étudiants de l’Université Çanakkale Onsekiz Mart.',
+      tr: 'ÇOMÜ AFRO Öğrenci Kulübü üyelik başvurusu: Çanakkale Onsekiz Mart Üniversitesi’nin tüm öğrencilerine açık.',
+      ar: 'طلب الانضمام إلى نادي ÇOMÜ AFRO الطلابي: مفتوح لجميع طلاب جامعة تشاناكالي أونسكيز مارت.',
+      pt: 'Candidatura ao clube estudantil ÇOMÜ AFRO: aberto a todos os estudantes da Universidade Çanakkale Onsekiz Mart.'
+    },
+    contact: {
+      en: 'Contact ÇOMÜ AFRO Student Club in Çanakkale by email, WhatsApp or Instagram, or send a message through the form.',
+      fr: 'Contacter le club étudiant ÇOMÜ AFRO à Çanakkale par e-mail, WhatsApp ou Instagram, ou envoyer un message via le formulaire.',
+      tr: 'ÇOMÜ AFRO Öğrenci Kulübü’ne Çanakkale’de e-posta, WhatsApp veya Instagram üzerinden ulaşın ya da formdan mesaj gönderin.',
+      ar: 'تواصل مع نادي ÇOMÜ AFRO الطلابي في تشاناكالي عبر البريد الإلكتروني أو واتساب أو إنستغرام، أو أرسل رسالة عبر النموذج.',
+      pt: 'Contacte o clube estudantil ÇOMÜ AFRO em Çanakkale por e-mail, WhatsApp ou Instagram, ou envie uma mensagem pelo formulário.'
+    },
+    privacy: {
+      en: 'Privacy policy and KVKK information notice of the ÇOMÜ AFRO Student Club website.',
+      fr: 'Politique de confidentialité et note d’information KVKK du site du club étudiant ÇOMÜ AFRO.',
+      tr: 'ÇOMÜ AFRO Öğrenci Kulübü web sitesi gizlilik politikası ve KVKK aydınlatma metni.',
+      ar: 'سياسة الخصوصية وإشعار KVKK لموقع نادي ÇOMÜ AFRO الطلابي.',
+      pt: 'Política de privacidade e aviso informativo KVKK do site do clube estudantil ÇOMÜ AFRO.'
+    }
+  };
+
+  /** Adds or updates a <link> or <meta> in <head>. */
+  function headTag(tag, match, attrs) {
+    let node = document.head.querySelector(match);
+    if (!node) {
+      node = document.createElement(tag);
+      document.head.appendChild(node);
+    }
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    return node;
+  }
+
+  /**
+   * Canonical address and language alternates of this page. Each language has its own
+   * address (?lang=tr); the address without it is the default. Detail pages keep their
+   * ?slug= / ?id= so every event and album counts as its own page.
+   */
+  function updateSeoLinks(lang) {
+    const CONFIG = global.COMU_AFRO.CONFIG;
+    const here = new URL(global.location.href);
+    const base = new URL(here.pathname.replace(/index\.html$/, ''), here.origin);
+    for (const key of ['slug', 'id']) {
+      const v = here.searchParams.get(key);
+      if (v) base.searchParams.set(key, v);
+    }
+    const withLang = (code) => {
+      const u = new URL(base);
+      u.searchParams.set('lang', code);
+      return u.href;
+    };
+    const canonical = D.urlLang() ? withLang(lang) : base.href;
+    headTag('link', 'link[rel="canonical"]', { rel: 'canonical', href: canonical });
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove());
+    for (const code of CONFIG.supportedLanguages) {
+      headTag('link', `link[rel="alternate"][hreflang="${code}"]`, { rel: 'alternate', hreflang: code, href: withLang(code) });
+    }
+    headTag('link', 'link[rel="alternate"][hreflang="x-default"]', { rel: 'alternate', hreflang: 'x-default', href: base.href });
+    headTag('meta', 'meta[property="og:url"]', { property: 'og:url', content: canonical });
+    headTag('meta', 'meta[property="og:locale"]', { property: 'og:locale', content: { en: 'en_US', fr: 'fr_FR', tr: 'tr_TR', ar: 'ar_AR', pt: 'pt_PT' }[lang] || 'en_US' });
+  }
+
+  /** Keeps a page out of search results (an empty list, a missing event or album). */
+  function setNoIndex(on) {
+    const node = document.head.querySelector('meta[name="robots"]');
+    if (on) headTag('meta', 'meta[name="robots"]', { name: 'robots', content: 'noindex, follow' });
+    else if (node && document.body.getAttribute('data-page') !== 'not-found') node.remove();
+  }
+
   async function initPublicPage(a, b) {
     if (framedByOtherSite()) {
       document.body.replaceChildren(
@@ -237,7 +354,13 @@
         if (!desc) return;
         const metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc) metaDesc.setAttribute('content', desc);
+        const ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.setAttribute('content', desc);
       };
+      const seoKey = pageKey === 'guide' ? 'studentGuide' : pageKey;
+      if (SEO_DESC[seoKey]) setMetaDescription(SEO_DESC[seoKey][lang] || SEO_DESC[seoKey].en);
+      setNoIndex(false);
+      updateSeoLinks(lang);
 
       const brand = () =>
         e('a', { href: 'index.html', className: 'brand-mark', 'aria-label': 'comu-afro' }, [
@@ -500,7 +623,7 @@
       const skip = document.querySelector('.skip-link');
       if (skip) skip.textContent = I.t('skipToContent', lang);
 
-      if (opts.onRender) await opts.onRender(settings, { setPageTitle, setMetaDescription });
+      if (opts.onRender) await opts.onRender(settings, { setPageTitle, setMetaDescription, setNoIndex });
 
       // Content is rendered after load, so jump to a #fragment ourselves.
       const hashId = D.getHashId();

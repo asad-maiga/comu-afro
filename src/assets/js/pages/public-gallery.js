@@ -123,7 +123,10 @@
     const album = key ? await Data.getAlbumBySlugOrId(key) : albums[0];
 
     if (!album) {
-      if (helpers) helpers.setPageTitle(I.t('gallery.title', lang));
+      if (helpers) {
+        helpers.setPageTitle(I.t('gallery.title', lang));
+        helpers.setNoIndex(true);
+      }
       host.appendChild(
         e('section', { className: 'page-body' }, [
           e('div', { className: 'container--narrow' }, [

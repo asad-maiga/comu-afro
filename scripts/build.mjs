@@ -7,10 +7,12 @@
  * - copies the public site from src/ (HTML, assets, data, locales) into the output folder;
  *   docs, scripts and repo files live outside src/ and are never published
  * - replaces the ?v= cache-busting token with a fresh version (commit SHA or timestamp)
- * - adds a Content Security Policy, canonical / Open Graph URLs, sitemap.xml, robots.txt, .nojekyll and CNAME
+ * - adds a Content Security Policy, Open Graph URLs, sitemap.xml (every language, event and album), robots.txt, .nojekyll and CNAME
+ *   (canonical and language links are set in the page itself, because they depend on ?lang= and ?slug=)
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import vm from 'node:vm';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -39,11 +41,27 @@ if (!['http:', 'https:'].includes(parsedBase.protocol)) {
 const basePath = parsedBase.pathname;
 const version = (process.env.GITHUB_SHA || Date.now().toString(36)).slice(0, 10);
 
-// Pages listed in the sitemap (detail pages need a ?id= and are reached through these).
+// Pages listed in the sitemap. Event and album pages are added from the data files below.
 const SITEMAP_PAGES = [
   'index.html', 'about.html', 'events.html', 'gallery.html', 'announcements.html',
   'leadership.html', 'student-guide.html', 'membership.html', 'contact.html', 'privacy.html'
 ];
+const LANGS = ['en', 'fr', 'tr', 'ar', 'pt'];
+
+/** Reads the site's data files the way the browser does, to list events, albums and announcements. */
+function readContent() {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  for (const f of ['events.js', 'albums.js', 'announcements.js']) {
+    vm.runInContext(readFileSync(join(root, 'data', f), 'utf8'), sandbox, { filename: f });
+  }
+  const C = sandbox.window.COMU_AFRO.CONTENT;
+  return {
+    events: C.events().filter((e) => e.status === 'published'),
+    albums: C.albums().filter((a) => a.status === 'published'),
+    announcements: C.announcements().filter((a) => a.status === 'published')
+  };
+}
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -96,7 +114,6 @@ for (const file of htmlFiles) {
 
   const pageUrl = baseUrl + (file === 'index.html' ? '' : file);
   const tags = [];
-  if (file !== '404.html') tags.push(`<link rel="canonical" href="${pageUrl}">`);
   if (!html.includes('property="og:title"')) {
     const title = (html.match(/<title>(.*?)<\/title>/) || [])[1] || 'ÇOMÜ AFRO Student Club';
     tags.push(`<meta property="og:title" content="${title}">`);
@@ -134,11 +151,29 @@ for (const file of htmlFiles) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
+const content = readContent();
+const sitemapPaths = SITEMAP_PAGES.filter((p) => existsSync(join(root, p)))
+  // An empty announcements page is kept out of search results.
+  .filter((p) => p !== 'announcements.html' || content.announcements.length)
+  .map((p) => (p === 'index.html' ? '' : p))
+  .concat(content.events.map((e) => `event.html?slug=${encodeURIComponent(e.slug)}`))
+  .concat(content.albums.map((a) => `album.html?id=${encodeURIComponent(a.id)}`));
+const xml = (s) => s.replace(/&/g, '&amp;');
+const variant = (path, lang) => baseUrl + path + (path.includes('?') ? '&' : '?') + 'lang=' + lang;
+// Each address appears once per language, and each entry lists all its language versions.
+const alternates = (path) =>
+  LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${xml(variant(path, l))}"/>`)
+    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${xml(baseUrl + path)}"/>`)
+    .join('\n');
+const entries = [];
+for (const path of sitemapPaths) {
+  for (const loc of [baseUrl + path, ...LANGS.map((l) => variant(path, l))]) {
+    entries.push(`  <url>\n    <loc>${xml(loc)}</loc>\n    <lastmod>${today}</lastmod>\n${alternates(path)}\n  </url>`);
+  }
+}
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${SITEMAP_PAGES.filter((p) => existsSync(join(root, p)))
-  .map((p) => `  <url><loc>${baseUrl}${p === 'index.html' ? '' : p}</loc><lastmod>${today}</lastmod></url>`)
-  .join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
 </urlset>
 `;
 writeFileSync(join(out, 'sitemap.xml'), sitemap);
@@ -156,5 +191,5 @@ if (cnameArg) {
   cpSync(join(root, 'CNAME'), join(out, 'CNAME'));
 }
 
-console.log(`Built ${htmlFiles.length} pages into ${out}`);
+console.log(`Built ${htmlFiles.length} pages into ${out} · sitemap: ${entries.length} addresses`);
 console.log(`Base URL: ${baseUrl}  ·  asset version: ${version}`);

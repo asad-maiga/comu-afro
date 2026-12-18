@@ -131,13 +131,15 @@
     }
   }
 
-  async function renderAnnouncements() {
+  async function renderAnnouncements(_settings, helpers) {
     const host = document.getElementById('main-content');
     D.clear(host);
     const lang = D.getLang();
     const pick = (o) => D.pickLocalized(o, lang);
     const c = extra[lang] || extra.en;
     const list = await Data.getAnnouncements({ includeExpired: false });
+    // An empty list is not worth showing in search results.
+    if (helpers && !list.length) helpers.setNoIndex(true);
 
     host.appendChild(header(I.t('clubBadge', lang), I.t('announcements.title', lang), I.t('announcements.lead', lang)));
     host.appendChild(
@@ -183,7 +185,10 @@
 
     if (!a) {
       const c = extra[lang] || extra.en;
-      if (helpers) helpers.setPageTitle(I.t('announcements.title', lang));
+      if (helpers) {
+        helpers.setPageTitle(I.t('announcements.title', lang));
+        helpers.setNoIndex(true);
+      }
       host.appendChild(
         D.el('section', { className: 'page-body' }, [
           D.el('div', { className: 'container--narrow' }, [

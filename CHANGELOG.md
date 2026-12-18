@@ -4,6 +4,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- Search engines: every language has its own address (`?lang=tr`, `?lang=fr` …), and each page lists its language versions and its canonical address. Events and albums count as separate pages, page descriptions are written in all five languages, and the sitemap lists every page, event and album in every language. Empty or missing pages are kept out of search results.
+
 ### Security
 - The published pages carry a Content Security Policy: scripts only from the site itself, form data only to Formspree, no plugins or frames; the build refuses pages with inline scripts. Pages also limit the referrer to the site address.
 

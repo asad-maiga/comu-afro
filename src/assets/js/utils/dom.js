@@ -80,7 +80,26 @@
     }
   }
 
+  /** Language named in the address (?lang=tr), so each language has its own link for search engines and sharing. */
+  function urlLang() {
+    try {
+      const code = new URLSearchParams(global.location.search).get('lang');
+      return code && CONFIG.supportedLanguages.includes(code) ? code : '';
+    } catch (_err) {
+      return '';
+    }
+  }
+
   function getLang() {
+    const fromUrl = urlLang();
+    if (fromUrl) {
+      try {
+        global.localStorage.setItem(CONFIG.langKey, fromUrl);
+      } catch (_err) {
+        // ignore
+      }
+      return fromUrl;
+    }
     try {
       const saved = global.localStorage.getItem(CONFIG.langKey);
       if (saved && CONFIG.supportedLanguages.includes(saved)) return saved;
@@ -111,6 +130,16 @@
       global.localStorage.setItem(CONFIG.langKey, lang);
     } catch (_err) {
       // ignore
+    }
+    // Keep an address that names a language in step with the choice.
+    if (urlLang()) {
+      try {
+        const url = new URL(global.location.href);
+        url.searchParams.set('lang', lang);
+        global.history.replaceState(global.history.state, '', url);
+      } catch (_err) {
+        // ignore
+      }
     }
     applyDocLang(lang);
   }
@@ -184,6 +213,7 @@
     applyDocLang,
     formatDate,
     getQueryParam,
+    urlLang,
     getHashId,
     enableDialogLightDismiss
   };

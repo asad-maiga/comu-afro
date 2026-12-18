@@ -265,7 +265,10 @@
     const ev = await Data.getEventBySlugOrId(key);
 
     if (!ev) {
-      if (helpers) helpers.setPageTitle(I.t('events.title', lang));
+      if (helpers) {
+        helpers.setPageTitle(I.t('events.title', lang));
+        helpers.setNoIndex(true);
+      }
       host.appendChild(
         e('section', { className: 'page-body' }, [
           e('div', { className: 'container--narrow' }, [
