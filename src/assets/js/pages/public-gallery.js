@@ -27,7 +27,7 @@
         const count = media.filter((m) => m.albumId === alb.id).length;
         const coverMedia = await Data.getMediaById(alb.coverMediaId);
         const cover = coverMedia?.src || 'assets/images/photos/tanitim-gunleri-01.webp';
-        return e('article', { className: 'event-item-card', style: 'margin-block-end:var(--space-6);' }, [
+        return e('article', { className: 'event-item-card event-item-card--album' }, [
           // The cover opens the album too; the title link is the one for keyboards and screen readers.
           e('a', { className: 'event-item-card__media', href: 'album.html?id=' + encodeURIComponent(alb.id), tabindex: '-1', 'aria-hidden': 'true' }, [
             D.thumbImg(cover, { alt: '', focus: coverMedia?.pos, loading: 'lazy' })
@@ -35,12 +35,12 @@
           e('div', { className: 'event-item-card__body' }, [
             e('div', {}, [
               e('span', { className: 'tag', text: `${count} ${I.t('gallery.photosCount', lang)}` }),
-              e('h2', { style: 'font-family:var(--font-display);font-size:1.5rem;margin-block:0.65rem 0.4rem;' }, [
+              e('h2', { className: 'card-title-lg' }, [
                 e('a', { href: 'album.html?id=' + encodeURIComponent(alb.id), text: pick(alb.title) })
               ]),
-              e('p', { className: 'muted-text', text: pick(alb.description) })
+              e('p', { className: 'muted-text event-item-card__summary', text: pick(alb.description) })
             ]),
-            e('a', { href: 'album.html?id=' + encodeURIComponent(alb.id), className: 'action-link' }, [
+            e('a', { href: 'album.html?id=' + encodeURIComponent(alb.id), className: 'action-link event-item-card__more' }, [
               I.t('common.readMore', lang) + ' ',
               D.arrow('→')
             ])
@@ -53,7 +53,7 @@
       e('section', { className: 'page-body' }, [
         e('div', { className: 'container' }, [
           e('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block:0 var(--space-4);', text: I.t('gallery.albumsHeading', lang) }),
-          ...albumCards,
+          e('div', { className: 'card-grid card-grid--albums' }, albumCards),
           e('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block:0 var(--space-4);', text: I.t('gallery.allPhotosHeading', lang) }),
           e(
             'div',

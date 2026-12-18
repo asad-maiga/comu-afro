@@ -93,7 +93,7 @@
       ])
     );
 
-    const resultsWrap = e('div', { id: 'events-results-grid' });
+    const resultsWrap = e('div', { id: 'events-results-grid', className: 'card-grid' });
 
     async function updateGrid() {
       D.clear(resultsWrap);
@@ -141,11 +141,11 @@
                 e('h2', { className: 'card-title-lg' }, [
                   e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), text: pick(ev.title) })
                 ]),
-                e('p', { className: 'muted-text', style: 'font-size:0.92rem;', text: pick(ev.summary) })
+                e('p', { className: 'muted-text event-item-card__summary', style: 'font-size:0.92rem;', text: pick(ev.summary) })
               ]),
-              e('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding-block-start:0.65rem;border-block-start:1px solid var(--color-border);' }, [
+              e('div', { className: 'event-item-card__meta' }, [
                 e('span', { className: 'muted-text', style: 'font-family:var(--font-mono);font-size:0.78rem;', text: [whenText(ev, lang), pick(ev.location)].filter(Boolean).join(' · ') }),
-                e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), className: 'action-link' }, [
+                e('a', { href: 'event.html?slug=' + encodeURIComponent(ev.slug), className: 'action-link event-item-card__more' }, [
                   I.t('common.readMore', lang) + ' ',
                   D.arrow('→')
                 ])
