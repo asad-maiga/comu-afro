@@ -291,10 +291,11 @@
           'aria-current': opts.activePage === key ? 'page' : null
         });
 
-      const communityItems = [
-        ['leadership', 'leadership'],
-        ['announcements', 'announcements']
-      ];
+      // Announcements are linked only once there is at least one to read.
+      const content = global.COMU_AFRO.CONTENT || {};
+      const hasAnnouncements = typeof content.announcements === 'function' && content.announcements().length > 0;
+      const communityItems = [['leadership', 'leadership']];
+      if (hasAnnouncements) communityItems.push(['announcements', 'announcements']);
 
       const communityDropdown = () =>
         e('details', { className: 'nav-group' }, [
@@ -307,7 +308,7 @@
         navlink('about', 'about'),
         navlink('events', 'events'),
         navlink('gallery', 'gallery'),
-        communityDropdown(),
+        communityItems.length > 1 ? communityDropdown() : navlink('leadership', 'leadership'),
         navlink('guide', 'student-guide'),
         navlink('contact', 'contact')
       ]);
@@ -453,7 +454,7 @@
                 e('div', {}, [
                   e('h3', { className: 'site-footer__heading', text: t('resources') }),
                   navlink('guide', 'student-guide'),
-                  navlink('announcements', 'announcements'),
+                  hasAnnouncements ? navlink('announcements', 'announcements') : null,
                   navlink('membership', 'membership')
                 ]),
                 e('div', { className: 'site-footer__contact-col' }, [

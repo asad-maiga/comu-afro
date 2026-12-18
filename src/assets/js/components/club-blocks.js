@@ -125,9 +125,10 @@
     return e('section', { className: 'club-sec', id: 'ilkeler' }, [
       e('div', { className: 'container' }, [
         sectionHead(u.principlesEyebrow, u.principlesTitle, u.principlesLead),
+        // On phones each principle folds to its title, so the page stays short.
         e('div', { className: 'grid-2' }, club.principles.map((p) =>
-          e('article', { className: 'panel principle-card' }, [
-            e('h3', { text: D.pickLocalized(p.title, lang) }),
+          e('details', { className: 'panel principle-card fold-card', open: global.innerWidth >= 760 }, [
+            e('summary', {}, [e('h3', { text: D.pickLocalized(p.title, lang) })]),
             e('p', { text: D.pickLocalized(p.text, lang) })
           ])
         ))
@@ -164,9 +165,10 @@
   /** Extra governance rules for the leadership page. */
   function governanceNotes(club, lang) {
     const u = ui(lang);
-    return e('div', { className: 'panel section-mt' }, [
-      e('h2', { style: 'font-family:var(--font-display);font-size:1.25rem;margin-block-end:0.75rem;', text: u.governanceTitle }),
-      e('ul', { className: 'check-list' }, club.governanceNotes.map((n) => e('li', { text: D.pickLocalized(n, lang) })))
+    // Folds to its title on phones, like the principles.
+    return e('details', { className: 'panel section-mt fold-card', open: global.innerWidth >= 760 }, [
+      e('summary', {}, [e('h2', { style: 'font-family:var(--font-display);font-size:1.25rem;', text: u.governanceTitle })]),
+      e('ul', { className: 'check-list', style: 'margin-block-start:0.75rem;' }, club.governanceNotes.map((n) => e('li', { text: D.pickLocalized(n, lang) })))
     ]);
   }
 

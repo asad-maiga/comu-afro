@@ -301,7 +301,6 @@
           D.arrow('→')
         ])
       ]);
-      sec.classList.add('home-activities');
       sec.querySelector('.container').appendChild(allLink);
       // The full list of aims lives on the About page; the home page stays short.
       host.append(sec);
