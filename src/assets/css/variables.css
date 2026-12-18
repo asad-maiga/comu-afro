@@ -1,25 +1,28 @@
 :root {
   /* Required Brand Color System */
-  --color-violet: #0E5A36;
-  --color-violet-deep: #0A4228;
-  --color-purple: #1A7A47;
-  --color-lilac: #DFF1E6;
-  --color-lilac-tint: #F2FAF5;
+  --color-violet: #0B4F57;
+  --color-violet-deep: #083B41;
+  --color-purple: #B8481F;
+  --color-lilac: #DCEEEF;
+  --color-lilac-tint: #F3F8F8;
+  --color-coral: #F08A5D;
+  --color-coral-ink: #3D1608;
+  --color-gold: #E0B54A;
   --color-bg: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-ink: #171C19;
-  --color-ink-muted: #56605A;
+  --color-ink: #14201F;
+  --color-ink-muted: #52605F;
 
   /* Borders & Elevations */
-  --color-border: rgba(14, 90, 54, 0.14);
-  --color-border-strong: rgba(14, 90, 54, 0.28);
-  --shadow-soft: 0 8px 28px rgba(14, 90, 54, 0.08);
-  --shadow-card: 0 12px 34px rgba(14, 90, 54, 0.10);
+  --color-border: rgba(11, 79, 87, 0.14);
+  --color-border-strong: rgba(11, 79, 87, 0.28);
+  --shadow-soft: 0 8px 28px rgba(11, 79, 87, 0.08);
+  --shadow-card: 0 12px 34px rgba(11, 79, 87, 0.10);
 
   /* Semantic Aliases */
   --color-primary: var(--color-violet);
-  --color-warning-bg: #F2FAF5;
-  --color-warning-border: rgba(26, 122, 71, 0.35);
+  --color-warning-bg: #F3F8F8;
+  --color-warning-border: rgba(184, 72, 31, 0.35);
 
   /* Typography */
   --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;

@@ -53,7 +53,7 @@
 .btn--primary {
   background: var(--color-violet);
   color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(14, 90, 54, 0.22);
+  box-shadow: 0 6px 18px rgba(11, 79, 87, 0.22);
 }
 
 .btn--primary:hover {
@@ -63,7 +63,7 @@
 .btn--white {
   background: #FFFFFF;
   color: var(--color-violet);
-  box-shadow: 0 4px 14px rgba(23, 28, 25, 0.10);
+  box-shadow: 0 4px 14px rgba(20, 32, 31, 0.10);
 }
 
 .btn--white:hover {
@@ -229,7 +229,7 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(23, 28, 25, 0.78);
+  background: rgba(20, 32, 31, 0.78);
   backdrop-filter: blur(6px);
 }
 
@@ -238,7 +238,7 @@ dialog::backdrop {
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-lg);
-  background: #171C19;
+  background: #14201F;
   color: #FFFFFF;
   inline-size: min(94dvw, 980px);
   max-block-size: 92dvb;
@@ -269,7 +269,7 @@ dialog::backdrop {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: #0E1210;
+  background: #0B1414;
   min-block-size: 280px;
   max-block-size: 66dvb;
   overflow: hidden;

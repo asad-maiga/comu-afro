@@ -142,10 +142,10 @@
     svg.setAttribute('class', 'isa-hero__motif');
     svg.setAttribute('aria-hidden', 'true');
     svg.innerHTML = `
-      <circle cx="465" cy="78" r="58" fill="#DFF1E6"/>
-      <circle cx="90" cy="340" r="44" fill="#DFF1E6"/>
-      <path d="M40 90 C120 35, 190 120, 260 65" stroke="#1A7A47" stroke-width="3" stroke-dasharray="7 7" fill="none" opacity="0.45"/>
-      <circle cx="488" cy="336" r="18" stroke="#0E5A36" stroke-width="3" fill="none" opacity="0.35"/>
+      <circle cx="465" cy="78" r="58" fill="#DCEEEF"/>
+      <circle cx="90" cy="340" r="44" fill="#DCEEEF"/>
+      <path d="M40 90 C120 35, 190 120, 260 65" stroke="#B8481F" stroke-width="3" stroke-dasharray="7 7" fill="none" opacity="0.45"/>
+      <circle cx="488" cy="336" r="18" stroke="#0B4F57" stroke-width="3" fill="none" opacity="0.35"/>
     `;
     return svg;
   }
@@ -356,7 +356,7 @@
     passSvg.setAttribute('viewBox', '0 0 160 160');
     passSvg.setAttribute('class', 'community-pass__pattern');
     passSvg.setAttribute('aria-hidden', 'true');
-    passSvg.innerHTML = `<circle cx="80" cy="80" r="64" stroke="#FFFFFF" stroke-width="6" fill="none"/><circle cx="80" cy="80" r="36" stroke="#DFF1E6" stroke-width="4" fill="none"/>`;
+    passSvg.innerHTML = `<circle cx="80" cy="80" r="64" stroke="#FFFFFF" stroke-width="6" fill="none"/><circle cx="80" cy="80" r="36" stroke="#DCEEEF" stroke-width="4" fill="none"/>`;
 
     host.append(
       e('section', { className: 'isa-join-sec' }, [
