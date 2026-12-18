@@ -295,7 +295,6 @@
             )
           ]),
           D.el('div', { className: 'stack-md' }, [
-            D.el('div', { className: 'callout callout--warning', text: I.t('guide.authoritiesNotice', lang) }),
             ...guides.map((g, i) =>
               D.el('article', { id: g.id, className: 'panel' }, [
                 D.el('div', { style: 'display:flex;gap:0.5rem;align-items:center;' }, [

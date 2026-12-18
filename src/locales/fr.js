@@ -64,7 +64,6 @@
     guide: {
       title: 'Guide Étudiant',
       lead: 'L’essentiel pour adhérer au club, suivre notre programme linguistique et s’intégrer à la vie universitaire.',
-      authoritiesNotice: 'À noter : les démarches de titre de séjour, d’assurance santé et d’inscription universitaire doivent être confirmées auprès des autorités turques compétentes et de l’Université Çanakkale Onsekiz Mart.'
     },
     membership: {
       title: 'Demande d’adhésion',

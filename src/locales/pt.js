@@ -64,7 +64,6 @@
     guide: {
       title: 'Guia do Estudante',
       lead: 'O essencial para aderir ao clube, acompanhar o nosso programa de línguas e integrar-se na vida universitária.',
-      authoritiesNotice: 'Nota: os procedimentos de autorização de residência, seguro de saúde e inscrição universitária devem ser confirmados junto das autoridades turcas competentes e da Universidade Çanakkale Onsekiz Mart.'
     },
     membership: {
       title: 'Pedido de Adesão',

@@ -64,7 +64,6 @@
     guide: {
       title: 'Öğrenci Rehberi',
       lead: 'Kulübe katılım, dil programımız ve üniversite yaşamına uyum hakkında temel bilgiler.',
-      authoritiesNotice: 'Not: İkamet izni, sağlık sigortası ve üniversite kayıt işlemleri yetkili Türk makamları ve Çanakkale Onsekiz Mart Üniversitesi ile teyit edilmelidir.'
     },
     membership: {
       title: 'Üyelik Başvurusu',

@@ -64,7 +64,6 @@
     guide: {
       title: 'Student Guide',
       lead: 'Key information on joining the club, our language programme and settling into university life.',
-      authoritiesNotice: 'Note: residence permit, health insurance and university registration procedures should be confirmed with the competent Turkish authorities and Çanakkale Onsekiz Mart University.'
     },
     membership: {
       title: 'Membership Application',
