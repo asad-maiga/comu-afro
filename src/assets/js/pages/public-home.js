@@ -165,7 +165,7 @@
     ]);
 
     const heroPhoto = media.find((m) => m.id === settings.heroMediaId) || media[0];
-    const whoPhoto = media.find((m) => m.id === 'med-futbol-01') || media.find((m) => m.id === 'med-tanitim-03') || media[0];
+    const whoPhoto = media.find((m) => m.id === 'med-tomer-01') || media.find((m) => m.id === 'med-tanitim-03') || media[0];
 
     // 1. Welcoming Hero Section
     host.append(
@@ -211,7 +211,7 @@
         e('div', { className: 'container isa-who__grid' }, [
           e('figure', { className: 'double-frame' }, [
             S.zoomable(
-              D.thumbImg(whoPhoto ? whoPhoto.src : 'assets/images/photos/futbol-01.webp', {
+              D.thumbImg(whoPhoto ? whoPhoto.src : 'assets/images/photos/tomer-mezuniyeti-01.webp', {
                 alt: whoPhoto ? pick(whoPhoto.alt) : '',
                 focus: whoPhoto?.pos,
                 loading: 'lazy'
