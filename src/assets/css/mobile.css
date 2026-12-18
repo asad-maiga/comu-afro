@@ -532,3 +532,82 @@ html {
     padding-block: 2.25rem;
   }
 }
+
+/* Fixed photo frames: every photo sits in a frame of the same size, whatever its own shape. */
+/* The stage keeps one height for every photo: a 4:5 frame on phones, the free screen height on wide screens. */
+.lightbox__stage {
+  flex: 0 0 auto;
+  block-size: min(calc(92dvb - 9.5rem), 122vw, 760px);
+  min-block-size: 0;
+  max-block-size: none;
+}
+
+.lightbox__bar {
+  min-block-size: 4.9rem;
+}
+
+/* The photo fills the frame and is scaled down to fit inside it, never cropped. */
+.lightbox__stage {
+  position: relative;
+}
+
+.lightbox__stage img {
+  position: absolute;
+  inset: 0.65rem;
+  inline-size: calc(100% - 1.3rem);
+  block-size: calc(100% - 1.3rem);
+  max-inline-size: none;
+  max-block-size: none;
+  object-fit: contain;
+}
+
+.lightbox__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (max-width: 599px) {
+  /* Phone rows: a square thumbnail at the top of each card instead of a strip as tall as the text. */
+  .card-grid:not(.card-grid--albums) .event-item-card {
+    grid-template-columns: 96px 1fr;
+    align-items: start;
+    padding-inline-start: 0.75rem;
+  }
+
+  .card-grid:not(.card-grid--albums) .event-item-card__media {
+    margin-block: 0.75rem;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .card-grid:not(.card-grid--albums) .event-item-card img {
+    inline-size: 96px;
+    block-size: 96px;
+    min-block-size: 0;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .activity-grid .activity-card {
+    align-items: flex-start;
+    padding-inline-start: 0.75rem;
+  }
+
+  .activity-grid .activity-card > .photo-zoom {
+    flex: 0 0 96px;
+    margin-block: 0.75rem;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .activity-grid .activity-card__media {
+    inline-size: 96px;
+    block-size: 96px;
+    min-block-size: 0;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}
