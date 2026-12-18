@@ -291,7 +291,7 @@
       ])
     );
 
-    // 4. Activity areas and aims.
+    // 4. Activity areas.
     const club = await Data.getClub();
     if (club) {
       const sec = CB.activities(club, lang, { compact: true });
@@ -301,9 +301,10 @@
           D.arrow('→')
         ])
       ]);
+      sec.classList.add('home-activities');
       sec.querySelector('.container').appendChild(allLink);
+      // The full list of aims lives on the About page; the home page stays short.
       host.append(sec);
-      host.append(CB.aims(club, lang));
     }
 
     // 5. Compact Student Resources & Notice Frame
