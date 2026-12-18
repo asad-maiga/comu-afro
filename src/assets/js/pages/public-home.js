@@ -10,7 +10,6 @@
       heroLead: 'Different cultures, a shared future. Cultural exchange, weekly language classes, and campus community at Çanakkale Onsekiz Mart University.',
       heroPrimary: 'Our Activities',
       heroSecondary: 'Who We Are',
-      heroChip: 'Çanakkale · Student Life',
       whoHeading: 'Who Are We?',
       whoHighlight: 'Çanakkale Onsekiz Mart University',
       whoBtn: 'Learn More About Our Club',
@@ -36,7 +35,6 @@
       heroLead: 'Des cultures différentes, un avenir commun. Échanges culturels, cours de langues hebdomadaires et vie étudiante à l’Université Çanakkale Onsekiz Mart.',
       heroPrimary: 'Nos activités',
       heroSecondary: 'Qui sommes-nous',
-      heroChip: 'Çanakkale · Vie Étudiante',
       whoHeading: 'Qui sommes-nous ?',
       whoHighlight: 'Université Çanakkale Onsekiz Mart',
       whoBtn: 'En savoir plus sur le club',
@@ -62,7 +60,6 @@
       heroLead: 'Farklı kültürler, ortak bir gelecek. Çanakkale Onsekiz Mart Üniversitesinde kültür paylaşımı, haftalık dil dersleri ve öğrenci dayanışması.',
       heroPrimary: 'Faaliyetlerimiz',
       heroSecondary: 'Biz Kimiz?',
-      heroChip: 'Çanakkale · Öğrenci Yaşamı',
       whoHeading: 'Biz Kimiz?',
       whoHighlight: 'Çanakkale Onsekiz Mart Üniversitesi',
       whoBtn: 'Kulübümüzü Yakından Tanıyın',
@@ -88,7 +85,6 @@
       heroLead: 'ثقافات متنوعة ومستقبل مشترك. تبادل ثقافي ودروس لغات أسبوعية وتواصل طلابي في جامعة تشاناكالي 18 مارس.',
       heroPrimary: 'أنشطتنا',
       heroSecondary: 'من نحن',
-      heroChip: 'تشاناكالي · الحياة الطلابية',
       whoHeading: 'من نحن؟',
       whoHighlight: 'جامعة تشاناكالي 18 مارس',
       whoBtn: 'تعرّف أكثر على نادينا',
@@ -114,7 +110,6 @@
       heroLead: 'Culturas diferentes, um futuro partilhado. Intercâmbio cultural, aulas semanais de línguas e vida académica na Universidade Çanakkale Onsekiz Mart.',
       heroPrimary: 'As nossas atividades',
       heroSecondary: 'Quem Somos',
-      heroChip: 'Çanakkale · Vida Estudantil',
       whoHeading: 'Quem Somos?',
       whoHighlight: 'Universidade Çanakkale Onsekiz Mart',
       whoBtn: 'Saber Mais Sobre o Clube',
@@ -195,10 +190,9 @@
                   style: heroPhoto?.pos ? 'object-position:' + heroPhoto.pos : null,
                   fetchpriority: 'high'
                 }),
-                heroPhoto ? pick(heroPhoto.caption) : c.heroChip,
+                heroPhoto ? pick(heroPhoto.caption) : '',
                 lang
-              ),
-              e('figcaption', { className: 'isa-hero__chip', text: c.heroChip })
+              )
             ])
           ])
         ])
