@@ -9,16 +9,6 @@
 }
 
 /* Thin patterned stripe under the header, in the club colours */
-.site-header::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: -4px;
-  block-size: 4px;
-  background: repeating-linear-gradient(90deg, var(--color-coral) 0 18px, var(--color-violet) 18px 24px, var(--color-gold) 24px 42px, var(--color-violet) 42px 48px);
-  pointer-events: none;
-}
-
 .site-header .header-join {
   background: var(--color-coral);
   color: var(--color-coral-ink);
