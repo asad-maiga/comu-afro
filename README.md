@@ -12,9 +12,9 @@ A static site in five languages that works on every device and is published for 
 [**Open the site →**](http://asadmaiga.me/comu-afro/)
 
 ![Deploy](https://github.com/asad-maiga/comu-afro/actions/workflows/deploy.yml/badge.svg)
-![Static site](https://img.shields.io/badge/site-static-382478)
-![Languages](https://img.shields.io/badge/languages-TR%20·%20EN%20·%20FR%20·%20AR%20·%20PT-7653CF)
-![Dependencies](https://img.shields.io/badge/dependencies-none-2B1B5E)
+![Static site](https://img.shields.io/badge/site-static-0E5A36)
+![Languages](https://img.shields.io/badge/languages-TR%20·%20EN%20·%20FR%20·%20AR%20·%20PT-1A7A47)
+![Dependencies](https://img.shields.io/badge/dependencies-none-0A4228)
 
 </div>
 

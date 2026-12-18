@@ -5,7 +5,7 @@
   z-index: 100;
   background: var(--color-violet);
   color: #FFFFFF;
-  box-shadow: 0 4px 20px rgba(56, 36, 120, 0.18);
+  box-shadow: 0 4px 20px rgba(14, 90, 54, 0.18);
 }
 
 .site-header__bar {
