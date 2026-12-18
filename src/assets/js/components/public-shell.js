@@ -119,12 +119,30 @@
       counterEl.textContent = `${idx + 1} / ${items.length}`;
     }
 
+    // Swipe to the next or previous photo only on a plain one-finger
+    // horizontal swipe. A pinch (two fingers at any point of the gesture)
+    // or a pan while the page is zoomed in never changes the photo.
     let touchStartX = 0;
+    let touchStartY = 0;
+    let multiTouch = false;
+    const pageZoomed = () => !!(global.visualViewport && global.visualViewport.scale > 1.01);
     const stage = D.el('div', { className: 'lightbox__stage' }, [imgEl]);
-    stage.addEventListener('touchstart', (ev) => { touchStartX = ev.changedTouches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchstart', (ev) => {
+      if (ev.touches.length > 1) { multiTouch = true; return; }
+      multiTouch = false;
+      touchStartX = ev.touches[0].clientX;
+      touchStartY = ev.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchmove', (ev) => {
+      if (ev.touches.length > 1) multiTouch = true;
+    }, { passive: true });
+    stage.addEventListener('touchcancel', () => { multiTouch = true; }, { passive: true });
     stage.addEventListener('touchend', (ev) => {
+      if (ev.touches.length > 0) return;
+      if (multiTouch || pageZoomed()) return;
       const dx = ev.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) <= 45) return;
+      const dy = ev.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) <= 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       const forward = document.documentElement.dir === 'rtl' ? dx > 0 : dx < 0;
       showAt(forward ? idx + 1 : idx - 1);
     }, { passive: true });
