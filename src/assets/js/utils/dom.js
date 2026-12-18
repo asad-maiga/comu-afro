@@ -149,6 +149,15 @@
     return new URLSearchParams(global.location.search).get(name) || '';
   }
 
+  /** The #fragment of the address, decoded; empty when missing or malformed. */
+  function getHashId() {
+    try {
+      return decodeURIComponent(global.location.hash.slice(1));
+    } catch (_err) {
+      return '';
+    }
+  }
+
   /**
    * Fallback light-dismiss for browsers without <dialog closedby="any">.
    */
@@ -175,6 +184,7 @@
     applyDocLang,
     formatDate,
     getQueryParam,
+    getHashId,
     enableDialogLightDismiss
   };
 })(window);

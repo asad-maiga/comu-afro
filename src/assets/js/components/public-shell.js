@@ -180,7 +180,29 @@
     openDialog(dialog);
   }
 
+  /**
+   * True when another website shows this page inside a frame. GitHub Pages cannot
+   * send the header that forbids this, so such a frame gets only a link that opens
+   * the site on its own (protects the forms from clickjacking).
+   */
+  function framedByOtherSite() {
+    if (global.top === global.self) return false;
+    try {
+      return global.top.location.origin !== global.location.origin;
+    } catch (_err) {
+      return true;
+    }
+  }
+
   async function initPublicPage(a, b) {
+    if (framedByOtherSite()) {
+      document.body.replaceChildren(
+        D.el('p', { style: 'padding:2rem;font-family:system-ui,sans-serif;' }, [
+          D.el('a', { href: global.location.href, target: '_top', rel: 'noopener', text: 'ÇOMÜ AFRO — comu-afro ↗' })
+        ])
+      );
+      return;
+    }
     const opts = a && typeof a === 'object' ? a : { activePage: a, onRender: b };
     const settings = await Data.getSettings();
 
@@ -481,8 +503,9 @@
       if (opts.onRender) await opts.onRender(settings, { setPageTitle, setMetaDescription });
 
       // Content is rendered after load, so jump to a #fragment ourselves.
-      if (location.hash.length > 1) {
-        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const hashId = D.getHashId();
+      if (hashId) {
+        const target = document.getElementById(hashId);
         if (target) target.scrollIntoView();
       }
     }

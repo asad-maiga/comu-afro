@@ -449,9 +449,10 @@
         ])
       ])
     );
-    if (location.hash) {
-      openSection(decodeURIComponent(location.hash.slice(1)));
-      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    const hashId = D.getHashId();
+    if (hashId) {
+      openSection(hashId);
+      document.getElementById(hashId)?.scrollIntoView();
     }
   }
 

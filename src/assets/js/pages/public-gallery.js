@@ -119,7 +119,8 @@
     const e = D.el;
     const key = D.getQueryParam('id') || D.getQueryParam('slug');
     const albums = await Data.getAlbums();
-    const album = (key ? await Data.getAlbumBySlugOrId(key) : null) || albums[0];
+    // Without an id the first album opens; an unknown id shows "not found" instead of another album.
+    const album = key ? await Data.getAlbumBySlugOrId(key) : albums[0];
 
     if (!album) {
       if (helpers) helpers.setPageTitle(I.t('gallery.title', lang));
@@ -127,7 +128,7 @@
         e('section', { className: 'page-body' }, [
           e('div', { className: 'container--narrow' }, [
             e('div', { className: 'empty-state' }, [
-              e('h1', { text: I.t('gallery.title', lang) }),
+              e('h1', { text: key ? I.t('notFound.title', lang) : I.t('gallery.title', lang) }),
               e('a', { href: 'gallery.html', className: 'btn btn--primary', text: I.t('gallery.backToGallery', lang) })
             ])
           ])
