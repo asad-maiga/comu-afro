@@ -1132,6 +1132,7 @@
 
 /* Fold cards (principles, good-to-know notes) close to their titles (open by default on wider screens) */
 .fold-card > summary {
+  min-block-size: 44px;
   list-style: none;
   cursor: pointer;
   display: flex;
@@ -1187,9 +1188,6 @@
     padding: 0.85rem 1rem;
   }
 
-  .fold-card > summary {
-    min-block-size: 44px;
-  }
 
   .principle-card h3 {
     font-size: 1.02rem;

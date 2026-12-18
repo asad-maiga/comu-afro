@@ -362,9 +362,10 @@
 }
 
 @media (max-width: 349px) {
+  /* Stays at 16px: iOS Safari zooms the page when a smaller control gets focus. */
   .mobile-header-lang {
-    max-inline-size: 88px;
-    font-size: 0.78rem;
+    max-inline-size: 96px;
+    font-size: 16px;
     padding: 0.3rem 0.4rem;
   }
 
@@ -467,6 +468,25 @@ html {
 
   html {
     scroll-padding-block-start: 4.25rem;
+  }
+
+  /* The menu scrolls as one piece, so its links are not squeezed behind the language picker. */
+  .mobile-drawer[open] {
+    overflow-y: auto;
+    gap: 0.75rem;
+  }
+
+  .mobile-drawer__nav {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .mobile-drawer__foot {
+    padding-block-start: 0.75rem;
+  }
+
+  .mobile-drawer .mobile-drawer__foot .lang-switch {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
