@@ -2,6 +2,15 @@
   'use strict';
   const { DOM: D, I18n: I, DataService: Data, PublicShell: S } = global.COMU_AFRO;
 
+  // "Show all" label for the photo grid; {n} is the number of photos.
+  const SHOW_ALL = {
+    en: 'Show all {n} photos',
+    fr: 'Afficher les {n} photos',
+    tr: '{n} fotoğrafın tümünü göster',
+    ar: 'عرض كل الصور ({n})',
+    pt: 'Mostrar as {n} fotos'
+  };
+
   async function renderGalleryPage() {
     const host = document.getElementById('main-content');
     if (!host) return;
@@ -49,30 +58,52 @@
       })
     );
 
+    // Only the first rows of photos show at first; every photo is also in its album.
+    const firstCount = global.innerWidth >= 900 ? 10 : 8;
+    const photoSheet = e(
+      'div',
+      { className: 'contact-sheet' },
+      media.map((item, idx) =>
+        e(
+          'button',
+          {
+            type: 'button',
+            className: 'contact-sheet__item',
+            hidden: idx >= firstCount,
+            onClick: () => S.openLightbox(media, idx, lang)
+          },
+          [
+            D.thumbImg(item.src, { alt: pick(item.alt), focus: item.pos, loading: 'lazy' }),
+            e('div', { className: 'contact-sheet__meta', text: pick(item.caption) })
+          ]
+        )
+      )
+    );
+    const showAllBtn =
+      media.length > firstCount
+        ? e('div', { className: 'contact-sheet__more' }, [
+            e('button', {
+              type: 'button',
+              className: 'btn btn--outline',
+              text: (SHOW_ALL[lang] || SHOW_ALL.en).replace('{n}', String(media.length)),
+              onClick: (ev) => {
+                const hiddenItems = [...photoSheet.querySelectorAll('.contact-sheet__item[hidden]')];
+                hiddenItems.forEach((b) => { b.hidden = false; });
+                ev.currentTarget.parentElement.remove();
+                if (hiddenItems[0]) hiddenItems[0].focus({ preventScroll: true });
+              }
+            })
+          ])
+        : null;
+
     host.appendChild(
       e('section', { className: 'page-body' }, [
         e('div', { className: 'container' }, [
           e('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block:0 var(--space-4);', text: I.t('gallery.albumsHeading', lang) }),
           e('div', { className: 'card-grid card-grid--albums' }, albumCards),
           e('h2', { style: 'font-family:var(--font-display);font-size:1.35rem;margin-block:0 var(--space-4);', text: I.t('gallery.allPhotosHeading', lang) }),
-          e(
-            'div',
-            { className: 'contact-sheet' },
-            media.map((item, idx) =>
-              e(
-                'button',
-                {
-                  type: 'button',
-                  className: 'contact-sheet__item',
-                  onClick: () => S.openLightbox(media, idx, lang)
-                },
-                [
-                  D.thumbImg(item.src, { alt: pick(item.alt), focus: item.pos, loading: 'lazy' }),
-                  e('div', { className: 'contact-sheet__meta', text: pick(item.caption) })
-                ]
-              )
-            )
-          )
+          photoSheet,
+          showAllBtn
         ])
       ])
     );

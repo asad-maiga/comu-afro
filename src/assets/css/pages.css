@@ -1223,3 +1223,27 @@
     font-size: 0.8rem;
   }
 }
+
+.contact-sheet__more {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--space-4);
+}
+
+.contact-sheet__item[hidden] {
+  display: none;
+}
+
+/* Privacy policy sections fold to their headings on phones */
+.policy__section.fold-card > summary {
+  min-block-size: 44px;
+  padding-block: 0.35rem;
+}
+
+.policy__section.fold-card > summary h2 {
+  margin: 0;
+}
+
+.policy__section.fold-card[open] > summary {
+  margin-block-end: 0.6rem;
+}

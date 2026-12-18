@@ -420,6 +420,12 @@
       ? e('ul', { className: 'policy__list' }, b.map((item) => e('li', { text: item })))
       : e('p', { text: b });
 
+    const wide = global.innerWidth >= 760;
+    const openSection = (id) => {
+      const target = document.getElementById(id);
+      if (target && target.tagName === 'DETAILS') target.open = true;
+    };
+
     host.appendChild(header(I.t('clubBadge', lang), doc.title, doc.lead));
     host.appendChild(
       e('section', { className: 'page-body' }, [
@@ -432,17 +438,22 @@
           e('div', { className: 'policy__intro' }, doc.intro.map((t) => e('p', { text: t }))),
           e('nav', { className: 'panel policy__toc', 'aria-label': doc.tocLabel }, [
             e('h2', { className: 'policy__toc-title', text: doc.tocLabel }),
-            e('ol', {}, doc.sections.map((sec) => e('li', {}, [e('a', { href: '#' + sec.id, text: sec.h.replace(/^\d+\.\s*/, '') })])))
+            e('ol', {}, doc.sections.map((sec) => e('li', {}, [e('a', { href: '#' + sec.id, text: sec.h.replace(/^\d+\.\s*/, ''), onClick: () => openSection(sec.id) })])))
           ]),
+          // On phones each section folds to its heading; the contents list opens the one it points to.
           ...doc.sections.map((sec) =>
-            e('section', { className: 'policy__section', id: sec.id }, [
-              e('h2', { text: sec.h }),
+            e('details', { className: 'policy__section fold-card', id: sec.id, open: wide }, [
+              e('summary', {}, [e('h2', { text: sec.h })]),
               ...sec.blocks.map(block)
             ])
           )
         ])
       ])
     );
+    if (location.hash) {
+      openSection(decodeURIComponent(location.hash.slice(1)));
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    }
   }
 
   async function renderNotFound(_settings, helpers) {

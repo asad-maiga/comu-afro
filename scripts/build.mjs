@@ -114,6 +114,21 @@ for (const file of htmlFiles) {
     '<meta property="og:image:height" content="630">',
     '<meta name="twitter:card" content="summary_large_image">'
   );
+  // Tell search engines who runs the site (home page only). It is a data block, not a script, so the CSP does not apply.
+  if (file === 'index.html') {
+    const org = {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'ÇOMÜ AFRO Öğrenci Kulübü',
+      alternateName: ['ÇOMÜ AFRO Student Club', 'comu-afro'],
+      url: baseUrl,
+      logo: `${baseUrl}assets/icons/icon-512.png`,
+      email: 'afrocomu17@gmail.com',
+      sameAs: ['https://www.instagram.com/afrocomu/'],
+      parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Çanakkale Onsekiz Mart Üniversitesi', url: 'https://www.comu.edu.tr/' }
+    };
+    tags.push(`<script type="application/ld+json">${JSON.stringify(org).replace(/</g, '\\u003c')}</script>`);
+  }
   html = html.replace('</head>', `  ${tags.join('\n  ')}\n</head>`);
   writeFileSync(join(out, file), html);
 }

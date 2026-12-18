@@ -378,6 +378,39 @@
         ])
       ])
     );
+    addEventData(ev, cover);
+  }
+
+  /**
+   * Event details for search engines (schema.org Event), only when the day is
+   * known. It is a data block, not a script, so the CSP does not apply.
+   */
+  function addEventData(ev, cover) {
+    document.getElementById('event-data')?.remove();
+    if (!ev.startDate || !/^\d{4}-\d{2}-\d{2}/.test(ev.startDate)) return;
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: D.pickLocalized(ev.title, 'tr'),
+      description: D.pickLocalized(ev.summary, 'tr'),
+      startDate: ev.startDate,
+      endDate: ev.endDate || undefined,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: D.pickLocalized(ev.location, 'tr') || 'Çanakkale',
+        address: { '@type': 'PostalAddress', addressLocality: 'Çanakkale', addressCountry: 'TR' }
+      },
+      image: [new URL(cover, location.href).href],
+      url: new URL('event.html?slug=' + encodeURIComponent(ev.slug), location.href).href,
+      organizer: { '@type': 'Organization', name: 'ÇOMÜ AFRO Öğrenci Kulübü', url: new URL('index.html', location.href).href }
+    };
+    const block = document.createElement('script');
+    block.type = 'application/ld+json';
+    block.id = 'event-data';
+    block.textContent = JSON.stringify(data);
+    document.head.appendChild(block);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
