@@ -327,8 +327,6 @@
       rightPanel = D.el('form', { className: 'panel stack-md' }, [
         F.field({ id: 'mem-name', name: 'name', label: F.s('fullName', lang), required: true, autocomplete: 'name', lang }),
         F.field({ id: 'mem-email', name: 'email', type: 'email', label: F.s('email', lang), required: true, autocomplete: 'email', lang }),
-        F.field({ id: 'mem-dept', name: 'department', label: F.s('department', lang), required: true, lang }),
-        F.field({ id: 'mem-studentno', name: 'student_number', label: F.s('studentNo', lang), lang }),
         F.field({ id: 'mem-country', name: 'country', label: F.s('country', lang), autocomplete: 'country-name', lang }),
         F.field({ id: 'mem-motivation', name: 'message', label: F.s('motivation', lang), multiline: true, lang }),
         F.consentField('mem-consent', lang),

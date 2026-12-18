@@ -12,7 +12,7 @@
   global.COMU_AFRO = global.COMU_AFRO || {};
   global.COMU_AFRO.CONTENT = global.COMU_AFRO.CONTENT || {};
 
-  const UPDATED = '2026-12-17';
+  const UPDATED = '2026-12-18';
   const EMAIL = 'afrocomu17@gmail.com';
 
   const POLICY = {
@@ -46,7 +46,7 @@
             [
               `Siteyi ziyaret ettiğinizde: Hiçbir form doldurmasanız bile sitenin barındırıldığı GitHub Pages, güvenlik amacıyla IP adresinizi ve tarayıcı bilgilerinizi sunucu kayıtlarında işler. Kulübün bu kayıtlara erişimi yoktur.`,
               `Cihazınızda: Yalnızca seçtiğiniz site dili, tarayıcınızın yerel depolama alanında (localStorage) saklanır ve hiçbir yere gönderilmez. Çerez, analiz, reklam veya takip aracı kullanılmaz.`,
-              `Üyelik başvuru formu: ad soyad ve e-posta adresi; isteğe bağlı olarak bölüm, öğrenci numarası, geldiğiniz ülke ve kulübe katılma nedeniniz.`,
+              `Üyelik başvuru formu: ad soyad ve e-posta adresi; isteğe bağlı olarak geldiğiniz ülke ve kulübe katılma nedeniniz.`,
               `İletişim formu: ad soyad, e-posta adresi ve mesajınız.`,
               `Etkinlik kayıt formu: ad soyad, e-posta adresi ve kaydolduğunuz etkinlik.`,
               `Her form gönderiminde ayrıca: formun türü, seçili site dili ve gönderim zamanı. Form hizmeti, teknik olarak IP adresinizi ve tarayıcı bilgilerinizi de işler.`,
@@ -224,7 +224,7 @@
             [
               `When you visit the site: even if you fill in no form, GitHub Pages, which hosts the site, processes your IP address and browser details in its server logs for security purposes. The club has no access to these logs.`,
               `On your device: only your chosen site language is kept in your browser’s local storage (localStorage) and it is never sent anywhere. No cookies, analytics, advertising or tracking tools are used.`,
-              `Membership application form: full name and email address; optionally your department, student number, country of origin and your reason for joining.`,
+              `Membership application form: full name and email address; optionally your country of origin and your reason for joining.`,
               `Contact form: full name, email address and your message.`,
               `Event registration form: full name, email address and the event you register for.`,
               `With every form submission, also: the form type, the selected site language and the time of submission. The form service also technically processes your IP address and browser details.`,
@@ -402,7 +402,7 @@
             [
               `Lors de votre visite : même sans formulaire, GitHub Pages, qui héberge le site, traite votre adresse IP et les informations de votre navigateur dans ses journaux serveur à des fins de sécurité. Le club n’a pas accès à ces journaux.`,
               `Sur votre appareil : seule la langue choisie est conservée dans le stockage local de votre navigateur (localStorage) ; elle n’est envoyée nulle part. Aucun cookie, outil d’analyse, de publicité ou de suivi n’est utilisé.`,
-              `Formulaire d’adhésion : nom complet et adresse e-mail ; facultativement votre département, numéro d’étudiant, pays d’origine et motivation.`,
+              `Formulaire d’adhésion : nom complet et adresse e-mail ; facultativement votre pays d’origine et votre motivation.`,
               `Formulaire de contact : nom complet, adresse e-mail et message.`,
               `Formulaire d’inscription à un événement : nom complet, adresse e-mail et événement choisi.`,
               `À chaque envoi, en outre : le type de formulaire, la langue du site et l’heure d’envoi. Le service de formulaires traite aussi techniquement votre adresse IP et les informations de votre navigateur.`,
@@ -580,7 +580,7 @@
             [
               `عند زيارة الموقع: حتى إن لم تملأ أي نموذج، تعالج خدمة GitHub Pages التي تستضيف الموقع عنوان IP الخاص بك ومعلومات متصفحك في سجلات الخادم لأغراض أمنية، ولا يملك النادي حق الوصول إلى هذه السجلات.`,
               `على جهازك: تُحفظ اللغة التي تختارها فقط في التخزين المحلي لمتصفحك (localStorage) ولا تُرسل إلى أي مكان. لا تُستخدم ملفات تعريف الارتباط ولا أدوات التحليل أو الإعلان أو التتبع.`,
-              `نموذج طلب العضوية: الاسم الكامل والبريد الإلكتروني؛ واختيارياً القسم والرقم الجامعي وبلد القدوم وسبب الانضمام.`,
+              `نموذج طلب العضوية: الاسم الكامل والبريد الإلكتروني؛ واختيارياً بلد القدوم وسبب الانضمام.`,
               `نموذج التواصل: الاسم الكامل والبريد الإلكتروني والرسالة.`,
               `نموذج التسجيل في فعالية: الاسم الكامل والبريد الإلكتروني والفعالية المختارة.`,
               `مع كل إرسال أيضاً: نوع النموذج ولغة الموقع ووقت الإرسال. كما تعالج خدمة النماذج تقنياً عنوان IP ومعلومات المتصفح.`,
@@ -758,7 +758,7 @@
             [
               `Ao visitar o site: mesmo sem preencher formulários, o GitHub Pages, que aloja o site, trata o seu endereço IP e dados do navegador nos registos do servidor para fins de segurança. O clube não tem acesso a esses registos.`,
               `No seu dispositivo: apenas o idioma escolhido é guardado no armazenamento local do navegador (localStorage) e não é enviado a lado nenhum. Não são usados cookies nem ferramentas de análise, publicidade ou rastreamento.`,
-              `Formulário de adesão: nome completo e e-mail; opcionalmente departamento, número de estudante, país de origem e motivo da adesão.`,
+              `Formulário de adesão: nome completo e e-mail; opcionalmente país de origem e motivo da adesão.`,
               `Formulário de contacto: nome completo, e-mail e mensagem.`,
               `Formulário de inscrição em eventos: nome completo, e-mail e o evento escolhido.`,
               `Em cada envio, também: o tipo de formulário, o idioma do site e a hora do envio. O serviço de formulários trata ainda, por razões técnicas, o seu endereço IP e dados do navegador.`,

@@ -13,8 +13,6 @@
     en: {
       fullName: 'Full name',
       email: 'Email address',
-      department: 'Department / Faculty',
-      studentNo: 'Student number',
       country: 'Country of origin',
       message: 'Message',
       motivation: 'Why would you like to join?',
@@ -52,8 +50,6 @@
     fr: {
       fullName: 'Nom complet',
       email: 'Adresse e-mail',
-      department: 'Département / Faculté',
-      studentNo: 'Numéro d’étudiant',
       country: 'Pays d’origine',
       message: 'Message',
       motivation: 'Pourquoi souhaitez-vous rejoindre le club ?',
@@ -91,8 +87,6 @@
     tr: {
       fullName: 'Ad Soyad',
       email: 'E-posta adresi',
-      department: 'Bölüm / Fakülte',
-      studentNo: 'Öğrenci numarası',
       country: 'Geldiğiniz ülke',
       message: 'Mesajınız',
       motivation: 'Kulübe neden katılmak istiyorsunuz?',
@@ -130,8 +124,6 @@
     ar: {
       fullName: 'الاسم الكامل',
       email: 'البريد الإلكتروني',
-      department: 'القسم / الكلية',
-      studentNo: 'الرقم الجامعي',
       country: 'بلد الأصل',
       message: 'الرسالة',
       motivation: 'لماذا ترغب في الانضمام؟',
@@ -169,8 +161,6 @@
     pt: {
       fullName: 'Nome completo',
       email: 'Endereço de e-mail',
-      department: 'Departamento / Faculdade',
-      studentNo: 'Número de estudante',
       country: 'País de origem',
       message: 'Mensagem',
       motivation: 'Por que razão gostaria de aderir?',
